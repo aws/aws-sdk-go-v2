@@ -1,8 +1,0 @@
-{
-    "id": "05e5a4b9-6493-49a3-8990-e19df611bbb9",
-    "type": "feature",
-    "description": "Adds a stored PIN block comparison method to VerifyPinData, which verifies a PIN by comparing the incoming encrypted PIN block with a stored encrypted PIN block. Supports ISO Format 0, 3, and 4 PIN blocks, including mixed formats.",
-    "modules": [
-        "service/paymentcryptographydata"
-    ]
-}

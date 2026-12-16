@@ -1,8 +1,0 @@
-{
-    "id": "e326a242-a5c2-48dc-9ede-a72439137d2d",
-    "type": "feature",
-    "description": "Adds the GetHealth, GetRecommendation, UpdateRecommendation, ListRecommendationEvents and CreateDnsSetupUrl APIs, adds contact attribute schemas to the CreateContactList and UpdateContactList APIs, and adds contact attribute filters to the ListContacts API.",
-    "modules": [
-        "service/sesv2"
-    ]
-}

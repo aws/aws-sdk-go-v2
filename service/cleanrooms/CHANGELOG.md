@@ -1,3 +1,7 @@
+# v1.64.0 (2026-12-16)
+
+* **Feature**: This release adds support for the CR.8X worker type for PySpark jobs (32 vCPU).
+
 # v1.63.1 (2026-12-15)
 
 * **Dependency Update**: Update to smithy-go v1.31.0.

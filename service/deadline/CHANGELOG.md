@@ -1,3 +1,7 @@
+# v1.48.0 (2026-12-16)
+
+* **Feature**: AWS Deadline Cloud now tracks worker compute costs that accrue outside of job sessions, including worker startup, shutdown, and idle time between sessions. Customer can see idle worker costs shown separately from in-session costs in Usage Explorer.
+
 # v1.47.1 (2026-12-15)
 
 * **Dependency Update**: Update to smithy-go v1.31.0.

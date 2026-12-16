@@ -1,3 +1,7 @@
+# v1.76.0 (2026-12-16)
+
+* **Feature**: Amazon Route 53 now supports the South America (Chile) Region (sa-west-1) for latency records, geoproximity records, and private DNS for Amazon VPCs in that region.
+
 # v1.75.1 (2026-12-15)
 
 * **Dependency Update**: Update to smithy-go v1.31.0.

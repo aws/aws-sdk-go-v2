@@ -1,8 +1,0 @@
-{
-    "id": "1fb7e17b-181c-4dbd-84e2-fe9bab89e20c",
-    "type": "feature",
-    "description": "AWS Certificate Manager now supports the Automatic Certificate Management Environment (ACME) protocol in the AWS China (Beijing) and AWS China (Ningxia) Regions.",
-    "modules": [
-        "service/acm"
-    ]
-}

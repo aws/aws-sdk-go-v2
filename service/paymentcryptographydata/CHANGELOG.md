@@ -1,3 +1,7 @@
+# v1.40.0 (2026-12-16)
+
+* **Feature**: Adds a stored PIN block comparison method to VerifyPinData, which verifies a PIN by comparing the incoming encrypted PIN block with a stored encrypted PIN block. Supports ISO Format 0, 3, and 4 PIN blocks, including mixed formats.
+
 # v1.39.1 (2026-12-15)
 
 * **Dependency Update**: Update to smithy-go v1.31.0.

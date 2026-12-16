@@ -1,3 +1,7 @@
+# v1.82.0 (2026-12-16)
+
+* **Feature**: Adding Lambda MicroVM as a new compute Option in AWS CodeBuild
+
 # v1.81.1 (2026-12-15)
 
 * **Dependency Update**: Update to smithy-go v1.31.0.

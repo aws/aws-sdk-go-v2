@@ -1,3 +1,7 @@
+# v1.95.0 (2026-12-16)
+
+* **Feature**: Adds OTLP endpoint support for CloudWatch Logs subscription filters which enables users to deliver Logs and Traces stored in CloudWatch to OTLP compatible endpoints
+
 # v1.94.1 (2026-12-15)
 
 * **Dependency Update**: Update to smithy-go v1.31.0.

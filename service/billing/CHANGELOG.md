@@ -1,3 +1,7 @@
+# v1.27.0 (2026-12-16)
+
+* **Feature**: Adds ServiceQuotaExceededException to TagResource, returned when a resource has too many tags. Updates the ListBillingViewSegments documentation to list the supported billing view types.
+
 # v1.26.1 (2026-12-15)
 
 * **Dependency Update**: Update to smithy-go v1.31.0.

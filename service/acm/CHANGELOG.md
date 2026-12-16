@@ -1,3 +1,7 @@
+# v1.56.0 (2026-12-16)
+
+* **Feature**: AWS Certificate Manager now supports the Automatic Certificate Management Environment (ACME) protocol in the AWS China (Beijing) and AWS China (Ningxia) Regions.
+
 # v1.55.1 (2026-12-15)
 
 * **Dependency Update**: Update to smithy-go v1.31.0.

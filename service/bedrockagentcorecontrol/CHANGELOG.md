@@ -1,3 +1,7 @@
+# v1.90.0 (2026-12-16)
+
+* **Feature**: You can now configure when AgentCore Identity refreshes access tokens for custom OAuth2 credential providers based on the configured refreshBeforeExpirySeconds value.
+
 # v1.89.0 (2026-12-15)
 
 * **Feature**: Adds listingFailureMode to gateway MCP configurations to skip targets that fail during list operations. Adds enableScopeDiscovery to discover the OAuth scopes that an MCP server target requires.

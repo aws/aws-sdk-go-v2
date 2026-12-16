@@ -1,8 +1,0 @@
-{
-    "id": "a30efa2a-ea76-4690-b9d5-acf8d77c6ce4",
-    "type": "feature",
-    "description": "Adds ServiceQuotaExceededException to TagResource, returned when a resource has too many tags. Updates the ListBillingViewSegments documentation to list the supported billing view types.",
-    "modules": [
-        "service/billing"
-    ]
-}

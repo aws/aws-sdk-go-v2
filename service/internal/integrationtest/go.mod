@@ -6,8 +6,8 @@ require (
 	github.com/aws/aws-sdk-go-v2/feature/s3/manager v1.23.40
 	github.com/aws/aws-sdk-go-v2/service/bedrockruntime v1.66.1
 	github.com/aws/aws-sdk-go-v2/service/dynamodb v1.76.1
-	github.com/aws/aws-sdk-go-v2/service/ec2 v1.355.1
-	github.com/aws/aws-sdk-go-v2/service/lambda v1.121.1
+	github.com/aws/aws-sdk-go-v2/service/ec2 v1.356.0
+	github.com/aws/aws-sdk-go-v2/service/lambda v1.122.0
 	github.com/aws/aws-sdk-go-v2/service/s3 v1.119.1
 	github.com/aws/aws-sdk-go-v2/service/s3control v1.84.1
 	github.com/aws/aws-sdk-go-v2/service/sqs v1.55.1

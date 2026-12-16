@@ -1,8 +1,0 @@
-{
-    "id": "a5e7df1c-5916-42d3-bfdc-ffaa91178e96",
-    "type": "feature",
-    "description": "This release adds support for the CR.8X worker type for PySpark jobs (32 vCPU).",
-    "modules": [
-        "service/cleanrooms"
-    ]
-}

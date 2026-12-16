@@ -1,3 +1,7 @@
+# v1.109.0 (2026-12-16)
+
+* **Feature**: Managed Instances now lets you configure the volume type, IOPS, and throughput of the Amazon EBS data volume on each instance. Match storage performance to your containerized workloads, speeding up I-O-intensive apps while avoiding paying for performance you don't need.
+
 # v1.108.1 (2026-12-15)
 
 * **Dependency Update**: Update to smithy-go v1.31.0.

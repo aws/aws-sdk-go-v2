@@ -1,3 +1,7 @@
+# v1.356.0 (2026-12-16)
+
+* **Feature**: Amazon EC2 adds support for setting the maximum number of inbound or outbound rules for each security group, overriding the account-level quota. Set the MaxRules parameter with CreateSecurityGroup or the new ModifySecurityGroupAttribute API, and use ResetSecurityGroupAttribute to remove it.
+
 # v1.355.1 (2026-12-15)
 
 * **Dependency Update**: Update to smithy-go v1.31.0.

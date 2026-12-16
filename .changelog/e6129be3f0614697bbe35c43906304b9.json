@@ -1,8 +1,0 @@
-{
-    "id": "e6129be3-f061-4697-bbe3-5c43906304b9",
-    "type": "feature",
-    "description": "Managed Instances now lets you configure the volume type, IOPS, and throughput of the Amazon EBS data volume on each instance. Match storage performance to your containerized workloads, speeding up I-O-intensive apps while avoiding paying for performance you don't need.",
-    "modules": [
-        "service/ecs"
-    ]
-}

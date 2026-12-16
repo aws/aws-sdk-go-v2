@@ -1,3 +1,7 @@
+# v1.122.0 (2026-12-16)
+
+* **Feature**: AWS Lambda durable functions now supports stopping durable executions in bulk. The new StopDurableExecutionsByFunction API starts a background job that you can track with GetDurableExecutionJob and ListDurableExecutionJobs and cancel with CancelDurableExecutionJob.
+
 # v1.121.1 (2026-12-15)
 
 * **Dependency Update**: Update to smithy-go v1.31.0.

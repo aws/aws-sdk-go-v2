@@ -1,3 +1,35 @@
+# Release (2026-12-16)
+
+## Module Highlights
+* `github.com/aws/aws-sdk-go-v2/service/acm`: [v1.56.0](service/acm/CHANGELOG.md#v1560-2026-12-16)
+  * **Feature**: AWS Certificate Manager now supports the Automatic Certificate Management Environment (ACME) protocol in the AWS China (Beijing) and AWS China (Ningxia) Regions.
+* `github.com/aws/aws-sdk-go-v2/service/bedrockagentcorecontrol`: [v1.90.0](service/bedrockagentcorecontrol/CHANGELOG.md#v1900-2026-12-16)
+  * **Feature**: You can now configure when AgentCore Identity refreshes access tokens for custom OAuth2 credential providers based on the configured refreshBeforeExpirySeconds value.
+* `github.com/aws/aws-sdk-go-v2/service/billing`: [v1.27.0](service/billing/CHANGELOG.md#v1270-2026-12-16)
+  * **Feature**: Adds ServiceQuotaExceededException to TagResource, returned when a resource has too many tags. Updates the ListBillingViewSegments documentation to list the supported billing view types.
+* `github.com/aws/aws-sdk-go-v2/service/cleanrooms`: [v1.64.0](service/cleanrooms/CHANGELOG.md#v1640-2026-12-16)
+  * **Feature**: This release adds support for the CR.8X worker type for PySpark jobs (32 vCPU).
+* `github.com/aws/aws-sdk-go-v2/service/cloudwatchlogs`: [v1.95.0](service/cloudwatchlogs/CHANGELOG.md#v1950-2026-12-16)
+  * **Feature**: Adds OTLP endpoint support for CloudWatch Logs subscription filters which enables users to deliver Logs and Traces stored in CloudWatch to OTLP compatible endpoints
+* `github.com/aws/aws-sdk-go-v2/service/codebuild`: [v1.82.0](service/codebuild/CHANGELOG.md#v1820-2026-12-16)
+  * **Feature**: Adding Lambda MicroVM as a new compute Option in AWS CodeBuild
+* `github.com/aws/aws-sdk-go-v2/service/deadline`: [v1.48.0](service/deadline/CHANGELOG.md#v1480-2026-12-16)
+  * **Feature**: AWS Deadline Cloud now tracks worker compute costs that accrue outside of job sessions, including worker startup, shutdown, and idle time between sessions. Customer can see idle worker costs shown separately from in-session costs in Usage Explorer.
+* `github.com/aws/aws-sdk-go-v2/service/ec2`: [v1.356.0](service/ec2/CHANGELOG.md#v13560-2026-12-16)
+  * **Feature**: Amazon EC2 adds support for setting the maximum number of inbound or outbound rules for each security group, overriding the account-level quota. Set the MaxRules parameter with CreateSecurityGroup or the new ModifySecurityGroupAttribute API, and use ResetSecurityGroupAttribute to remove it.
+* `github.com/aws/aws-sdk-go-v2/service/ecs`: [v1.109.0](service/ecs/CHANGELOG.md#v11090-2026-12-16)
+  * **Feature**: Managed Instances now lets you configure the volume type, IOPS, and throughput of the Amazon EBS data volume on each instance. Match storage performance to your containerized workloads, speeding up I-O-intensive apps while avoiding paying for performance you don't need.
+* `github.com/aws/aws-sdk-go-v2/service/lambda`: [v1.122.0](service/lambda/CHANGELOG.md#v11220-2026-12-16)
+  * **Feature**: AWS Lambda durable functions now supports stopping durable executions in bulk. The new StopDurableExecutionsByFunction API starts a background job that you can track with GetDurableExecutionJob and ListDurableExecutionJobs and cancel with CancelDurableExecutionJob.
+* `github.com/aws/aws-sdk-go-v2/service/paymentcryptographydata`: [v1.40.0](service/paymentcryptographydata/CHANGELOG.md#v1400-2026-12-16)
+  * **Feature**: Adds a stored PIN block comparison method to VerifyPinData, which verifies a PIN by comparing the incoming encrypted PIN block with a stored encrypted PIN block. Supports ISO Format 0, 3, and 4 PIN blocks, including mixed formats.
+* `github.com/aws/aws-sdk-go-v2/service/route53`: [v1.76.0](service/route53/CHANGELOG.md#v1760-2026-12-16)
+  * **Feature**: Amazon Route 53 now supports the South America (Chile) Region (sa-west-1) for latency records, geoproximity records, and private DNS for Amazon VPCs in that region.
+* `github.com/aws/aws-sdk-go-v2/service/sagemaker`: [v1.300.0](service/sagemaker/CHANGELOG.md#v13000-2026-12-16)
+  * **Feature**: Adds numeric performance targets to SageMaker AI recommendation jobs. In CreateAIRecommendationJob, set a target for latency, throughput or cost per million tokens and cap accelerators per instance type. Each recommendation reports whether it meets the target, its estimated cost and routing.
+* `github.com/aws/aws-sdk-go-v2/service/sesv2`: [v1.83.0](service/sesv2/CHANGELOG.md#v1830-2026-12-16)
+  * **Feature**: Adds the GetHealth, GetRecommendation, UpdateRecommendation, ListRecommendationEvents and CreateDnsSetupUrl APIs, adds contact attribute schemas to the CreateContactList and UpdateContactList APIs, and adds contact attribute filters to the ListContacts API.
+
 # Release (2026-12-15)
 
 ## General Highlights
