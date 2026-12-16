@@ -5142,6 +5142,9 @@
                     "target": "com.amazonaws.ec2#ModifyRouteServer"
                 },
                 {
+                    "target": "com.amazonaws.ec2#ModifySecurityGroupAttribute"
+                },
+                {
                     "target": "com.amazonaws.ec2#ModifySecurityGroupRules"
                 },
                 {
@@ -5404,6 +5407,9 @@
                 },
                 {
                     "target": "com.amazonaws.ec2#ResetNetworkInterfaceAttribute"
+                },
+                {
+                    "target": "com.amazonaws.ec2#ResetSecurityGroupAttribute"
                 },
                 {
                     "target": "com.amazonaws.ec2#ResetSnapshotAttribute"
@@ -27568,6 +27574,12 @@
                         "smithy.api#xmlName": "TagSpecification"
                     }
                 },
+                "MaxRules": {
+                    "target": "com.amazonaws.ec2#BoxedInteger",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The maximum number of inbound or outbound rules for the security group. Use this\n            parameter to set a limit that differs from your quota for inbound or outbound rules\n            per security group. The value applies separately to IPv4 inbound, IPv4 outbound, IPv6\n            inbound, and IPv6 outbound rules. The value must be at least 1 and can't exceed your\n            quota for security group rules per network interface.</p>"
+                    }
+                },
                 "DryRun": {
                     "target": "com.amazonaws.ec2#Boolean",
                     "traits": {
@@ -27606,6 +27618,14 @@
                         "aws.protocols#ec2QueryName": "SecurityGroupArn",
                         "smithy.api#documentation": "<p>The security group ARN.</p>",
                         "smithy.api#xmlName": "securityGroupArn"
+                    }
+                },
+                "MaxRules": {
+                    "target": "com.amazonaws.ec2#BoxedInteger",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "MaxRules",
+                        "smithy.api#documentation": "<p>The maximum number of inbound or outbound rules for the security group.</p>",
+                        "smithy.api#xmlName": "maxRules"
                     }
                 }
             },
@@ -110770,6 +110790,61 @@
                 }
             }
         },
+        "com.amazonaws.ec2#MaxRulesUpdate": {
+            "type": "structure",
+            "members": {
+                "Value": {
+                    "target": "com.amazonaws.ec2#Integer",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "Value",
+                        "smithy.api#documentation": "<p>The requested <code>MaxRules</code> value. This value isn't present if the update\n            removes <code>MaxRules</code> from the security group, or if you set\n            <code>MaxRules</code> when you created the security group.</p>",
+                        "smithy.api#xmlName": "value"
+                    }
+                },
+                "Status": {
+                    "target": "com.amazonaws.ec2#MaxRulesUpdateStatusCode",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "Status",
+                        "smithy.api#documentation": "<p>The status of the update can be one of the following:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>modify-in-progress</code>: The update is in progress.</p>\n            </li>\n            <li>\n               <p>\n                  <code>modify-complete</code>: The update succeeded.</p>\n            </li>\n            <li>\n               <p>\n                  <code>modify-failed</code>: The update failed. For the reason, see\n                <code>message</code>.</p>\n            </li>\n         </ul>",
+                        "smithy.api#xmlName": "status"
+                    }
+                },
+                "Message": {
+                    "target": "com.amazonaws.ec2#String",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "Message",
+                        "smithy.api#documentation": "<p>The reason that the update failed. This value is present only if the status is\n            <code>modify-failed</code>.</p>",
+                        "smithy.api#xmlName": "message"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Describes the status and requested value of an update to the maximum number of\n            inbound or outbound rules (<code>MaxRules</code>) for a security group.</p>"
+            }
+        },
+        "com.amazonaws.ec2#MaxRulesUpdateStatusCode": {
+            "type": "enum",
+            "members": {
+                "modify_in_progress": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "modify-in-progress"
+                    }
+                },
+                "modify_complete": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "modify-complete"
+                    }
+                },
+                "modify_failed": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "modify-failed"
+                    }
+                }
+            }
+        },
         "com.amazonaws.ec2#MaximumBandwidthInMbps": {
             "type": "integer"
         },
@@ -115810,6 +115885,70 @@
                         "aws.protocols#ec2QueryName": "RouteServer",
                         "smithy.api#documentation": "<p>Information about the modified route server.</p>",
                         "smithy.api#xmlName": "routeServer"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.ec2#ModifySecurityGroupAttribute": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.ec2#ModifySecurityGroupAttributeRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.ec2#ModifySecurityGroupAttributeResult"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Modifies an attribute of the specified security group. To modify the maximum number\n            of inbound or outbound rules, specify <code>MaxRules</code>. If you don't specify an\n            attribute, the request fails. Use <code>MaxRules</code> to set a limit for one security\n            group that differs from your quota for inbound or outbound rules per security\n            group. The value applies separately to IPv4 inbound, IPv4 outbound, IPv6 inbound, and\n            IPv6 outbound rules.</p>\n         <p>The update is asynchronous. The operation returns <code>maxRulesUpdate</code> with a\n            status of <code>modify-in-progress</code>. To check the result, use\n            <a>DescribeSecurityGroups</a>. The update fails if the security group has\n            more rules than the new value, or if a network interface that uses the security group\n            would exceed its quota for security group rules per network interface. If another\n            update is in progress, the request fails with an <code>IncorrectState</code> error. To\n            remove <code>MaxRules</code>, use <a>ResetSecurityGroupAttribute</a>.</p>\n         <p>For more information about <code>MaxRules</code> and security group quotas, see\n            <a href=\"https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html#vpc-limits-security-groups\">Amazon\n            VPC quotas</a> in the <i>Amazon VPC User Guide</i>.</p>"
+            }
+        },
+        "com.amazonaws.ec2#ModifySecurityGroupAttributeRequest": {
+            "type": "structure",
+            "members": {
+                "GroupId": {
+                    "target": "com.amazonaws.ec2#SecurityGroupId",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The ID of the security group.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "MaxRules": {
+                    "target": "com.amazonaws.ec2#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The maximum number of inbound or outbound rules for the security group. The value\n            must be at least 1 and can't exceed your quota for security group rules per network\n            interface. If the security group has a <code>MaxRules</code> value, the new value must\n            differ from it.</p>"
+                    }
+                },
+                "DryRun": {
+                    "target": "com.amazonaws.ec2#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Checks whether you have the required permissions for the action, without actually making the request, \n   and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. \n   Otherwise, it is <code>UnauthorizedOperation</code>.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.ec2#ModifySecurityGroupAttributeResult": {
+            "type": "structure",
+            "members": {
+                "GroupId": {
+                    "target": "com.amazonaws.ec2#SecurityGroupId",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "GroupId",
+                        "smithy.api#documentation": "<p>The ID of the security group.</p>",
+                        "smithy.api#xmlName": "groupId"
+                    }
+                },
+                "MaxRulesUpdate": {
+                    "target": "com.amazonaws.ec2#MaxRulesUpdate",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "MaxRulesUpdate",
+                        "smithy.api#documentation": "<p>The status and requested value of the update.</p>",
+                        "smithy.api#xmlName": "maxRulesUpdate"
                     }
                 }
             },
@@ -132351,6 +132490,72 @@
                 "smithy.api#input": {}
             }
         },
+        "com.amazonaws.ec2#ResetSecurityGroupAttribute": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.ec2#ResetSecurityGroupAttributeRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.ec2#ResetSecurityGroupAttributeResult"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Resets an attribute of the specified security group to its default value. To reset\n            <code>MaxRules</code> and use your account-level quota for inbound or outbound rules\n            per security group, specify <code>maxRules</code> for <code>Attribute</code>.</p>\n         <p>The reset is asynchronous. To check the result, use\n            <a>DescribeSecurityGroups</a>. The reset fails if the security group has\n            more rules than that quota, or if a network interface that uses the security group\n            would exceed one of its security group quotas. If another update is in progress, the\n            request fails with an <code>IncorrectState</code> error.</p>\n         <p>For more information about <code>MaxRules</code> and security group quotas, see\n            <a href=\"https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html#vpc-limits-security-groups\">Amazon\n            VPC quotas</a> in the <i>Amazon VPC User Guide</i>.</p>"
+            }
+        },
+        "com.amazonaws.ec2#ResetSecurityGroupAttributeRequest": {
+            "type": "structure",
+            "members": {
+                "GroupId": {
+                    "target": "com.amazonaws.ec2#SecurityGroupId",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The ID of the security group.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Attribute": {
+                    "target": "com.amazonaws.ec2#SecurityGroupAttributeName",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The name of the attribute to reset. Specify <code>maxRules</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "DryRun": {
+                    "target": "com.amazonaws.ec2#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Checks whether you have the required permissions for the action, without actually making the request, \n   and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. \n   Otherwise, it is <code>UnauthorizedOperation</code>.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.ec2#ResetSecurityGroupAttributeResult": {
+            "type": "structure",
+            "members": {
+                "GroupId": {
+                    "target": "com.amazonaws.ec2#SecurityGroupId",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "GroupId",
+                        "smithy.api#documentation": "<p>The ID of the security group.</p>",
+                        "smithy.api#xmlName": "groupId"
+                    }
+                },
+                "MaxRulesUpdate": {
+                    "target": "com.amazonaws.ec2#MaxRulesUpdate",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "MaxRulesUpdate",
+                        "smithy.api#documentation": "<p>The status of the update.</p>",
+                        "smithy.api#xmlName": "maxRulesUpdate"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.ec2#ResetSnapshotAttribute": {
             "type": "operation",
             "input": {
@@ -139528,6 +139733,22 @@
                         "smithy.api#xmlName": "securityGroupArn"
                     }
                 },
+                "MaxRules": {
+                    "target": "com.amazonaws.ec2#Integer",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "MaxRules",
+                        "smithy.api#documentation": "<p>The maximum number of inbound or outbound rules for the security group.</p>",
+                        "smithy.api#xmlName": "maxRules"
+                    }
+                },
+                "MaxRulesUpdate": {
+                    "target": "com.amazonaws.ec2#MaxRulesUpdate",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "MaxRulesUpdate",
+                        "smithy.api#documentation": "<p>The status of the most recent update to <code>MaxRules</code> for the security group.\n         This information is present while an update is in progress and for a limited time after\n         it completes or fails. Setting <code>MaxRules</code> when you create a security group also\n         counts as an update. To find the current value, check <code>maxRules</code>.</p>",
+                        "smithy.api#xmlName": "maxRulesUpdate"
+                    }
+                },
                 "OwnerId": {
                     "target": "com.amazonaws.ec2#String",
                     "traits": {
@@ -139563,6 +139784,17 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>Describes a security group.</p>"
+            }
+        },
+        "com.amazonaws.ec2#SecurityGroupAttributeName": {
+            "type": "enum",
+            "members": {
+                "maxRules": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "maxRules"
+                    }
+                }
             }
         },
         "com.amazonaws.ec2#SecurityGroupForVpc": {
@@ -139614,6 +139846,14 @@
                         "aws.protocols#ec2QueryName": "PrimaryVpcId",
                         "smithy.api#documentation": "<p>The VPC ID in which the security group was created.</p>",
                         "smithy.api#xmlName": "primaryVpcId"
+                    }
+                },
+                "MaxRules": {
+                    "target": "com.amazonaws.ec2#Integer",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "MaxRules",
+                        "smithy.api#documentation": "<p>The maximum number of inbound or outbound rules for the security group.</p>",
+                        "smithy.api#xmlName": "maxRules"
                     }
                 }
             },

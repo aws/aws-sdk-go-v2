@@ -10747,6 +10747,12 @@
                         "smithy.api#documentation": "<p>The configuration for on-behalf-of token exchange. This enables authentication flows that use RFC 8693 token exchange or RFC 7523 JWT authorization grants.</p>"
                     }
                 },
+                "tokenRefreshConfig": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#TokenRefreshConfigType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration for access token refresh. This controls how long before an access token expires AgentCore Identity will attempt to obtain a new access token.</p>"
+                    }
+                },
                 "clientAuthenticationMethod": {
                     "target": "com.amazonaws.bedrockagentcorecontrol#ClientAuthenticationMethodType",
                     "traits": {
@@ -10802,6 +10808,12 @@
                     "target": "com.amazonaws.bedrockagentcorecontrol#OnBehalfOfTokenExchangeConfigType",
                     "traits": {
                         "smithy.api#documentation": "<p>The configuration for on-behalf-of token exchange.</p>"
+                    }
+                },
+                "tokenRefreshConfig": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#TokenRefreshConfigType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration for access token refresh. This controls how long before an access token expires AgentCore Identity will attempt to obtain a new access token.</p>"
                     }
                 },
                 "clientAuthenticationMethod": {
@@ -34921,6 +34933,15 @@
                 "smithy.api#documentation": "<p>Contains reflection configuration information for a memory strategy.</p>"
             }
         },
+        "com.amazonaws.bedrockagentcorecontrol#RefreshBeforeExpirySeconds": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 0,
+                    "max": 3600
+                }
+            }
+        },
         "com.amazonaws.bedrockagentcorecontrol#RegistryArn": {
             "type": "string",
             "traits": {
@@ -39286,6 +39307,21 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>Configuration for RFC 8693 token exchange.</p>"
+            }
+        },
+        "com.amazonaws.bedrockagentcorecontrol#TokenRefreshConfigType": {
+            "type": "structure",
+            "members": {
+                "refreshBeforeExpirySeconds": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#RefreshBeforeExpirySeconds",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of seconds before the access token expires at which AgentCore Identity attempts to obtain a new access token. When the remaining lifetime of a stored access token is at or below this value, AgentCore Identity no longer returns the stored access token from the token vault. Instead, AgentCore Identity will attempt to obtain a new access token. Valid values are 0 to 3600.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Configuration for access token refresh.</p>"
             }
         },
         "com.amazonaws.bedrockagentcorecontrol#TokenVaultIdType": {
