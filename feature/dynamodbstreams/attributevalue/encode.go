@@ -623,12 +623,18 @@ func mapKeyAsString(keyVal reflect.Value, fieldTag tag) (keyStr string, err erro
 
 func (e *Encoder) encodeSlice(v reflect.Value, fieldTag tag) (types.AttributeValue, error) {
 	if v.Type().Elem().Kind() == reflect.Uint8 {
-		slice := reflect.MakeSlice(byteSliceType, v.Len(), v.Len())
-		reflect.Copy(slice, v)
+		b := make([]byte, v.Len())
+		if v.Type().Elem() == byteSliceType.Elem() {
+			reflect.Copy(reflect.ValueOf(b), v)
+		} else {
+			// reflect.Copy requires identical element types, so copy named
+			// byte types such as []myByte one element at a time.
+			for i := range b {
+				b[i] = byte(v.Index(i).Uint())
+			}
+		}
 
-		return &types.AttributeValueMemberB{
-			Value: append([]byte{}, slice.Bytes()...),
-		}, nil
+		return &types.AttributeValueMemberB{Value: b}, nil
 	}
 
 	var setElemFn func(types.AttributeValue) error
