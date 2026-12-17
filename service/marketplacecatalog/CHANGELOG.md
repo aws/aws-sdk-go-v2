@@ -1,3 +1,9 @@
+# v1.59.1 (2026-12-17)
+
+* **Dependency Update**: Bump minimum Go version to 1.25.
+* **Dependency Update**: Update to smithy-go v1.31.2.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.59.0 (2026-12-15)
 
 * **Feature**: This release enhances the ListEntities API to support  EntityId, Name, ReleaseDate, AvailabilityEndDate, BuyerAccounts, State, LastModifiedDate, TargetAgreementId, TargetAgreementIntent, AcceptanceStrategy  filters for the Principal Offer entity type.

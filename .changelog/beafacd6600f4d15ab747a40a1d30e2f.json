@@ -1,8 +1,0 @@
-{
-    "id": "beafacd6-600f-4d15-ab74-7a40a1d30e2f",
-    "type": "feature",
-    "description": "CloudFront now returns StatusReasonCode and StatusReason on the domains of a distribution tenant, which explain why a domain is active or inactive and which certificate, if any, CloudFront uses to serve it over HTTPS.",
-    "modules": [
-        "service/cloudfront"
-    ]
-}

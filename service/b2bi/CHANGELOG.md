@@ -1,3 +1,9 @@
+# v1.0.0-preview.150 (2026-12-17)
+
+* **Dependency Update**: Bump minimum Go version to 1.25.
+* **Dependency Update**: Update to smithy-go v1.31.2.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.0.0-preview.149 (2026-12-15)
 
 * **Dependency Update**: Update to smithy-go v1.31.0.

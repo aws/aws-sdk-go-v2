@@ -1,3 +1,9 @@
+# v1.38.1 (2026-12-17)
+
+* **Dependency Update**: Bump minimum Go version to 1.25.
+* **Dependency Update**: Update to smithy-go v1.31.2.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.38.0 (2026-12-15)
 
 * **Feature**: Enablement for AWS Config Configuration Recorder via Observability Admin Telemetry Rule for account and organization level.

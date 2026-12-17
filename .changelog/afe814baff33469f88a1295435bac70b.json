@@ -1,8 +1,0 @@
-{
-    "id": "afe814ba-ff33-469f-88a1-295435bac70b",
-    "type": "feature",
-    "description": "AWS IAM Identity Center now returns DelegatedAdministrator information in the DescribeInstance response, providing the account ID of the delegated administrator registered for an organization instance.",
-    "modules": [
-        "service/ssoadmin"
-    ]
-}

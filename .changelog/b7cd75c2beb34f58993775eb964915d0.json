@@ -1,8 +1,0 @@
-{
-    "id": "b7cd75c2-beb3-4f58-9937-75eb964915d0",
-    "type": "feature",
-    "description": "Add Jaggaer as an AWS-supported 3rd party procurement portal.",
-    "modules": [
-        "service/invoicing"
-    ]
-}

@@ -1,8 +1,0 @@
-{
-    "id": "c913d99c-b1a5-4421-bfba-2c0c4ded4213",
-    "type": "feature",
-    "description": "Adds OTLP endpoint support for CloudWatch Logs subscription filters which enables users to deliver Logs and Traces stored in CloudWatch to OTLP compatible endpoints.",
-    "modules": [
-        "service/cloudwatchlogs"
-    ]
-}

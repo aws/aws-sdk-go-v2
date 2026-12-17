@@ -1,3 +1,42 @@
+# Release (2026-12-17)
+
+## General Highlights
+* **Dependency Update**: Bump minimum Go version to 1.25.
+* **Dependency Update**: Update to smithy-go v1.31.2.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+## Module Highlights
+* `github.com/aws/aws-sdk-go-v2/feature/dynamodb/attributevalue`: [v1.21.32](feature/dynamodb/attributevalue/CHANGELOG.md#v12132-2026-12-17)
+  * **Bug Fix**: Fix a panic in `Marshal` when encoding a slice or array whose element type is a named byte type, such as `type myByte byte`.
+  * **Bug Fix**: Fix a panic when unmarshaling a binary attribute into a fixed-size byte array whose length differs from the value's. The bytes that fit are now copied and the rest of the array is zeroed.
+* `github.com/aws/aws-sdk-go-v2/feature/dynamodbstreams/attributevalue`: [v1.20.32](feature/dynamodbstreams/attributevalue/CHANGELOG.md#v12032-2026-12-17)
+  * **Bug Fix**: Fix a panic in `Marshal` when encoding a slice or array whose element type is a named byte type, such as `type myByte byte`.
+  * **Bug Fix**: Fix a panic when unmarshaling a binary attribute into a fixed-size byte array whose length differs from the value's. The bytes that fit are now copied and the rest of the array is zeroed.
+* `github.com/aws/aws-sdk-go-v2/service/cloudfront`: [v1.81.0](service/cloudfront/CHANGELOG.md#v1810-2026-12-17)
+  * **Feature**: CloudFront now returns StatusReasonCode and StatusReason on the domains of a distribution tenant, which explain why a domain is active or inactive and which certificate, if any, CloudFront uses to serve it over HTTPS.
+* `github.com/aws/aws-sdk-go-v2/service/cloudwatchlogs`: [v1.96.0](service/cloudwatchlogs/CHANGELOG.md#v1960-2026-12-17)
+  * **Feature**: Adds OTLP endpoint support for CloudWatch Logs subscription filters which enables users to deliver Logs and Traces stored in CloudWatch to OTLP compatible endpoints.
+* `github.com/aws/aws-sdk-go-v2/service/codedeploy`: [v1.50.0](service/codedeploy/CHANGELOG.md#v1500-2026-12-17)
+  * **Feature**: Adds support for queuing CodeDeploy deployments when a deployment group already has a deployment in progress.
+* `github.com/aws/aws-sdk-go-v2/service/connectcases`: [v1.57.0](service/connectcases/CHANGELOG.md#v1570-2026-12-17)
+  * **Feature**: This release lets you use names in place of IDs for fields, templates, layouts, and case rules, and reference IDs in place of case IDs. CreateCase and UpdateCase now accept top-level title, status, and customerId, GetCase can return all fields, and SLAs can have up to 50 target values.
+* `github.com/aws/aws-sdk-go-v2/service/continuum`: [v1.4.0](service/continuum/CHANGELOG.md#v140-2026-12-17)
+  * **Feature**: Minor model reformatting, no functional change
+* `github.com/aws/aws-sdk-go-v2/service/devopsagent`: [v1.30.0](service/devopsagent/CHANGELOG.md#v1300-2026-12-17)
+  * **Feature**: AWS DevOps Agent is now AWS Ops Agent. This release updates the service name in the SDK and API documentation. Service identifiers, endpoints, and SDK client names are unchanged.
+* `github.com/aws/aws-sdk-go-v2/service/dsql`: [v1.27.0](service/dsql/CHANGELOG.md#v1270-2026-12-17)
+  * **Feature**: Added support for Amazon Aurora DSQL multi-Region clusters across three Regions, with no witness Region. Adds the multiRegionEnabled parameter to multiRegionProperties in CreateCluster and UpdateCluster.
+* `github.com/aws/aws-sdk-go-v2/service/gamelift`: [v1.71.2](service/gamelift/CHANGELOG.md#v1712-2026-12-17)
+  * **Documentation**: Amazon GameLift Servers now adds support for server SDK 5 and managed container fleets in the Amazon Web Services China Regions.
+* `github.com/aws/aws-sdk-go-v2/service/iam`: [v1.72.2](service/iam/CHANGELOG.md#v1722-2026-12-17)
+  * **Documentation**: Documentation update - AcquireRole returns an existing role created from the same template, or creates one if none exists.
+* `github.com/aws/aws-sdk-go-v2/service/iamtoolbox`: [v1.8.0](service/iamtoolbox/CHANGELOG.md#v180-2026-12-17)
+  * **Feature**: AWS IAM adds the TestRequestAuthorizationPolicies operation to test the effect of IAM policy updates in Access Troubleshooter.
+* `github.com/aws/aws-sdk-go-v2/service/invoicing`: [v1.29.0](service/invoicing/CHANGELOG.md#v1290-2026-12-17)
+  * **Feature**: Add Jaggaer as an AWS-supported 3rd party procurement portal.
+* `github.com/aws/aws-sdk-go-v2/service/ssoadmin`: [v1.56.0](service/ssoadmin/CHANGELOG.md#v1560-2026-12-17)
+  * **Feature**: AWS IAM Identity Center now returns DelegatedAdministrator information in the DescribeInstance response, providing the account ID of the delegated administrator registered for an organization instance.
+
 # Release (2026-12-16)
 
 ## Module Highlights

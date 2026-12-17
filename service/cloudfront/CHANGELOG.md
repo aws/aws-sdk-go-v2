@@ -1,3 +1,10 @@
+# v1.81.0 (2026-12-17)
+
+* **Feature**: CloudFront now returns StatusReasonCode and StatusReason on the domains of a distribution tenant, which explain why a domain is active or inactive and which certificate, if any, CloudFront uses to serve it over HTTPS.
+* **Dependency Update**: Bump minimum Go version to 1.25.
+* **Dependency Update**: Update to smithy-go v1.31.2.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.80.1 (2026-12-15)
 
 * **Dependency Update**: Update to smithy-go v1.31.0.

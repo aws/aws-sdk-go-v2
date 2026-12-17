@@ -1,9 +1,0 @@
-{
-    "id": "3f9c2a7e-1b5d-4c8e-9a6f-0d2b7e4c1a95",
-    "type": "bugfix",
-    "description": "Fix a panic when unmarshaling a binary attribute into a fixed-size byte array whose length differs from the value's. The bytes that fit are now copied and the rest of the array is zeroed.",
-    "modules": [
-        "feature/dynamodb/attributevalue",
-        "feature/dynamodbstreams/attributevalue"
-    ]
-}

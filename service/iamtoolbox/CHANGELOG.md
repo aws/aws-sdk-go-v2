@@ -1,3 +1,10 @@
+# v1.8.0 (2026-12-17)
+
+* **Feature**: AWS IAM adds the TestRequestAuthorizationPolicies operation to test the effect of IAM policy updates in Access Troubleshooter.
+* **Dependency Update**: Bump minimum Go version to 1.25.
+* **Dependency Update**: Update to smithy-go v1.31.2.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.7.1 (2026-12-15)
 
 * **Dependency Update**: Update to smithy-go v1.31.0.

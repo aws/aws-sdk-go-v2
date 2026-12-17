@@ -1,3 +1,10 @@
+# v1.71.2 (2026-12-17)
+
+* **Documentation**: Amazon GameLift Servers now adds support for server SDK 5 and managed container fleets in the Amazon Web Services China Regions.
+* **Dependency Update**: Bump minimum Go version to 1.25.
+* **Dependency Update**: Update to smithy-go v1.31.2.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.71.1 (2026-12-15)
 
 * **Dependency Update**: Update to smithy-go v1.31.0.
