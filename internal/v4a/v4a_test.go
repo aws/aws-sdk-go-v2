@@ -391,14 +391,14 @@ func buildSigner(t *testing.T, withToken bool) (*Signer, CredentialsProvider) {
 	}
 
 	return NewSigner(func(options *SignerOptions) {
-			options.Logger = loggerFunc(func(format string, v ...any) {
-				t.Logf(format, v...)
-			})
-		}), &SymmetricCredentialAdaptor{
-			SymmetricProvider: staticCredentialsProvider{
-				Value: creds,
-			},
-		}
+		options.Logger = loggerFunc(func(format string, v ...any) {
+			t.Logf(format, v...)
+		})
+	}), &SymmetricCredentialAdaptor{
+		SymmetricProvider: staticCredentialsProvider{
+			Value: creds,
+		},
+	}
 }
 
 type loggerFunc func(format string, v ...any)

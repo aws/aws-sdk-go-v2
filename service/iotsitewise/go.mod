@@ -7,7 +7,7 @@ require (
 	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.8.0
 	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.18
 	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.18
-	github.com/aws/smithy-go v1.31.1
+	github.com/aws/smithy-go v1.31.2
 )
 
 replace github.com/aws/aws-sdk-go-v2 => ../../
