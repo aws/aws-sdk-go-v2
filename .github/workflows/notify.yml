@@ -13,6 +13,9 @@ on:
       - opened
       - closed
       - ready_for_review
+  schedule:
+    - cron: '3-58/5 * * * *'
+  workflow_dispatch:
 
 permissions: {}
 
@@ -21,6 +24,8 @@ jobs:
     name: Notify
     if: >-
       github.repository == 'aws/aws-sdk-go-v2' &&
+      github.event_name != 'schedule' &&
+      github.event_name != 'workflow_dispatch' &&
       (github.event_name != 'pull_request' ||
       github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
@@ -51,3 +56,88 @@ jobs:
               '--queue-url', process.env.QUEUE_URL,
               '--message-body', JSON.stringify(message),
             ]);
+
+  poll:
+    name: Poll fork pull requests
+    if: >-
+      github.repository == 'aws/aws-sdk-go-v2' &&
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # exchanged for AWS credentials that can only send to the events queue
+      pull-requests: read # lists recent pull requests, including ones from forks
+      issues: read # lists recent repository events, such as ready_for_review
+    steps:
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: arn:aws:iam::798070830813:role/sdk-github-notifier
+          aws-region: us-west-2
+
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          QUEUE_URL: https://sqs.us-west-2.amazonaws.com/798070830813/sdk-github-events
+          WINDOW_MINUTES: '15'
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const since = new Date(Date.now() - Number(process.env.WINDOW_MINUTES) * 60 * 1000);
+            const recent = (time) => time != null && new Date(time) >= since;
+
+            const forks = new Map();
+            let reachedOlder = false;
+            for await (const page of github.paginate.iterator(github.rest.pulls.list, {
+              owner, repo, state: 'all', sort: 'updated', direction: 'desc', per_page: 100,
+            })) {
+              for (const pr of page.data) {
+                if (new Date(pr.updated_at) < since) {
+                  reachedOlder = true;
+                  break;
+                }
+                if (pr.head.repo?.full_name !== pr.base.repo.full_name) {
+                  forks.set(pr.number, pr);
+                }
+              }
+              if (reachedOlder) break;
+            }
+
+            const found = [];
+            for (const pr of forks.values()) {
+              if (!pr.draft && recent(pr.created_at)) {
+                found.push({ action: 'opened', number: pr.number });
+              }
+              if (recent(pr.closed_at)) {
+                found.push({ action: 'closed', number: pr.number });
+              }
+            }
+
+            reachedOlder = false;
+            for await (const page of github.paginate.iterator(github.rest.issues.listEventsForRepo, {
+              owner, repo, per_page: 100,
+            })) {
+              for (const event of page.data) {
+                if (!recent(event.created_at)) {
+                  reachedOlder = true;
+                  break;
+                }
+                if (event.event === 'ready_for_review' && forks.has(event.issue?.number)) {
+                  found.push({ action: 'ready_for_review', number: event.issue.number });
+                }
+              }
+              if (reachedOlder) break;
+            }
+
+            core.info(`${forks.size} fork pull requests updated, ${found.length} events to send`);
+            for (const { action, number } of found) {
+              const message = {
+                repo: `${owner}/${repo}`,
+                event: 'pull_request',
+                action,
+                number,
+              };
+
+              await exec.exec('aws', [
+                'sqs', 'send-message',
+                '--queue-url', process.env.QUEUE_URL,
+                '--message-body', JSON.stringify(message),
+              ]);
+            }
