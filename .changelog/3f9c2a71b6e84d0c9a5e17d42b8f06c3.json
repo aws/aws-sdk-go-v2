@@ -1,0 +1,9 @@
+{
+    "id": "3f9c2a71-b6e8-4d0c-9a5e-17d42b8f06c3",
+    "type": "bugfix",
+    "description": "Fix a panic in `Marshal` when encoding a slice or array whose element type is a named byte type, such as `type myByte byte`.",
+    "modules": [
+        "feature/dynamodb/attributevalue",
+        "feature/dynamodbstreams/attributevalue"
+    ]
+}

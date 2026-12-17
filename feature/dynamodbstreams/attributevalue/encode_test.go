@@ -1114,3 +1114,27 @@ func TestEncodeDoublePointer(t *testing.T) {
 		})
 	}
 }
+
+func TestMarshalNamedByteElem(t *testing.T) {
+	type myByte byte
+	cases := map[string]interface{}{
+		"slice": []myByte{1, 2, 3},
+		"array": [3]myByte{1, 2, 3},
+		"field": struct{ B []myByte }{B: []myByte{1, 2, 3}},
+	}
+	for name, in := range cases {
+		t.Run(name, func(t *testing.T) {
+			av, err := Marshal(in)
+			if err != nil {
+				t.Fatalf("expect no error, got %v", err)
+			}
+			if m, ok := av.(*types.AttributeValueMemberM); ok {
+				av = m.Value["B"]
+			}
+			expect := &types.AttributeValueMemberB{Value: []byte{1, 2, 3}}
+			if diff := cmpDiff(expect, av); diff != "" {
+				t.Errorf("expect value match\n%s", diff)
+			}
+		})
+	}
+}
