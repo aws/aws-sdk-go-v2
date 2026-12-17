@@ -44,6 +44,10 @@ type UpdateFieldInput struct {
 	// The description of a field.
 	Description *string
 
+	// Specifies how to read fieldId . To identify the field by its name, set this to
+	// NAME . The default is ID .
+	IdentifierType types.IdentifierType
+
 	// The name of the field.
 	Name *string
 
@@ -69,6 +73,9 @@ func (v *UpdateFieldInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.FieldId != nil {
 		s.WriteString(schemas.UpdateFieldRequest_fieldId, *v.FieldId)
 	}
+	if v.IdentifierType != "" {
+		s.WriteString(schemas.UpdateFieldRequest_identifierType, string(v.IdentifierType))
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.UpdateFieldRequest_name, *v.Name)
 	}
@@ -87,6 +94,13 @@ func (v *UpdateFieldInput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.UpdateFieldRequest_fieldId:
 			v.FieldId = new(string)
 			return d.ReadString(schemas.UpdateFieldRequest_fieldId, v.FieldId)
+		case schemas.UpdateFieldRequest_identifierType:
+			var ev string
+			if err := d.ReadString(schemas.UpdateFieldRequest_identifierType, &ev); err != nil {
+				return err
+			}
+			v.IdentifierType = types.IdentifierType(ev)
+			return nil
 		case schemas.UpdateFieldRequest_name:
 			v.Name = new(string)
 			return d.ReadString(schemas.UpdateFieldRequest_name, v.Name)

@@ -255,6 +255,7 @@ type ProcurementPortalName string
 const (
 	ProcurementPortalNameSapBusinessNetwork ProcurementPortalName = "SAP_BUSINESS_NETWORK"
 	ProcurementPortalNameCoupa              ProcurementPortalName = "COUPA"
+	ProcurementPortalNameJaggaer            ProcurementPortalName = "JAGGAER"
 	ProcurementPortalNameZip                ProcurementPortalName = "ZIP"
 	ProcurementPortalNameCustom             ProcurementPortalName = "CUSTOM"
 )
@@ -267,6 +268,7 @@ func (ProcurementPortalName) Values() []ProcurementPortalName {
 	return []ProcurementPortalName{
 		"SAP_BUSINESS_NETWORK",
 		"COUPA",
+		"JAGGAER",
 		"ZIP",
 		"CUSTOM",
 	}

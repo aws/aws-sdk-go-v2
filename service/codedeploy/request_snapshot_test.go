@@ -658,6 +658,7 @@ func TestCheckRequestSnapshot_CreateDeployment(t *testing.T) {
 				types.AutoScalingGroupProcess("Terminate"),
 			},
 		},
+		Priority: types.DeploymentPriority("NORMAL"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -967,6 +968,9 @@ func TestCheckRequestSnapshot_CreateDeploymentGroup(t *testing.T) {
 				types.AutoScalingGroupProcess("Terminate"),
 				types.AutoScalingGroupProcess("Terminate"),
 			},
+		},
+		DeploymentQueue: &types.DeploymentQueue{
+			Status: types.DeploymentQueueStatus("ENABLED"),
 		},
 		TerminationHookEnabled: ptr.Bool(true),
 	}
@@ -2240,6 +2244,9 @@ func TestCheckRequestSnapshot_UpdateDeploymentGroup(t *testing.T) {
 				types.AutoScalingGroupProcess("Terminate"),
 			},
 		},
+		DeploymentQueue: &types.DeploymentQueue{
+			Status: types.DeploymentQueueStatus("ENABLED"),
+		},
 		TerminationHookEnabled: ptr.Bool(true),
 	}
 	body := &bytes.Buffer{}
@@ -2729,6 +2736,7 @@ func TestUpdateRequestSnapshot_CreateDeployment(t *testing.T) {
 				types.AutoScalingGroupProcess("Terminate"),
 			},
 		},
+		Priority: types.DeploymentPriority("NORMAL"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -3038,6 +3046,9 @@ func TestUpdateRequestSnapshot_CreateDeploymentGroup(t *testing.T) {
 				types.AutoScalingGroupProcess("Terminate"),
 				types.AutoScalingGroupProcess("Terminate"),
 			},
+		},
+		DeploymentQueue: &types.DeploymentQueue{
+			Status: types.DeploymentQueueStatus("ENABLED"),
 		},
 		TerminationHookEnabled: ptr.Bool(true),
 	}
@@ -4310,6 +4321,9 @@ func TestUpdateRequestSnapshot_UpdateDeploymentGroup(t *testing.T) {
 				types.AutoScalingGroupProcess("Terminate"),
 				types.AutoScalingGroupProcess("Terminate"),
 			},
+		},
+		DeploymentQueue: &types.DeploymentQueue{
+			Status: types.DeploymentQueueStatus("ENABLED"),
 		},
 		TerminationHookEnabled: ptr.Bool(true),
 	}

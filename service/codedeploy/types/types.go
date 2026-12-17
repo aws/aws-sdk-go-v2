@@ -670,6 +670,9 @@ type DeploymentGroupInfo struct {
 	// The deployment group name.
 	DeploymentGroupName *string
 
+	// Information about deployment queuing for the deployment group.
+	DeploymentQueue *DeploymentQueue
+
 	// Information about the type of deployment, either in-place or blue/green, you
 	// want to run and whether to route deployment traffic behind a load balancer.
 	DeploymentStyle *DeploymentStyle
@@ -789,6 +792,11 @@ func (v *DeploymentGroupInfo) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DeploymentGroupName != nil {
 		s.WriteString(schemas.DeploymentGroupInfo_deploymentGroupName, *v.DeploymentGroupName)
 	}
+	if v.DeploymentQueue != nil {
+		s.WriteStruct(schemas.DeploymentGroupInfo_deploymentQueue)
+		v.DeploymentQueue.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.DeploymentStyle != nil {
 		s.WriteStruct(schemas.DeploymentGroupInfo_deploymentStyle)
 		v.DeploymentStyle.SerializeMembers(s)
@@ -884,6 +892,9 @@ func (v *DeploymentGroupInfo) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.DeploymentGroupInfo_deploymentGroupName:
 			v.DeploymentGroupName = new(string)
 			return d.ReadString(schemas.DeploymentGroupInfo_deploymentGroupName, v.DeploymentGroupName)
+		case schemas.DeploymentGroupInfo_deploymentQueue:
+			v.DeploymentQueue = &DeploymentQueue{}
+			return v.DeploymentQueue.Deserialize(d)
 		case schemas.DeploymentGroupInfo_deploymentStyle:
 			v.DeploymentStyle = &DeploymentStyle{}
 			return v.DeploymentStyle.Deserialize(d)
@@ -1075,6 +1086,14 @@ type DeploymentInfo struct {
 	// group before the most recent successful deployment.
 	PreviousRevision *RevisionLocation
 
+	// The priority from the CreateDeployment request. Valid values are NORMAL and
+	// EXPEDITED . If the request didn't specify a priority, the value is NORMAL . This
+	// value isn't set for rollbacks, for 'auto-update outdated instances' deployments,
+	// for deployments that Amazon EC2 Auto Scaling creates, or for blue/green
+	// deployments that CloudFormation creates. It also isn't set for deployments that
+	// were created before CodeDeploy started recording the priority.
+	Priority DeploymentPriority
+
 	// Information about deployments related to the specified deployment.
 	RelatedDeployments *RelatedDeployments
 
@@ -1103,6 +1122,12 @@ type DeploymentInfo struct {
 	// Indicates whether only instances that are not running the latest application
 	// revision are to be deployed to.
 	UpdateOutdatedInstancesOnly bool
+
+	// Information about why the deployment has not started yet and which deployment
+	// it is waiting behind. Present only while the deployment's status is Queued and
+	// it is waiting to start. It can also be absent for a waiting deployment, when its
+	// wait details could not be read.
+	WaitInfo *DeploymentWaitInfo
 
 	noSmithyDocumentSerde
 }
@@ -1207,6 +1232,9 @@ func (v *DeploymentInfo) SerializeMembers(s smithy.ShapeSerializer) {
 		v.PreviousRevision.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.Priority != "" {
+		s.WriteString(schemas.DeploymentInfo_priority, string(v.Priority))
+	}
 	if v.RelatedDeployments != nil {
 		s.WriteStruct(schemas.DeploymentInfo_relatedDeployments)
 		v.RelatedDeployments.SerializeMembers(s)
@@ -1235,6 +1263,11 @@ func (v *DeploymentInfo) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.UpdateOutdatedInstancesOnly != false {
 		s.WriteBool(schemas.DeploymentInfo_updateOutdatedInstancesOnly, v.UpdateOutdatedInstancesOnly)
+	}
+	if v.WaitInfo != nil {
+		s.WriteStruct(schemas.DeploymentInfo_waitInfo)
+		v.WaitInfo.SerializeMembers(s)
+		s.CloseStruct()
 	}
 }
 func (v *DeploymentInfo) Deserialize(d smithy.ShapeDeserializer) error {
@@ -1328,6 +1361,13 @@ func (v *DeploymentInfo) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.DeploymentInfo_previousRevision:
 			v.PreviousRevision = &RevisionLocation{}
 			return v.PreviousRevision.Deserialize(d)
+		case schemas.DeploymentInfo_priority:
+			var ev string
+			if err := d.ReadString(schemas.DeploymentInfo_priority, &ev); err != nil {
+				return err
+			}
+			v.Priority = DeploymentPriority(ev)
+			return nil
 		case schemas.DeploymentInfo_relatedDeployments:
 			v.RelatedDeployments = &RelatedDeployments{}
 			return v.RelatedDeployments.Deserialize(d)
@@ -1352,6 +1392,9 @@ func (v *DeploymentInfo) Deserialize(d smithy.ShapeDeserializer) error {
 			return v.TargetInstances.Deserialize(d)
 		case schemas.DeploymentInfo_updateOutdatedInstancesOnly:
 			return d.ReadBool(schemas.DeploymentInfo_updateOutdatedInstancesOnly, &v.UpdateOutdatedInstancesOnly)
+		case schemas.DeploymentInfo_waitInfo:
+			v.WaitInfo = &DeploymentWaitInfo{}
+			return v.WaitInfo.Deserialize(d)
 		}
 		return nil
 	})
@@ -1424,6 +1467,46 @@ func (v *DeploymentOverview) Deserialize(d smithy.ShapeDeserializer) error {
 			return d.ReadInt64(schemas.DeploymentOverview_Skipped, &v.Skipped)
 		case schemas.DeploymentOverview_Succeeded:
 			return d.ReadInt64(schemas.DeploymentOverview_Succeeded, &v.Succeeded)
+		}
+		return nil
+	})
+}
+
+// Information about deployment queuing for the deployment group.
+type DeploymentQueue struct {
+
+	// Indicates whether deployment queuing is turned on for the deployment group. If
+	// this option is set to ENABLED , a deployment created while another deployment is
+	// in progress waits with status Queued and starts when the deployment group is
+	// free. Only one such deployment can wait at a time. If this option is set to
+	// DISABLED or is unspecified, a deployment created while another deployment is in
+	// progress fails with DeploymentLimitExceededException .
+	Status DeploymentQueueStatus
+
+	noSmithyDocumentSerde
+}
+
+func (v *DeploymentQueue) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeploymentQueue)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeploymentQueue) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Status != "" {
+		s.WriteString(schemas.DeploymentQueue_status, string(v.Status))
+	}
+}
+func (v *DeploymentQueue) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DeploymentQueue, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DeploymentQueue_status:
+			var ev string
+			if err := d.ReadString(schemas.DeploymentQueue_status, &ev); err != nil {
+				return err
+			}
+			v.Status = DeploymentQueueStatus(ev)
+			return nil
 		}
 		return nil
 	})
@@ -1614,6 +1697,65 @@ func (v *DeploymentTarget) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.DeploymentTarget_lambdaTarget:
 			v.LambdaTarget = &LambdaTarget{}
 			return v.LambdaTarget.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Information about a deployment that is waiting to start.
+type DeploymentWaitInfo struct {
+
+	// Why the deployment is waiting. The valid value is:
+	//
+	//   - TARGET_BUSY : Another deployment is running in the deployment group, or the
+	//   group is reserved for a rollback. The deployment starts when the group is free.
+	//   Rollbacks start before deployments that you create.
+	//
+	// A waiting deployment fails with error code TIMEOUT if it waits longer than the
+	// maximum wait time, measured from when it was created. The default is 48 hours.
+	// Your account can have a different limit, from 1 hour to 7 days. Rollbacks can
+	// wait up to 7 days.
+	//
+	// This member is required.
+	Reason DeploymentWaitReason
+
+	// The ID of the deployment that this deployment is waiting behind. It can be a
+	// deployment that CodeDeploy created in your account, such as a rollback or an
+	// update of outdated instances. Deployments that Amazon EC2 Auto Scaling starts
+	// never block a waiting deployment, so they never appear here. Absent when no
+	// deployment is running in the deployment group.
+	WaitingBehindDeploymentId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *DeploymentWaitInfo) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeploymentWaitInfo)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeploymentWaitInfo) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Reason != "" {
+		s.WriteString(schemas.DeploymentWaitInfo_reason, string(v.Reason))
+	}
+	if v.WaitingBehindDeploymentId != nil {
+		s.WriteString(schemas.DeploymentWaitInfo_waitingBehindDeploymentId, *v.WaitingBehindDeploymentId)
+	}
+}
+func (v *DeploymentWaitInfo) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DeploymentWaitInfo, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DeploymentWaitInfo_reason:
+			var ev string
+			if err := d.ReadString(schemas.DeploymentWaitInfo_reason, &ev); err != nil {
+				return err
+			}
+			v.Reason = DeploymentWaitReason(ev)
+			return nil
+		case schemas.DeploymentWaitInfo_waitingBehindDeploymentId:
+			v.WaitingBehindDeploymentId = new(string)
+			return d.ReadString(schemas.DeploymentWaitInfo_waitingBehindDeploymentId, v.WaitingBehindDeploymentId)
 		}
 		return nil
 	})
@@ -2141,6 +2283,10 @@ type ErrorInformation struct {
 	//   - DEPLOYMENT_GROUP_MISSING: The deployment group was missing. This error code
 	//   is most likely raised if the deployment group is deleted after the deployment is
 	//   created, but before it is started.
+	//
+	//   - DEPLOYMENT_PREEMPTED: An expedited deployment replaced this deployment
+	//   while it was waiting to start. The deployment ends with status Stopped . It
+	//   didn't change any targets, so no rollback is needed.
 	//
 	//   - HEALTH_CONSTRAINTS: The deployment failed on too many instances to be
 	//   successfully deployed within the instance health constraints specified.

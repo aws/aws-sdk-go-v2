@@ -1168,23 +1168,6 @@ func validateBatchCreateRelatedItemIdentifierList(v []types.BatchCreateRelatedIt
 	}
 }
 
-func validateBatchGetFieldIdentifierList(v []types.FieldIdentifier) error {
-	if v == nil {
-		return nil
-	}
-	invalidParams := smithy.InvalidParamsError{Context: "BatchGetFieldIdentifierList"}
-	for i := range v {
-		if err := validateFieldIdentifier(&v[i]); err != nil {
-			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
-		}
-	}
-	if invalidParams.Len() > 0 {
-		return invalidParams
-	} else {
-		return nil
-	}
-}
-
 func validateBatchUpdateCaseIdentifier(v *types.BatchUpdateCaseIdentifier) error {
 	if v == nil {
 		return nil
@@ -1296,10 +1279,6 @@ func validateCaseEventIncludedData(v *types.CaseEventIncludedData) error {
 	invalidParams := smithy.InvalidParamsError{Context: "CaseEventIncludedData"}
 	if v.Fields == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Fields"))
-	} else if v.Fields != nil {
-		if err := validateFieldIdentifierList(v.Fields); err != nil {
-			invalidParams.AddNested("Fields", err.(smithy.InvalidParamsError))
-		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1380,38 +1359,6 @@ func validateCaseRuleDetails(v types.CaseRuleDetails) error {
 			invalidParams.AddNested("[required]", err.(smithy.InvalidParamsError))
 		}
 
-	}
-	if invalidParams.Len() > 0 {
-		return invalidParams
-	} else {
-		return nil
-	}
-}
-
-func validateCaseRuleIdentifier(v *types.CaseRuleIdentifier) error {
-	if v == nil {
-		return nil
-	}
-	invalidParams := smithy.InvalidParamsError{Context: "CaseRuleIdentifier"}
-	if v.Id == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("Id"))
-	}
-	if invalidParams.Len() > 0 {
-		return invalidParams
-	} else {
-		return nil
-	}
-}
-
-func validateCaseRuleIdentifierList(v []types.CaseRuleIdentifier) error {
-	if v == nil {
-		return nil
-	}
-	invalidParams := smithy.InvalidParamsError{Context: "CaseRuleIdentifierList"}
-	for i := range v {
-		if err := validateCaseRuleIdentifier(&v[i]); err != nil {
-			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
-		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1723,74 +1670,6 @@ func validateFieldGroup(v *types.FieldGroup) error {
 	invalidParams := smithy.InvalidParamsError{Context: "FieldGroup"}
 	if v.Fields == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Fields"))
-	} else if v.Fields != nil {
-		if err := validateFieldList(v.Fields); err != nil {
-			invalidParams.AddNested("Fields", err.(smithy.InvalidParamsError))
-		}
-	}
-	if invalidParams.Len() > 0 {
-		return invalidParams
-	} else {
-		return nil
-	}
-}
-
-func validateFieldIdentifier(v *types.FieldIdentifier) error {
-	if v == nil {
-		return nil
-	}
-	invalidParams := smithy.InvalidParamsError{Context: "FieldIdentifier"}
-	if v.Id == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("Id"))
-	}
-	if invalidParams.Len() > 0 {
-		return invalidParams
-	} else {
-		return nil
-	}
-}
-
-func validateFieldIdentifierList(v []types.FieldIdentifier) error {
-	if v == nil {
-		return nil
-	}
-	invalidParams := smithy.InvalidParamsError{Context: "FieldIdentifierList"}
-	for i := range v {
-		if err := validateFieldIdentifier(&v[i]); err != nil {
-			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
-		}
-	}
-	if invalidParams.Len() > 0 {
-		return invalidParams
-	} else {
-		return nil
-	}
-}
-
-func validateFieldItem(v *types.FieldItem) error {
-	if v == nil {
-		return nil
-	}
-	invalidParams := smithy.InvalidParamsError{Context: "FieldItem"}
-	if v.Id == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("Id"))
-	}
-	if invalidParams.Len() > 0 {
-		return invalidParams
-	} else {
-		return nil
-	}
-}
-
-func validateFieldList(v []types.FieldItem) error {
-	if v == nil {
-		return nil
-	}
-	invalidParams := smithy.InvalidParamsError{Context: "FieldList"}
-	for i := range v {
-		if err := validateFieldItem(&v[i]); err != nil {
-			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
-		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1863,10 +1742,6 @@ func validateFieldsConfiguration(v *types.FieldsConfiguration) error {
 	invalidParams := smithy.InvalidParamsError{Context: "FieldsConfiguration"}
 	if v.FieldIds == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("FieldIds"))
-	} else if v.FieldIds != nil {
-		if err := validateFieldIdentifierList(v.FieldIds); err != nil {
-			invalidParams.AddNested("FieldIds", err.(smithy.InvalidParamsError))
-		}
 	}
 	if v.SourceCaseId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("SourceCaseId"))
@@ -1900,9 +1775,6 @@ func validateFieldValue(v *types.FieldValue) error {
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "FieldValue"}
-	if v.Id == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("Id"))
-	}
 	if v.Value == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Value"))
 	}
@@ -2219,38 +2091,6 @@ func validateRequiredCaseRule(v *types.RequiredCaseRule) error {
 	}
 }
 
-func validateRequiredField(v *types.RequiredField) error {
-	if v == nil {
-		return nil
-	}
-	invalidParams := smithy.InvalidParamsError{Context: "RequiredField"}
-	if v.FieldId == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("FieldId"))
-	}
-	if invalidParams.Len() > 0 {
-		return invalidParams
-	} else {
-		return nil
-	}
-}
-
-func validateRequiredFieldList(v []types.RequiredField) error {
-	if v == nil {
-		return nil
-	}
-	invalidParams := smithy.InvalidParamsError{Context: "RequiredFieldList"}
-	for i := range v {
-		if err := validateRequiredField(&v[i]); err != nil {
-			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
-		}
-	}
-	if invalidParams.Len() > 0 {
-		return invalidParams
-	} else {
-		return nil
-	}
-}
-
 func validateSearchAllRelatedItemsSort(v *types.SearchAllRelatedItemsSort) error {
 	if v == nil {
 		return nil
@@ -2552,10 +2392,6 @@ func validateOpBatchGetCaseRuleInput(v *BatchGetCaseRuleInput) error {
 	}
 	if v.CaseRules == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("CaseRules"))
-	} else if v.CaseRules != nil {
-		if err := validateCaseRuleIdentifierList(v.CaseRules); err != nil {
-			invalidParams.AddNested("CaseRules", err.(smithy.InvalidParamsError))
-		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -2574,10 +2410,6 @@ func validateOpBatchGetFieldInput(v *BatchGetFieldInput) error {
 	}
 	if v.Fields == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Fields"))
-	} else if v.Fields != nil {
-		if err := validateBatchGetFieldIdentifierList(v.Fields); err != nil {
-			invalidParams.AddNested("Fields", err.(smithy.InvalidParamsError))
-		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -2648,12 +2480,7 @@ func validateOpCreateCaseInput(v *CreateCaseInput) error {
 	if v.DomainId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("DomainId"))
 	}
-	if v.TemplateId == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("TemplateId"))
-	}
-	if v.Fields == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("Fields"))
-	} else if v.Fields != nil {
+	if v.Fields != nil {
 		if err := validateFieldValueList(v.Fields); err != nil {
 			invalidParams.AddNested("Fields", err.(smithy.InvalidParamsError))
 		}
@@ -2794,11 +2621,6 @@ func validateOpCreateTemplateInput(v *CreateTemplateInput) error {
 	}
 	if v.Name == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Name"))
-	}
-	if v.RequiredFields != nil {
-		if err := validateRequiredFieldList(v.RequiredFields); err != nil {
-			invalidParams.AddNested("RequiredFields", err.(smithy.InvalidParamsError))
-		}
 	}
 	if v.Rules != nil {
 		if err := validateTemplateCaseRuleList(v.Rules); err != nil {
@@ -2986,13 +2808,6 @@ func validateOpGetCaseInput(v *GetCaseInput) error {
 	}
 	if v.DomainId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("DomainId"))
-	}
-	if v.Fields == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("Fields"))
-	} else if v.Fields != nil {
-		if err := validateFieldIdentifierList(v.Fields); err != nil {
-			invalidParams.AddNested("Fields", err.(smithy.InvalidParamsError))
-		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -3246,11 +3061,6 @@ func validateOpSearchCasesInput(v *SearchCasesInput) error {
 			invalidParams.AddNested("Sorts", err.(smithy.InvalidParamsError))
 		}
 	}
-	if v.Fields != nil {
-		if err := validateFieldIdentifierList(v.Fields); err != nil {
-			invalidParams.AddNested("Fields", err.(smithy.InvalidParamsError))
-		}
-	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -3354,9 +3164,7 @@ func validateOpUpdateCaseInput(v *UpdateCaseInput) error {
 	if v.CaseId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("CaseId"))
 	}
-	if v.Fields == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("Fields"))
-	} else if v.Fields != nil {
+	if v.Fields != nil {
 		if err := validateFieldValueList(v.Fields); err != nil {
 			invalidParams.AddNested("Fields", err.(smithy.InvalidParamsError))
 		}
@@ -3475,11 +3283,6 @@ func validateOpUpdateTemplateInput(v *UpdateTemplateInput) error {
 	}
 	if v.TemplateId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("TemplateId"))
-	}
-	if v.RequiredFields != nil {
-		if err := validateRequiredFieldList(v.RequiredFields); err != nil {
-			invalidParams.AddNested("RequiredFields", err.(smithy.InvalidParamsError))
-		}
 	}
 	if v.Rules != nil {
 		if err := validateTemplateCaseRuleList(v.Rules); err != nil {

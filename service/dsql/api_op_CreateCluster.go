@@ -13,9 +13,10 @@ import (
 )
 
 // The CreateCluster API allows you to create both single-Region clusters and
-// multi-Region clusters. With the addition of the multiRegionProperties parameter,
-// you can create a cluster with witness Region support and establish peer
-// relationships with clusters in other Regions during creation.
+// multi-Region clusters. Use the multiRegionProperties parameter to create a
+// cluster that is part of a multi-Region cluster. A multi-Region cluster has
+// either two peer Regions and a witness Region, or three peer Regions and no
+// witness Region.
 //
 // Creating multi-Region clusters requires additional IAM permissions beyond those
 // needed for single-Region clusters, as detailed in the Required permissions
@@ -113,8 +114,9 @@ type CreateClusterInput struct {
 	// enabled.
 	MetricGroups []types.MetricGroupRequest
 
-	// The configuration settings when creating a multi-Region cluster, including the
-	// witness region and linked cluster properties.
+	// Specifies the multi-Region cluster configuration for the new cluster, such as
+	// the multiRegionEnabled setting, a witness Region, or a set of linked clusters.
+	// The members you provide depend on the cluster's topology.
 	MultiRegionProperties *types.MultiRegionProperties
 
 	// An optional resource-based policy document in JSON format that defines access

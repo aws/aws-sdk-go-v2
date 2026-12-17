@@ -51,6 +51,10 @@ type UpdateLayoutInput struct {
 	// fields.
 	Content types.LayoutContent
 
+	// Specifies how to read layoutId . To identify the layout by its name, set this to
+	// NAME . The default is ID .
+	IdentifierType types.IdentifierType
+
 	// The name of the layout. It must be unique per domain.
 	Name *string
 
@@ -70,6 +74,9 @@ func (v *UpdateLayoutInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DomainId != nil {
 		s.WriteString(schemas.UpdateLayoutRequest_domainId, *v.DomainId)
 	}
+	if v.IdentifierType != "" {
+		s.WriteString(schemas.UpdateLayoutRequest_identifierType, string(v.IdentifierType))
+	}
 	if v.LayoutId != nil {
 		s.WriteString(schemas.UpdateLayoutRequest_layoutId, *v.LayoutId)
 	}
@@ -85,6 +92,13 @@ func (v *UpdateLayoutInput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.UpdateLayoutRequest_domainId:
 			v.DomainId = new(string)
 			return d.ReadString(schemas.UpdateLayoutRequest_domainId, v.DomainId)
+		case schemas.UpdateLayoutRequest_identifierType:
+			var ev string
+			if err := d.ReadString(schemas.UpdateLayoutRequest_identifierType, &ev); err != nil {
+				return err
+			}
+			v.IdentifierType = types.IdentifierType(ev)
+			return nil
 		case schemas.UpdateLayoutRequest_layoutId:
 			v.LayoutId = new(string)
 			return d.ReadString(schemas.UpdateLayoutRequest_layoutId, v.LayoutId)

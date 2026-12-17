@@ -60,6 +60,10 @@ type UpdateTemplateInput struct {
 	// A brief description of the template.
 	Description *string
 
+	// Specifies how to read templateId . To identify the template by its name, set
+	// this to NAME . The default is ID .
+	IdentifierType types.IdentifierType
+
 	// Configuration of layouts associated to the template.
 	LayoutConfiguration *types.LayoutConfiguration
 
@@ -103,6 +107,9 @@ func (v *UpdateTemplateInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DomainId != nil {
 		s.WriteString(schemas.UpdateTemplateRequest_domainId, *v.DomainId)
 	}
+	if v.IdentifierType != "" {
+		s.WriteString(schemas.UpdateTemplateRequest_identifierType, string(v.IdentifierType))
+	}
 	if v.LayoutConfiguration != nil {
 		s.WriteStruct(schemas.UpdateTemplateRequest_layoutConfiguration)
 		v.LayoutConfiguration.SerializeMembers(s)
@@ -136,6 +143,13 @@ func (v *UpdateTemplateInput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.UpdateTemplateRequest_domainId:
 			v.DomainId = new(string)
 			return d.ReadString(schemas.UpdateTemplateRequest_domainId, v.DomainId)
+		case schemas.UpdateTemplateRequest_identifierType:
+			var ev string
+			if err := d.ReadString(schemas.UpdateTemplateRequest_identifierType, &ev); err != nil {
+				return err
+			}
+			v.IdentifierType = types.IdentifierType(ev)
+			return nil
 		case schemas.UpdateTemplateRequest_layoutConfiguration:
 			v.LayoutConfiguration = &types.LayoutConfiguration{}
 			return v.LayoutConfiguration.Deserialize(d)

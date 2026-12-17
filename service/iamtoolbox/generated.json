@@ -10,6 +10,7 @@
         "api_client_test.go",
         "api_op_GetRequestAuthorizationDetails.go",
         "api_op_GetRequestAuthorizationPolicy.go",
+        "api_op_TestRequestAuthorizationPolicies.go",
         "auth.go",
         "common_serde.go",
         "doc.go",

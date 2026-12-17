@@ -5,6 +5,7 @@ package connectcases
 import (
 	"context"
 	"github.com/aws/aws-sdk-go-v2/service/connectcases/schemas"
+	"github.com/aws/aws-sdk-go-v2/service/connectcases/types"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
@@ -51,6 +52,10 @@ type DeleteRelatedItemInput struct {
 	// This member is required.
 	RelatedItemId *string
 
+	// Specifies how to read caseId . To identify the case by its reference ID, set
+	// this to NAME . The default is ID .
+	IdentifierType types.IdentifierType
+
 	noSmithyDocumentSerde
 }
 
@@ -66,6 +71,9 @@ func (v *DeleteRelatedItemInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.DomainId != nil {
 		s.WriteString(schemas.DeleteRelatedItemRequest_domainId, *v.DomainId)
+	}
+	if v.IdentifierType != "" {
+		s.WriteString(schemas.DeleteRelatedItemRequest_identifierType, string(v.IdentifierType))
 	}
 	if v.RelatedItemId != nil {
 		s.WriteString(schemas.DeleteRelatedItemRequest_relatedItemId, *v.RelatedItemId)

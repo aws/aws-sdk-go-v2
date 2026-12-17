@@ -10,7 +10,8 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Attempts to stop an ongoing deployment.
+// Attempts to stop an ongoing deployment, or a deployment that is waiting to
+// start.
 func (c *Client) StopDeployment(ctx context.Context, params *StopDeploymentInput, optFns ...func(*Options)) (*StopDeploymentOutput, error) {
 	if params == nil {
 		params = &StopDeploymentInput{}

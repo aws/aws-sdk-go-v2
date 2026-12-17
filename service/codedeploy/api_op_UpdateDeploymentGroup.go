@@ -66,6 +66,9 @@ type UpdateDeploymentGroupInput struct {
 	// The replacement deployment configuration name to use, if you want to change it.
 	DeploymentConfigName *string
 
+	// Information about deployment queuing for the deployment group.
+	DeploymentQueue *types.DeploymentQueue
+
 	// Information about the type of deployment, either in-place or blue/green, you
 	// want to run and whether to route deployment traffic behind a load balancer.
 	DeploymentStyle *types.DeploymentStyle
@@ -180,6 +183,11 @@ func (v *UpdateDeploymentGroupInput) SerializeMembers(s smithy.ShapeSerializer) 
 	}
 	if v.DeploymentConfigName != nil {
 		s.WriteString(schemas.UpdateDeploymentGroupInput_deploymentConfigName, *v.DeploymentConfigName)
+	}
+	if v.DeploymentQueue != nil {
+		s.WriteStruct(schemas.UpdateDeploymentGroupInput_deploymentQueue)
+		v.DeploymentQueue.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.DeploymentStyle != nil {
 		s.WriteStruct(schemas.UpdateDeploymentGroupInput_deploymentStyle)

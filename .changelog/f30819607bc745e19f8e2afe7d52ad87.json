@@ -1,0 +1,8 @@
+{
+    "id": "f3081960-7bc7-45e1-9f8e-2afe7d52ad87",
+    "type": "feature",
+    "description": "Added support for Amazon Aurora DSQL multi-Region clusters across three Regions, with no witness Region. Adds the multiRegionEnabled parameter to multiRegionProperties in CreateCluster and UpdateCluster.",
+    "modules": [
+        "service/dsql"
+    ]
+}

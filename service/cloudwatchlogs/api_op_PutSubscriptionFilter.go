@@ -51,7 +51,8 @@ import (
 // Lambda function or an OTLP endpoint, you must also have the iam:PassRole
 // permission. For an OTLP endpoint, you don't need iam:PassRole . Instead, you
 // must also have permission to read the secret referenced in otlpDestination :
-// secretsmanager:GetSecretValue on the secret and kms:Decrypt on its key.
+// secretsmanager:GetSecretValue on the secret and kms:Decrypt on its key. If you
+// can't read the secret, the request fails with AccessDeniedException .
 //
 // [PutDestination]: https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDestination.html
 // [PutLogEvents]: https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutLogEvents.html

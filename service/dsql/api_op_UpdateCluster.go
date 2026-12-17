@@ -13,8 +13,9 @@ import (
 )
 
 // The UpdateCluster API allows you to modify both single-Region and multi-Region
-// cluster configurations. With the multiRegionProperties parameter, you can set
-// the witness Region and peer clusters of a multi-Region cluster.
+// cluster configurations. Use the multiRegionProperties parameter to set the peer
+// clusters of a multi-Region cluster. For a cluster that has a witness Region, you
+// can also set the witness Region.
 //
 // UpdateCluster accepts multiRegionProperties when a multi-Region cluster is in
 // the PENDING_SETUP state. After peering completes, UpdateCluster rejects any

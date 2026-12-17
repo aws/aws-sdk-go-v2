@@ -45,6 +45,10 @@ type SearchRelatedItemsInput struct {
 	// The list of types of related items and their parameters to use for filtering.
 	Filters []types.RelatedItemTypeFilter
 
+	// Specifies how to read caseId . To identify the case by its reference ID, set
+	// this to NAME . The default is ID .
+	IdentifierType types.IdentifierType
+
 	// The maximum number of results to return per page.
 	MaxResults *int32
 
@@ -71,6 +75,9 @@ func (v *SearchRelatedItemsInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Filters != nil {
 		serializeRelatedItemFilterList(s, schemas.SearchRelatedItemsRequest_filters, v.Filters)
 	}
+	if v.IdentifierType != "" {
+		s.WriteString(schemas.SearchRelatedItemsRequest_identifierType, string(v.IdentifierType))
+	}
 	if v.MaxResults != nil {
 		s.WriteInt32(schemas.SearchRelatedItemsRequest_maxResults, *v.MaxResults)
 	}
@@ -89,6 +96,13 @@ func (v *SearchRelatedItemsInput) Deserialize(d smithy.ShapeDeserializer) error 
 			return d.ReadString(schemas.SearchRelatedItemsRequest_domainId, v.DomainId)
 		case schemas.SearchRelatedItemsRequest_filters:
 			return deserializeRelatedItemFilterList(d, schemas.SearchRelatedItemsRequest_filters, &v.Filters)
+		case schemas.SearchRelatedItemsRequest_identifierType:
+			var ev string
+			if err := d.ReadString(schemas.SearchRelatedItemsRequest_identifierType, &ev); err != nil {
+				return err
+			}
+			v.IdentifierType = types.IdentifierType(ev)
+			return nil
 		case schemas.SearchRelatedItemsRequest_maxResults:
 			v.MaxResults = new(int32)
 			return d.ReadInt32(schemas.SearchRelatedItemsRequest_maxResults, v.MaxResults)

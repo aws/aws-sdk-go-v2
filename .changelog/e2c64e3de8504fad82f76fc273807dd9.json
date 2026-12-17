@@ -1,0 +1,8 @@
+{
+    "id": "e2c64e3d-e850-4fad-82f7-6fc273807dd9",
+    "type": "feature",
+    "description": "Adds support for queuing CodeDeploy deployments when a deployment group already has a deployment in progress.",
+    "modules": [
+        "service/codedeploy"
+    ]
+}

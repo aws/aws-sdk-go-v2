@@ -513,6 +513,8 @@ func (v *ClaimFilterOption) Deserialize(d smithy.ShapeDeserializer) error {
 //
 //   - For Anywhere fleets, a compute is a computing resource that you provide and
 //     is registered to the fleet.
+//
+//   - For managed container fleets, a compute is a container group in the fleet.
 type Compute struct {
 
 	// The ARN that is assigned to a compute resource and uniquely identifies it. ARNs

@@ -1,5 +1,5 @@
-POST /domains/__DomainId__/cases/__CaseId__
+POST /domains/__DomainId__/cases/__CaseId__?identifierType=ID
 
 Content-Type: application/json
 
-{"fields":[{"id":"__Id__"},{"id":"__Id__"}],"nextToken":"__NextToken__"}
+{"fields":[{"id":"__Id__","name":"__Name__"},{"id":"__Id__","name":"__Name__"}],"nextToken":"__NextToken__"}

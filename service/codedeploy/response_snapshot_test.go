@@ -595,6 +595,9 @@ func TestCheckResponseSnapshot_BatchGetDeploymentGroups(t *testing.T) {
 						types.AutoScalingGroupProcess("Terminate"),
 					},
 				},
+				DeploymentQueue: &types.DeploymentQueue{
+					Status: types.DeploymentQueueStatus("ENABLED"),
+				},
 				TerminationHookEnabled: true,
 			},
 			{
@@ -864,6 +867,9 @@ func TestCheckResponseSnapshot_BatchGetDeploymentGroups(t *testing.T) {
 						types.AutoScalingGroupProcess("Terminate"),
 						types.AutoScalingGroupProcess("Terminate"),
 					},
+				},
+				DeploymentQueue: &types.DeploymentQueue{
+					Status: types.DeploymentQueueStatus("ENABLED"),
 				},
 				TerminationHookEnabled: true,
 			},
@@ -1602,6 +1608,11 @@ func TestCheckResponseSnapshot_BatchGetDeployments(t *testing.T) {
 						types.AutoScalingGroupProcess("Terminate"),
 					},
 				},
+				WaitInfo: &types.DeploymentWaitInfo{
+					Reason:                    types.DeploymentWaitReason("TARGET_BUSY"),
+					WaitingBehindDeploymentId: ptr.String("__WaitingBehindDeploymentId__"),
+				},
+				Priority: types.DeploymentPriority("NORMAL"),
 			},
 			{
 				ApplicationName:      ptr.String("__ApplicationName__"),
@@ -1846,6 +1857,11 @@ func TestCheckResponseSnapshot_BatchGetDeployments(t *testing.T) {
 						types.AutoScalingGroupProcess("Terminate"),
 					},
 				},
+				WaitInfo: &types.DeploymentWaitInfo{
+					Reason:                    types.DeploymentWaitReason("TARGET_BUSY"),
+					WaitingBehindDeploymentId: ptr.String("__WaitingBehindDeploymentId__"),
+				},
+				Priority: types.DeploymentPriority("NORMAL"),
 			},
 		},
 	}
@@ -2104,6 +2120,7 @@ func TestCheckResponseSnapshot_CreateDeployment(t *testing.T) {
 				types.AutoScalingGroupProcess("Terminate"),
 			},
 		},
+		Priority: types.DeploymentPriority("NORMAL"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -2405,6 +2422,9 @@ func TestCheckResponseSnapshot_CreateDeploymentGroup(t *testing.T) {
 				types.AutoScalingGroupProcess("Terminate"),
 				types.AutoScalingGroupProcess("Terminate"),
 			},
+		},
+		DeploymentQueue: &types.DeploymentQueue{
+			Status: types.DeploymentQueueStatus("ENABLED"),
 		},
 		TerminationHookEnabled: ptr.Bool(true),
 	})
@@ -2910,6 +2930,11 @@ func TestCheckResponseSnapshot_GetDeployment(t *testing.T) {
 					types.AutoScalingGroupProcess("Terminate"),
 				},
 			},
+			WaitInfo: &types.DeploymentWaitInfo{
+				Reason:                    types.DeploymentWaitReason("TARGET_BUSY"),
+				WaitingBehindDeploymentId: ptr.String("__WaitingBehindDeploymentId__"),
+			},
+			Priority: types.DeploymentPriority("NORMAL"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetDeployment.response")
@@ -3251,6 +3276,9 @@ func TestCheckResponseSnapshot_GetDeploymentGroup(t *testing.T) {
 					types.AutoScalingGroupProcess("Terminate"),
 					types.AutoScalingGroupProcess("Terminate"),
 				},
+			},
+			DeploymentQueue: &types.DeploymentQueue{
+				Status: types.DeploymentQueueStatus("ENABLED"),
 			},
 			TerminationHookEnabled: true,
 		},
@@ -4429,6 +4457,9 @@ func TestCheckResponseSnapshot_UpdateDeploymentGroup(t *testing.T) {
 				types.AutoScalingGroupProcess("Terminate"),
 			},
 		},
+		DeploymentQueue: &types.DeploymentQueue{
+			Status: types.DeploymentQueueStatus("ENABLED"),
+		},
 		TerminationHookEnabled: ptr.Bool(true),
 	})
 	if err != nil {
@@ -4553,6 +4584,7 @@ func TestCheckResponseSnapshot_Error_AlarmsLimitExceededException(t *testing.T) 
 				types.AutoScalingGroupProcess("Terminate"),
 			},
 		},
+		Priority: types.DeploymentPriority("NORMAL"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -5438,6 +5470,9 @@ func TestCheckResponseSnapshot_Error_DeploymentGroupAlreadyExistsException(t *te
 				types.AutoScalingGroupProcess("Terminate"),
 			},
 		},
+		DeploymentQueue: &types.DeploymentQueue{
+			Status: types.DeploymentQueueStatus("ENABLED"),
+		},
 		TerminationHookEnabled: ptr.Bool(true),
 	})
 	if opErr == nil {
@@ -5566,6 +5601,7 @@ func TestCheckResponseSnapshot_Error_DeploymentGroupDoesNotExistException(t *tes
 				types.AutoScalingGroupProcess("Terminate"),
 			},
 		},
+		Priority: types.DeploymentPriority("NORMAL"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -5825,6 +5861,9 @@ func TestCheckResponseSnapshot_Error_DeploymentGroupLimitExceededException(t *te
 				types.AutoScalingGroupProcess("Terminate"),
 			},
 		},
+		DeploymentQueue: &types.DeploymentQueue{
+			Status: types.DeploymentQueueStatus("ENABLED"),
+		},
 		TerminationHookEnabled: ptr.Bool(true),
 	})
 	if opErr == nil {
@@ -6043,6 +6082,7 @@ func TestCheckResponseSnapshot_Error_DeploymentLimitExceededException(t *testing
 				types.AutoScalingGroupProcess("Terminate"),
 			},
 		},
+		Priority: types.DeploymentPriority("NORMAL"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -6294,6 +6334,7 @@ func TestCheckResponseSnapshot_Error_DescriptionTooLongException(t *testing.T) {
 				types.AutoScalingGroupProcess("Terminate"),
 			},
 		},
+		Priority: types.DeploymentPriority("NORMAL"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -6552,6 +6593,9 @@ func TestCheckResponseSnapshot_Error_ECSServiceMappingLimitExceededException(t *
 				types.AutoScalingGroupProcess("Terminate"),
 				types.AutoScalingGroupProcess("Terminate"),
 			},
+		},
+		DeploymentQueue: &types.DeploymentQueue{
+			Status: types.DeploymentQueueStatus("ENABLED"),
 		},
 		TerminationHookEnabled: ptr.Bool(true),
 	})
@@ -7062,6 +7106,7 @@ func TestCheckResponseSnapshot_Error_InvalidAlarmConfigException(t *testing.T) {
 				types.AutoScalingGroupProcess("Terminate"),
 			},
 		},
+		Priority: types.DeploymentPriority("NORMAL"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -7290,6 +7335,7 @@ func TestCheckResponseSnapshot_Error_InvalidAutoRollbackConfigException(t *testi
 				types.AutoScalingGroupProcess("Terminate"),
 			},
 		},
+		Priority: types.DeploymentPriority("NORMAL"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -7417,6 +7463,7 @@ func TestCheckResponseSnapshot_Error_InvalidAutoScalingGroupException(t *testing
 				types.AutoScalingGroupProcess("Terminate"),
 			},
 		},
+		Priority: types.DeploymentPriority("NORMAL"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -7544,6 +7591,7 @@ func TestCheckResponseSnapshot_Error_InvalidAutoScalingGroupProcessToSuspendExce
 				types.AutoScalingGroupProcess("Terminate"),
 			},
 		},
+		Priority: types.DeploymentPriority("NORMAL"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -7803,6 +7851,9 @@ func TestCheckResponseSnapshot_Error_InvalidBlueGreenDeploymentConfigurationExce
 				types.AutoScalingGroupProcess("Terminate"),
 			},
 		},
+		DeploymentQueue: &types.DeploymentQueue{
+			Status: types.DeploymentQueueStatus("ENABLED"),
+		},
 		TerminationHookEnabled: ptr.Bool(true),
 	})
 	if opErr == nil {
@@ -8028,6 +8079,7 @@ func TestCheckResponseSnapshot_Error_InvalidDeploymentConfigNameException(t *tes
 				types.AutoScalingGroupProcess("Terminate"),
 			},
 		},
+		Priority: types.DeploymentPriority("NORMAL"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -8413,6 +8465,9 @@ func TestCheckResponseSnapshot_Error_InvalidDeploymentStyleException(t *testing.
 				types.AutoScalingGroupProcess("Terminate"),
 			},
 		},
+		DeploymentQueue: &types.DeploymentQueue{
+			Status: types.DeploymentQueueStatus("ENABLED"),
+		},
 		TerminationHookEnabled: ptr.Bool(true),
 	})
 	if opErr == nil {
@@ -8732,6 +8787,9 @@ func TestCheckResponseSnapshot_Error_InvalidEC2TagCombinationException(t *testin
 				types.AutoScalingGroupProcess("Terminate"),
 			},
 		},
+		DeploymentQueue: &types.DeploymentQueue{
+			Status: types.DeploymentQueueStatus("ENABLED"),
+		},
 		TerminationHookEnabled: ptr.Bool(true),
 	})
 	if opErr == nil {
@@ -8992,6 +9050,9 @@ func TestCheckResponseSnapshot_Error_InvalidEC2TagException(t *testing.T) {
 				types.AutoScalingGroupProcess("Terminate"),
 			},
 		},
+		DeploymentQueue: &types.DeploymentQueue{
+			Status: types.DeploymentQueueStatus("ENABLED"),
+		},
 		TerminationHookEnabled: ptr.Bool(true),
 	})
 	if opErr == nil {
@@ -9120,6 +9181,7 @@ func TestCheckResponseSnapshot_Error_InvalidECSServiceException(t *testing.T) {
 				types.AutoScalingGroupProcess("Terminate"),
 			},
 		},
+		Priority: types.DeploymentPriority("NORMAL"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -9285,6 +9347,7 @@ func TestCheckResponseSnapshot_Error_InvalidFileExistsBehaviorException(t *testi
 				types.AutoScalingGroupProcess("Terminate"),
 			},
 		},
+		Priority: types.DeploymentPriority("NORMAL"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -9412,6 +9475,7 @@ func TestCheckResponseSnapshot_Error_InvalidGitHubAccountTokenException(t *testi
 				types.AutoScalingGroupProcess("Terminate"),
 			},
 		},
+		Priority: types.DeploymentPriority("NORMAL"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -9624,6 +9688,7 @@ func TestCheckResponseSnapshot_Error_InvalidIgnoreApplicationStopFailuresValueEx
 				types.AutoScalingGroupProcess("Terminate"),
 			},
 		},
+		Priority: types.DeploymentPriority("NORMAL"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -9751,6 +9816,7 @@ func TestCheckResponseSnapshot_Error_InvalidInputException(t *testing.T) {
 				types.AutoScalingGroupProcess("Terminate"),
 			},
 		},
+		Priority: types.DeploymentPriority("NORMAL"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -10081,6 +10147,7 @@ func TestCheckResponseSnapshot_Error_InvalidLoadBalancerInfoException(t *testing
 				types.AutoScalingGroupProcess("Terminate"),
 			},
 		},
+		Priority: types.DeploymentPriority("NORMAL"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -10424,6 +10491,9 @@ func TestCheckResponseSnapshot_Error_InvalidOnPremisesTagCombinationException(t 
 				types.AutoScalingGroupProcess("Terminate"),
 			},
 		},
+		DeploymentQueue: &types.DeploymentQueue{
+			Status: types.DeploymentQueueStatus("ENABLED"),
+		},
 		TerminationHookEnabled: ptr.Bool(true),
 	})
 	if opErr == nil {
@@ -10692,6 +10762,7 @@ func TestCheckResponseSnapshot_Error_InvalidRoleException(t *testing.T) {
 				types.AutoScalingGroupProcess("Terminate"),
 			},
 		},
+		Priority: types.DeploymentPriority("NORMAL"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -11171,6 +11242,9 @@ func TestCheckResponseSnapshot_Error_InvalidTargetGroupPairException(t *testing.
 				types.AutoScalingGroupProcess("Terminate"),
 			},
 		},
+		DeploymentQueue: &types.DeploymentQueue{
+			Status: types.DeploymentQueueStatus("ENABLED"),
+		},
 		TerminationHookEnabled: ptr.Bool(true),
 	})
 	if opErr == nil {
@@ -11299,6 +11373,7 @@ func TestCheckResponseSnapshot_Error_InvalidTargetInstancesException(t *testing.
 				types.AutoScalingGroupProcess("Terminate"),
 			},
 		},
+		Priority: types.DeploymentPriority("NORMAL"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -11464,6 +11539,7 @@ func TestCheckResponseSnapshot_Error_InvalidTrafficRoutingConfigurationException
 				types.AutoScalingGroupProcess("Terminate"),
 			},
 		},
+		Priority: types.DeploymentPriority("NORMAL"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -11723,6 +11799,9 @@ func TestCheckResponseSnapshot_Error_InvalidTriggerConfigException(t *testing.T)
 				types.AutoScalingGroupProcess("Terminate"),
 			},
 		},
+		DeploymentQueue: &types.DeploymentQueue{
+			Status: types.DeploymentQueueStatus("ENABLED"),
+		},
 		TerminationHookEnabled: ptr.Bool(true),
 	})
 	if opErr == nil {
@@ -11851,6 +11930,7 @@ func TestCheckResponseSnapshot_Error_InvalidUpdateOutdatedInstancesOnlyValueExce
 				types.AutoScalingGroupProcess("Terminate"),
 			},
 		},
+		Priority: types.DeploymentPriority("NORMAL"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -12190,6 +12270,9 @@ func TestCheckResponseSnapshot_Error_LifecycleHookLimitExceededException(t *test
 				types.AutoScalingGroupProcess("Terminate"),
 			},
 		},
+		DeploymentQueue: &types.DeploymentQueue{
+			Status: types.DeploymentQueueStatus("ENABLED"),
+		},
 		TerminationHookEnabled: ptr.Bool(true),
 	})
 	if opErr == nil {
@@ -12429,6 +12512,7 @@ func TestCheckResponseSnapshot_Error_RevisionDoesNotExistException(t *testing.T)
 				types.AutoScalingGroupProcess("Terminate"),
 			},
 		},
+		Priority: types.DeploymentPriority("NORMAL"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -12760,6 +12844,9 @@ func TestCheckResponseSnapshot_Error_RoleRequiredException(t *testing.T) {
 				types.AutoScalingGroupProcess("Terminate"),
 				types.AutoScalingGroupProcess("Terminate"),
 			},
+		},
+		DeploymentQueue: &types.DeploymentQueue{
+			Status: types.DeploymentQueueStatus("ENABLED"),
 		},
 		TerminationHookEnabled: ptr.Bool(true),
 	})
@@ -13101,6 +13188,9 @@ func TestCheckResponseSnapshot_Error_TagSetListLimitExceededException(t *testing
 				types.AutoScalingGroupProcess("Terminate"),
 			},
 		},
+		DeploymentQueue: &types.DeploymentQueue{
+			Status: types.DeploymentQueueStatus("ENABLED"),
+		},
 		TerminationHookEnabled: ptr.Bool(true),
 	})
 	if opErr == nil {
@@ -13398,6 +13488,9 @@ func TestCheckResponseSnapshot_Error_TriggerTargetsLimitExceededException(t *tes
 				types.AutoScalingGroupProcess("Terminate"),
 				types.AutoScalingGroupProcess("Terminate"),
 			},
+		},
+		DeploymentQueue: &types.DeploymentQueue{
+			Status: types.DeploymentQueueStatus("ENABLED"),
 		},
 		TerminationHookEnabled: ptr.Bool(true),
 	})

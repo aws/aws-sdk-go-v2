@@ -41,8 +41,8 @@ type CreateTrustStoreInput struct {
 	// A complex type that contains zero or more Tag elements.
 	Tags *types.Tags
 
-	// A Boolean that determines whether to use the CA certificate's OCSP endpoint to
-	// check certificate revocation status.
+	// A boolean. When true, performs real-time certificate revocation checks by
+	// querying the OCSP endpoint specified within the client certificate.
 	UseClientCertificateOCSPEndpoint *bool
 
 	noSmithyDocumentSerde

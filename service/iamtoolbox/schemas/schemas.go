@@ -36,6 +36,7 @@ func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMember
 
 var ePWLV,
 	enUV6,
+	e8Wax,
 	eYg4O,
 	erhKV, eeVOu,
 	etory, e6JME,
@@ -56,6 +57,8 @@ var ePWLV,
 	eLA5a, ewpiH,
 	ekglb, eX3pm, e2hvA, enirf, eMMBu, ePrjQ,
 	ebOr7, eibva,
+	erJJc, enVE5, eWj8u,
+	eGHDz, e4fZS,
 	eda2u, eiwJP, eN1AQ,
 	eKfar, etM6p, e5g7v, eIuJm, eFcJR, ew2Oz, eNZMs, ehDzD,
 	e08lf, eN6OV,
@@ -66,10 +69,13 @@ var ePWLV,
 	ecefp, eMJRZ, eZNDC,
 	eg1zL, eJxRp, e7Ejx, ehtvR, ealn3,
 	evQGR, eGZZf, eRdzJ,
-	evdA3, eVsR9 smithy.SchemaExtensions
+	evdA3, eVsR9,
+	e7uqA, ezw4b, ervi9,
+	eyFQP, eauml, eXaoJ smithy.SchemaExtensions
 
 var iPWLV = n("GetRequestAuthorizationDetails")
 var inUV6 = n("GetRequestAuthorizationPolicy")
+var i8Wax = n("TestRequestAuthorizationPolicies")
 var iYg4O = n("AuthRequestService")
 var irhKV = n("AccessDeniedException")
 var itory = n("AttachedTo")
@@ -90,6 +96,8 @@ var iA2b8 = n("MatchedStatement")
 var iLA5a = n("MatchedStatementList")
 var ikglb = n("PolicyInfo")
 var ibOr7 = n("PolicyInfoList")
+var irJJc = n("PolicyOverride")
+var iGHDz = n("PolicyOverrideList")
 var ida2u = n("PolicySource")
 var iKfar = n("PolicyType")
 var i08lf = n("PolicyTypeList")
@@ -101,6 +109,8 @@ var icefp = n("GetRequestAuthorizationDetailsInput")
 var ig1zL = n("GetRequestAuthorizationDetailsOutput")
 var ivQGR = n("GetRequestAuthorizationPolicyInput")
 var ivdA3 = n("GetRequestAuthorizationPolicyOutput")
+var i7uqA = n("TestRequestAuthorizationPoliciesInput")
+var iyFQP = n("TestRequestAuthorizationPoliciesOutput")
 var pString = p("String")
 var pDocument = p("Document")
 var pUnit = p("Unit")
@@ -112,13 +122,16 @@ var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method:
 var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/authorization-details/{authorizationId}/policy",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "policyUri"}}, DirectMask: 0x10}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/authorization-details/{authorizationId}/test",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "policyUri"}}, DirectMask: 0x10}
 
 var mrhKV = l(&seVOu)
 var mtory = l(&s6JME)
@@ -138,6 +151,8 @@ var mA2b8 = l(&szL58, &siEoy)
 var mLA5a = l(&swpiH)
 var mkglb = l(&sX3pm, &s2hvA, &snirf, &sMMBu, &sPrjQ)
 var mbOr7 = l(&sibva)
+var mrJJc = l(&snVE5, &sWj8u)
+var mGHDz = l(&s4fZS)
 var mda2u = l(&siwJP, &sN1AQ)
 var mKfar = l(&stM6p, &s5g7v, &sIuJm, &sFcJR, &sw2Oz, &sNZMs, &shDzD)
 var m08lf = l(&sN6OV)
@@ -148,11 +163,14 @@ var mcefp = l(&sMJRZ, &sZNDC)
 var mg1zL = l(&sJxRp, &s7Ejx, &shtvR, &saln3)
 var mvQGR = l(&sGZZf, &sRdzJ)
 var mvdA3 = l(&sVsR9)
+var m7uqA = l(&szw4b, &srvi9)
+var myFQP = l(&sauml, &sXaoJ)
 
 var sPWLV = s(&iPWLV, nil, &t1, kO, &ePWLV)
 var snUV6 = s(&inUV6, nil, &t2, kO, &enUV6)
+var s8Wax = s(&i8Wax, nil, &t3, kO, &e8Wax)
 var sYg4O = s(&iYg4O, nil, nil, kV, &eYg4O)
-var srhKV = s(&irhKV, &mrhKV, &t3, kT, &erhKV)
+var srhKV = s(&irhKV, &mrhKV, &t4, kT, &erhKV)
 var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
 var story = s(&itory, &mtory, nil, kT, &etory)
 var s6JME = f("arn", &pString, nil, nil, ks, &e6JME)
@@ -196,7 +214,7 @@ var siOXZ = f("matchedPolicies", &iKFvf, &mKFvf, nil, kL, &eiOXZ)
 var su2kJ = f("checks", &iMkFa, &mMkFa, nil, kL, &eu2kJ)
 var syWio = s(&iyWio, &myWio, nil, kL, &eyWio)
 var sHsj9 = f("member", &iYncB, &mYncB, nil, kT, &eHsj9)
-var sw1MU = s(&iw1MU, &mw1MU, &t4, kT, &ew1MU)
+var sw1MU = s(&iw1MU, &mw1MU, &t5, kT, &ew1MU)
 var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
 var sI7JD = s(&iI7JD, &mI7JD, nil, kT, &eI7JD)
 var snaXo = f("uri", &pString, nil, nil, ks, &enaXo)
@@ -216,6 +234,11 @@ var sMMBu = f("attachedTo", &isfOH, &msfOH, nil, kL, &eMMBu)
 var sPrjQ = f("policySource", &ida2u, &mda2u, nil, kM, &ePrjQ)
 var sbOr7 = s(&ibOr7, &mbOr7, nil, kL, &ebOr7)
 var sibva = f("member", &ikglb, &mkglb, nil, kT, &eibva)
+var srJJc = s(&irJJc, &mrJJc, nil, kT, &erJJc)
+var snVE5 = f("policyUri", &ie4ys, nil, nil, ks, &enVE5)
+var sWj8u = f("policyDocument", &pDocument, nil, nil, kd, &eWj8u)
+var sGHDz = s(&iGHDz, &mGHDz, nil, kL, &eGHDz)
+var s4fZS = f("member", &irJJc, &mrJJc, nil, kT, &e4fZS)
 var sda2u = s(&ida2u, &mda2u, nil, kM, &eda2u)
 var siwJP = f("key", &pString, nil, nil, ks, &eiwJP)
 var sN1AQ = f("value", &pString, nil, nil, ks, &eN1AQ)
@@ -230,30 +253,38 @@ var shDzD = f("VPC_ENDPOINT_POLICY", &pUnit, nil, nil, kT, &ehDzD)
 var s08lf = s(&i08lf, &m08lf, nil, kL, &e08lf)
 var sN6OV = f("member", &iKfar, &mKfar, nil, ke, &eN6OV)
 var se4ys = s(&ie4ys, nil, nil, ks, &ee4ys)
-var svunP = s(&ivunP, &mvunP, &t5, kT, &evunP)
+var svunP = s(&ivunP, &mvunP, &t6, kT, &evunP)
 var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
 var sokWH = s(&iokWH, &mokWH, nil, ke, &eokWH)
 var s0uxi = f("ALLOW", &pUnit, nil, nil, kT, &e0uxi)
 var sB8Vn = f("DENY", &pUnit, nil, nil, kT, &eB8Vn)
-var sOfYK = s(&iOfYK, &mOfYK, &t6, kT, &eOfYK)
+var sOfYK = s(&iOfYK, &mOfYK, &t7, kT, &eOfYK)
 var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
 var scefp = s(&icefp, &mcefp, nil, kT, &ecefp)
-var sMJRZ = f("authorizationId", &iHh6U, nil, &t7, ks, &eMJRZ)
-var sZNDC = f("nextToken", &pString, nil, &t8, ks, &eZNDC)
+var sMJRZ = f("authorizationId", &iHh6U, nil, &t8, ks, &eMJRZ)
+var sZNDC = f("nextToken", &pString, nil, &t9, ks, &eZNDC)
 var sg1zL = s(&ig1zL, &mg1zL, nil, kT, &eg1zL)
 var sJxRp = f("requestContext", &iTDj8, &mTDj8, nil, kM, &eJxRp)
 var s7Ejx = f("evaluations", &iyWio, &myWio, nil, kL, &e7Ejx)
 var shtvR = f("policies", &ibOr7, &mbOr7, nil, kL, &ehtvR)
 var saln3 = f("nextToken", &pString, nil, nil, ks, &ealn3)
 var svQGR = s(&ivQGR, &mvQGR, nil, kT, &evQGR)
-var sGZZf = f("authorizationId", &iHh6U, nil, &t7, ks, &eGZZf)
-var sRdzJ = f("policyUri", &ie4ys, nil, &t9, ks, &eRdzJ)
+var sGZZf = f("authorizationId", &iHh6U, nil, &t8, ks, &eGZZf)
+var sRdzJ = f("policyUri", &ie4ys, nil, &t10, ks, &eRdzJ)
 var svdA3 = s(&ivdA3, &mvdA3, nil, kT, &evdA3)
 var sVsR9 = f("policyDocument", &pDocument, nil, nil, kd, &eVsR9)
+var s7uqA = s(&i7uqA, &m7uqA, nil, kT, &e7uqA)
+var szw4b = f("authorizationId", &iHh6U, nil, &t8, ks, &ezw4b)
+var srvi9 = f("policyOverrides", &iGHDz, &mGHDz, nil, kL, &ervi9)
+var syFQP = s(&iyFQP, &myFQP, nil, kT, &eyFQP)
+var sauml = f("requestContext", &iTDj8, &mTDj8, nil, kM, &eauml)
+var sXaoJ = f("evaluations", &iyWio, &myWio, nil, kL, &eXaoJ)
 
 var GetRequestAuthorizationDetails = &sPWLV
 
 var GetRequestAuthorizationPolicy = &snUV6
+
+var TestRequestAuthorizationPolicies = &s8Wax
 
 var _AuthRequestService = &sYg4O
 
@@ -340,6 +371,13 @@ var PolicyInfo_policySource = &sPrjQ
 var _PolicyInfoList = &sbOr7
 var _PolicyInfoList_member = &sibva
 
+var PolicyOverride = &srJJc
+var PolicyOverride_policyUri = &snVE5
+var PolicyOverride_policyDocument = &sWj8u
+
+var _PolicyOverrideList = &sGHDz
+var _PolicyOverrideList_member = &s4fZS
+
 var _PolicySource = &sda2u
 var _PolicySource_key = &siwJP
 var _PolicySource_value = &sN1AQ
@@ -384,5 +422,13 @@ var GetRequestAuthorizationPolicyInput_policyUri = &sRdzJ
 
 var GetRequestAuthorizationPolicyOutput = &svdA3
 var GetRequestAuthorizationPolicyOutput_policyDocument = &sVsR9
+
+var TestRequestAuthorizationPoliciesInput = &s7uqA
+var TestRequestAuthorizationPoliciesInput_authorizationId = &szw4b
+var TestRequestAuthorizationPoliciesInput_policyOverrides = &srvi9
+
+var TestRequestAuthorizationPoliciesOutput = &syFQP
+var TestRequestAuthorizationPoliciesOutput_requestContext = &sauml
+var TestRequestAuthorizationPoliciesOutput_evaluations = &sXaoJ
 
 var AuthRequestService = &smithy.ServiceSchema{Schema: &sYg4O, Version: "2018-05-10"}

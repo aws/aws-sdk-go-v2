@@ -45,6 +45,10 @@ type UpdateCaseRuleInput struct {
 	// Description of a case rule.
 	Description *string
 
+	// Specifies how to read caseRuleId . To identify the case rule by its name, set
+	// this to NAME . The default is ID .
+	IdentifierType types.IdentifierType
+
 	// Name of the case rule.
 	Name *string
 
@@ -69,6 +73,9 @@ func (v *UpdateCaseRuleInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.DomainId != nil {
 		s.WriteString(schemas.UpdateCaseRuleRequest_domainId, *v.DomainId)
+	}
+	if v.IdentifierType != "" {
+		s.WriteString(schemas.UpdateCaseRuleRequest_identifierType, string(v.IdentifierType))
 	}
 	if v.Name != nil {
 		s.WriteString(schemas.UpdateCaseRuleRequest_name, *v.Name)

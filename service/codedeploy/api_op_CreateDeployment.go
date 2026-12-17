@@ -134,6 +134,22 @@ type CreateDeploymentInput struct {
 	// UpdateDeploymentGroup IAM permission when calling CreateDeployment .
 	OverrideAlarmConfiguration *types.AlarmConfiguration
 
+	// The priority of the deployment. Valid values are NORMAL and EXPEDITED . Values
+	// are case-sensitive. If you don't specify a priority, NORMAL is used. Any other
+	// value is rejected with an InvalidInputException .
+	//
+	// To create an EXPEDITED deployment on any deployment group, you need permission
+	// for codedeploy:StopDeployment on that deployment group, because an expedited
+	// deployment can stop a waiting deployment. Without it, the request fails with an
+	// AccessDeniedException .
+	//
+	// On a deployment group that uses deployment queuing, an EXPEDITED deployment
+	// replaces the deployment that is waiting, regardless of who created it. The
+	// replaced deployment ends with status Stopped and error code DEPLOYMENT_PREEMPTED
+	// . Rollbacks are never replaced. On other deployment groups, the priority has no
+	// effect.
+	Priority types.DeploymentPriority
+
 	//  The type and location of the revision to deploy.
 	Revision *types.RevisionLocation
 
@@ -190,6 +206,9 @@ func (v *CreateDeploymentInput) SerializeMembers(s smithy.ShapeSerializer) {
 		s.WriteStruct(schemas.CreateDeploymentInput_overrideAlarmConfiguration)
 		v.OverrideAlarmConfiguration.SerializeMembers(s)
 		s.CloseStruct()
+	}
+	if v.Priority != "" {
+		s.WriteString(schemas.CreateDeploymentInput_priority, string(v.Priority))
 	}
 	if v.Revision != nil {
 		s.WriteStruct(schemas.CreateDeploymentInput_revision)

@@ -258,10 +258,12 @@ func TestCheckRequestSnapshot_BatchGetCaseRule(t *testing.T) {
 		DomainId: ptr.String("__DomainId__"),
 		CaseRules: []types.CaseRuleIdentifier{
 			{
-				Id: ptr.String("__Id__"),
+				Id:   ptr.String("__Id__"),
+				Name: ptr.String("__Name__"),
 			},
 			{
-				Id: ptr.String("__Id__"),
+				Id:   ptr.String("__Id__"),
+				Name: ptr.String("__Name__"),
 			},
 		},
 	}
@@ -293,10 +295,12 @@ func TestCheckRequestSnapshot_BatchGetField(t *testing.T) {
 		DomainId: ptr.String("__DomainId__"),
 		Fields: []types.FieldIdentifier{
 			{
-				Id: ptr.String("__Id__"),
+				Id:   ptr.String("__Id__"),
+				Name: ptr.String("__Name__"),
 			},
 			{
-				Id: ptr.String("__Id__"),
+				Id:   ptr.String("__Id__"),
+				Name: ptr.String("__Name__"),
 			},
 		},
 	}
@@ -437,12 +441,14 @@ func TestCheckRequestSnapshot_CreateCase(t *testing.T) {
 				Value: &types.FieldValueUnionMemberStringValue{
 					Value: "__FieldValueUnionMemberStringValue__",
 				},
+				Name: ptr.String("__Name__"),
 			},
 			{
 				Id: ptr.String("__Id__"),
 				Value: &types.FieldValueUnionMemberStringValue{
 					Value: "__FieldValueUnionMemberStringValue__",
 				},
+				Name: ptr.String("__Name__"),
 			},
 		},
 		ClientToken: ptr.String("__ClientToken__"),
@@ -452,6 +458,10 @@ func TestCheckRequestSnapshot_CreateCase(t *testing.T) {
 		Tags: map[string]string{
 			"key0": "__Value__",
 		},
+		CustomerId:   ptr.String("__CustomerId__"),
+		Title:        ptr.String("__Title__"),
+		Status:       ptr.String("__Status__"),
+		TemplateName: ptr.String("__TemplateName__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -609,10 +619,12 @@ func TestCheckRequestSnapshot_CreateLayout(t *testing.T) {
 								Name: ptr.String("__Name__"),
 								Fields: []types.FieldItem{
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 								},
 							},
@@ -622,10 +634,12 @@ func TestCheckRequestSnapshot_CreateLayout(t *testing.T) {
 								Name: ptr.String("__Name__"),
 								Fields: []types.FieldItem{
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 								},
 							},
@@ -639,10 +653,12 @@ func TestCheckRequestSnapshot_CreateLayout(t *testing.T) {
 								Name: ptr.String("__Name__"),
 								Fields: []types.FieldItem{
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 								},
 							},
@@ -652,10 +668,12 @@ func TestCheckRequestSnapshot_CreateLayout(t *testing.T) {
 								Name: ptr.String("__Name__"),
 								Fields: []types.FieldItem{
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 								},
 							},
@@ -701,6 +719,7 @@ func TestCheckRequestSnapshot_CreateRelatedItem(t *testing.T) {
 		PerformedBy: &types.UserUnionMemberUserArn{
 			Value: "__UserUnionMemberUserArn__",
 		},
+		IdentifierType: types.IdentifierType("ID"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -731,14 +750,17 @@ func TestCheckRequestSnapshot_CreateTemplate(t *testing.T) {
 		Name:        ptr.String("__Name__"),
 		Description: ptr.String("__Description__"),
 		LayoutConfiguration: &types.LayoutConfiguration{
-			DefaultLayout: ptr.String("__DefaultLayout__"),
+			DefaultLayout:     ptr.String("__DefaultLayout__"),
+			DefaultLayoutName: ptr.String("__DefaultLayoutName__"),
 		},
 		RequiredFields: []types.RequiredField{
 			{
 				FieldId: ptr.String("__FieldId__"),
+				Name:    ptr.String("__Name__"),
 			},
 			{
 				FieldId: ptr.String("__FieldId__"),
+				Name:    ptr.String("__Name__"),
 			},
 		},
 		Status: types.TemplateStatus("Active"),
@@ -792,8 +814,9 @@ func TestCheckRequestSnapshot_CreateTemplate(t *testing.T) {
 
 func TestCheckRequestSnapshot_DeleteCase(t *testing.T) {
 	input := &DeleteCaseInput{
-		DomainId: ptr.String("__DomainId__"),
-		CaseId:   ptr.String("__CaseId__"),
+		DomainId:       ptr.String("__DomainId__"),
+		CaseId:         ptr.String("__CaseId__"),
+		IdentifierType: types.IdentifierType("ID"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -820,8 +843,9 @@ func TestCheckRequestSnapshot_DeleteCase(t *testing.T) {
 
 func TestCheckRequestSnapshot_DeleteCaseRule(t *testing.T) {
 	input := &DeleteCaseRuleInput{
-		DomainId:   ptr.String("__DomainId__"),
-		CaseRuleId: ptr.String("__CaseRuleId__"),
+		DomainId:       ptr.String("__DomainId__"),
+		CaseRuleId:     ptr.String("__CaseRuleId__"),
+		IdentifierType: types.IdentifierType("ID"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -875,8 +899,9 @@ func TestCheckRequestSnapshot_DeleteDomain(t *testing.T) {
 
 func TestCheckRequestSnapshot_DeleteField(t *testing.T) {
 	input := &DeleteFieldInput{
-		DomainId: ptr.String("__DomainId__"),
-		FieldId:  ptr.String("__FieldId__"),
+		DomainId:       ptr.String("__DomainId__"),
+		FieldId:        ptr.String("__FieldId__"),
+		IdentifierType: types.IdentifierType("ID"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -903,8 +928,9 @@ func TestCheckRequestSnapshot_DeleteField(t *testing.T) {
 
 func TestCheckRequestSnapshot_DeleteLayout(t *testing.T) {
 	input := &DeleteLayoutInput{
-		DomainId: ptr.String("__DomainId__"),
-		LayoutId: ptr.String("__LayoutId__"),
+		DomainId:       ptr.String("__DomainId__"),
+		LayoutId:       ptr.String("__LayoutId__"),
+		IdentifierType: types.IdentifierType("ID"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -931,9 +957,10 @@ func TestCheckRequestSnapshot_DeleteLayout(t *testing.T) {
 
 func TestCheckRequestSnapshot_DeleteRelatedItem(t *testing.T) {
 	input := &DeleteRelatedItemInput{
-		DomainId:      ptr.String("__DomainId__"),
-		CaseId:        ptr.String("__CaseId__"),
-		RelatedItemId: ptr.String("__RelatedItemId__"),
+		DomainId:       ptr.String("__DomainId__"),
+		CaseId:         ptr.String("__CaseId__"),
+		RelatedItemId:  ptr.String("__RelatedItemId__"),
+		IdentifierType: types.IdentifierType("ID"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -960,8 +987,9 @@ func TestCheckRequestSnapshot_DeleteRelatedItem(t *testing.T) {
 
 func TestCheckRequestSnapshot_DeleteTemplate(t *testing.T) {
 	input := &DeleteTemplateInput{
-		DomainId:   ptr.String("__DomainId__"),
-		TemplateId: ptr.String("__TemplateId__"),
+		DomainId:       ptr.String("__DomainId__"),
+		TemplateId:     ptr.String("__TemplateId__"),
+		IdentifierType: types.IdentifierType("ID"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -992,13 +1020,16 @@ func TestCheckRequestSnapshot_GetCase(t *testing.T) {
 		DomainId: ptr.String("__DomainId__"),
 		Fields: []types.FieldIdentifier{
 			{
-				Id: ptr.String("__Id__"),
+				Id:   ptr.String("__Id__"),
+				Name: ptr.String("__Name__"),
 			},
 			{
-				Id: ptr.String("__Id__"),
+				Id:   ptr.String("__Id__"),
+				Name: ptr.String("__Name__"),
 			},
 		},
-		NextToken: ptr.String("__NextToken__"),
+		NextToken:      ptr.String("__NextToken__"),
+		IdentifierType: types.IdentifierType("ID"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -1109,8 +1140,9 @@ func TestCheckRequestSnapshot_GetDomain(t *testing.T) {
 
 func TestCheckRequestSnapshot_GetLayout(t *testing.T) {
 	input := &GetLayoutInput{
-		DomainId: ptr.String("__DomainId__"),
-		LayoutId: ptr.String("__LayoutId__"),
+		DomainId:       ptr.String("__DomainId__"),
+		LayoutId:       ptr.String("__LayoutId__"),
+		IdentifierType: types.IdentifierType("ID"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -1165,8 +1197,9 @@ func TestCheckRequestSnapshot_GetMergeCasesStatus(t *testing.T) {
 
 func TestCheckRequestSnapshot_GetTemplate(t *testing.T) {
 	input := &GetTemplateInput{
-		DomainId:   ptr.String("__DomainId__"),
-		TemplateId: ptr.String("__TemplateId__"),
+		DomainId:       ptr.String("__DomainId__"),
+		TemplateId:     ptr.String("__TemplateId__"),
+		IdentifierType: types.IdentifierType("ID"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -1439,10 +1472,12 @@ func TestCheckRequestSnapshot_PutCaseEventConfiguration(t *testing.T) {
 				CaseData: &types.CaseEventIncludedData{
 					Fields: []types.FieldIdentifier{
 						{
-							Id: ptr.String("__Id__"),
+							Id:   ptr.String("__Id__"),
+							Name: ptr.String("__Name__"),
 						},
 						{
-							Id: ptr.String("__Id__"),
+							Id:   ptr.String("__Id__"),
+							Name: ptr.String("__Name__"),
 						},
 					},
 					AutoIncludeFields: types.AutoIncludeFields("All"),
@@ -1548,6 +1583,7 @@ func TestCheckRequestSnapshot_SearchCases(t *testing.T) {
 					Value: &types.FieldValueUnionMemberStringValue{
 						Value: "__FieldValueUnionMemberStringValue__",
 					},
+					Name: ptr.String("__Name__"),
 				},
 			},
 		},
@@ -1563,10 +1599,12 @@ func TestCheckRequestSnapshot_SearchCases(t *testing.T) {
 		},
 		Fields: []types.FieldIdentifier{
 			{
-				Id: ptr.String("__Id__"),
+				Id:   ptr.String("__Id__"),
+				Name: ptr.String("__Name__"),
 			},
 			{
-				Id: ptr.String("__Id__"),
+				Id:   ptr.String("__Id__"),
+				Name: ptr.String("__Name__"),
 			},
 		},
 	}
@@ -1619,6 +1657,7 @@ func TestCheckRequestSnapshot_SearchRelatedItems(t *testing.T) {
 				},
 			},
 		},
+		IdentifierType: types.IdentifierType("ID"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -1655,10 +1694,12 @@ func TestCheckRequestSnapshot_StartMergeCases(t *testing.T) {
 			{
 				FieldIds: []types.FieldIdentifier{
 					{
-						Id: ptr.String("__Id__"),
+						Id:   ptr.String("__Id__"),
+						Name: ptr.String("__Name__"),
 					},
 					{
-						Id: ptr.String("__Id__"),
+						Id:   ptr.String("__Id__"),
+						Name: ptr.String("__Name__"),
 					},
 				},
 				SourceCaseId: ptr.String("__SourceCaseId__"),
@@ -1666,10 +1707,12 @@ func TestCheckRequestSnapshot_StartMergeCases(t *testing.T) {
 			{
 				FieldIds: []types.FieldIdentifier{
 					{
-						Id: ptr.String("__Id__"),
+						Id:   ptr.String("__Id__"),
+						Name: ptr.String("__Name__"),
 					},
 					{
-						Id: ptr.String("__Id__"),
+						Id:   ptr.String("__Id__"),
+						Name: ptr.String("__Name__"),
 					},
 				},
 				SourceCaseId: ptr.String("__SourceCaseId__"),
@@ -1779,17 +1822,23 @@ func TestCheckRequestSnapshot_UpdateCase(t *testing.T) {
 				Value: &types.FieldValueUnionMemberStringValue{
 					Value: "__FieldValueUnionMemberStringValue__",
 				},
+				Name: ptr.String("__Name__"),
 			},
 			{
 				Id: ptr.String("__Id__"),
 				Value: &types.FieldValueUnionMemberStringValue{
 					Value: "__FieldValueUnionMemberStringValue__",
 				},
+				Name: ptr.String("__Name__"),
 			},
 		},
 		PerformedBy: &types.UserUnionMemberUserArn{
 			Value: "__UserUnionMemberUserArn__",
 		},
+		CustomerId:     ptr.String("__CustomerId__"),
+		Title:          ptr.String("__Title__"),
+		Status:         ptr.String("__Status__"),
+		IdentifierType: types.IdentifierType("ID"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -1849,6 +1898,7 @@ func TestCheckRequestSnapshot_UpdateCaseRule(t *testing.T) {
 				},
 			},
 		},
+		IdentifierType: types.IdentifierType("ID"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -1884,6 +1934,7 @@ func TestCheckRequestSnapshot_UpdateField(t *testing.T) {
 				IsMultiline: ptr.Bool(true),
 			},
 		},
+		IdentifierType: types.IdentifierType("ID"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -1922,10 +1973,12 @@ func TestCheckRequestSnapshot_UpdateLayout(t *testing.T) {
 								Name: ptr.String("__Name__"),
 								Fields: []types.FieldItem{
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 								},
 							},
@@ -1935,10 +1988,12 @@ func TestCheckRequestSnapshot_UpdateLayout(t *testing.T) {
 								Name: ptr.String("__Name__"),
 								Fields: []types.FieldItem{
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 								},
 							},
@@ -1952,10 +2007,12 @@ func TestCheckRequestSnapshot_UpdateLayout(t *testing.T) {
 								Name: ptr.String("__Name__"),
 								Fields: []types.FieldItem{
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 								},
 							},
@@ -1965,10 +2022,12 @@ func TestCheckRequestSnapshot_UpdateLayout(t *testing.T) {
 								Name: ptr.String("__Name__"),
 								Fields: []types.FieldItem{
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 								},
 							},
@@ -1977,6 +2036,7 @@ func TestCheckRequestSnapshot_UpdateLayout(t *testing.T) {
 				},
 			},
 		},
+		IdentifierType: types.IdentifierType("ID"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2015,6 +2075,7 @@ func TestCheckRequestSnapshot_UpdateRelatedItem(t *testing.T) {
 		PerformedBy: &types.UserUnionMemberUserArn{
 			Value: "__UserUnionMemberUserArn__",
 		},
+		IdentifierType: types.IdentifierType("ID"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2046,14 +2107,17 @@ func TestCheckRequestSnapshot_UpdateTemplate(t *testing.T) {
 		Name:        ptr.String("__Name__"),
 		Description: ptr.String("__Description__"),
 		LayoutConfiguration: &types.LayoutConfiguration{
-			DefaultLayout: ptr.String("__DefaultLayout__"),
+			DefaultLayout:     ptr.String("__DefaultLayout__"),
+			DefaultLayoutName: ptr.String("__DefaultLayoutName__"),
 		},
 		RequiredFields: []types.RequiredField{
 			{
 				FieldId: ptr.String("__FieldId__"),
+				Name:    ptr.String("__Name__"),
 			},
 			{
 				FieldId: ptr.String("__FieldId__"),
+				Name:    ptr.String("__Name__"),
 			},
 		},
 		Status: types.TemplateStatus("Active"),
@@ -2081,6 +2145,7 @@ func TestCheckRequestSnapshot_UpdateTemplate(t *testing.T) {
 				},
 			},
 		},
+		IdentifierType: types.IdentifierType("ID"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2157,10 +2222,12 @@ func TestUpdateRequestSnapshot_BatchGetCaseRule(t *testing.T) {
 		DomainId: ptr.String("__DomainId__"),
 		CaseRules: []types.CaseRuleIdentifier{
 			{
-				Id: ptr.String("__Id__"),
+				Id:   ptr.String("__Id__"),
+				Name: ptr.String("__Name__"),
 			},
 			{
-				Id: ptr.String("__Id__"),
+				Id:   ptr.String("__Id__"),
+				Name: ptr.String("__Name__"),
 			},
 		},
 	}
@@ -2192,10 +2259,12 @@ func TestUpdateRequestSnapshot_BatchGetField(t *testing.T) {
 		DomainId: ptr.String("__DomainId__"),
 		Fields: []types.FieldIdentifier{
 			{
-				Id: ptr.String("__Id__"),
+				Id:   ptr.String("__Id__"),
+				Name: ptr.String("__Name__"),
 			},
 			{
-				Id: ptr.String("__Id__"),
+				Id:   ptr.String("__Id__"),
+				Name: ptr.String("__Name__"),
 			},
 		},
 	}
@@ -2336,12 +2405,14 @@ func TestUpdateRequestSnapshot_CreateCase(t *testing.T) {
 				Value: &types.FieldValueUnionMemberStringValue{
 					Value: "__FieldValueUnionMemberStringValue__",
 				},
+				Name: ptr.String("__Name__"),
 			},
 			{
 				Id: ptr.String("__Id__"),
 				Value: &types.FieldValueUnionMemberStringValue{
 					Value: "__FieldValueUnionMemberStringValue__",
 				},
+				Name: ptr.String("__Name__"),
 			},
 		},
 		ClientToken: ptr.String("__ClientToken__"),
@@ -2351,6 +2422,10 @@ func TestUpdateRequestSnapshot_CreateCase(t *testing.T) {
 		Tags: map[string]string{
 			"key0": "__Value__",
 		},
+		CustomerId:   ptr.String("__CustomerId__"),
+		Title:        ptr.String("__Title__"),
+		Status:       ptr.String("__Status__"),
+		TemplateName: ptr.String("__TemplateName__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2508,10 +2583,12 @@ func TestUpdateRequestSnapshot_CreateLayout(t *testing.T) {
 								Name: ptr.String("__Name__"),
 								Fields: []types.FieldItem{
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 								},
 							},
@@ -2521,10 +2598,12 @@ func TestUpdateRequestSnapshot_CreateLayout(t *testing.T) {
 								Name: ptr.String("__Name__"),
 								Fields: []types.FieldItem{
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 								},
 							},
@@ -2538,10 +2617,12 @@ func TestUpdateRequestSnapshot_CreateLayout(t *testing.T) {
 								Name: ptr.String("__Name__"),
 								Fields: []types.FieldItem{
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 								},
 							},
@@ -2551,10 +2632,12 @@ func TestUpdateRequestSnapshot_CreateLayout(t *testing.T) {
 								Name: ptr.String("__Name__"),
 								Fields: []types.FieldItem{
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 								},
 							},
@@ -2600,6 +2683,7 @@ func TestUpdateRequestSnapshot_CreateRelatedItem(t *testing.T) {
 		PerformedBy: &types.UserUnionMemberUserArn{
 			Value: "__UserUnionMemberUserArn__",
 		},
+		IdentifierType: types.IdentifierType("ID"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2630,14 +2714,17 @@ func TestUpdateRequestSnapshot_CreateTemplate(t *testing.T) {
 		Name:        ptr.String("__Name__"),
 		Description: ptr.String("__Description__"),
 		LayoutConfiguration: &types.LayoutConfiguration{
-			DefaultLayout: ptr.String("__DefaultLayout__"),
+			DefaultLayout:     ptr.String("__DefaultLayout__"),
+			DefaultLayoutName: ptr.String("__DefaultLayoutName__"),
 		},
 		RequiredFields: []types.RequiredField{
 			{
 				FieldId: ptr.String("__FieldId__"),
+				Name:    ptr.String("__Name__"),
 			},
 			{
 				FieldId: ptr.String("__FieldId__"),
+				Name:    ptr.String("__Name__"),
 			},
 		},
 		Status: types.TemplateStatus("Active"),
@@ -2691,8 +2778,9 @@ func TestUpdateRequestSnapshot_CreateTemplate(t *testing.T) {
 
 func TestUpdateRequestSnapshot_DeleteCase(t *testing.T) {
 	input := &DeleteCaseInput{
-		DomainId: ptr.String("__DomainId__"),
-		CaseId:   ptr.String("__CaseId__"),
+		DomainId:       ptr.String("__DomainId__"),
+		CaseId:         ptr.String("__CaseId__"),
+		IdentifierType: types.IdentifierType("ID"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2719,8 +2807,9 @@ func TestUpdateRequestSnapshot_DeleteCase(t *testing.T) {
 
 func TestUpdateRequestSnapshot_DeleteCaseRule(t *testing.T) {
 	input := &DeleteCaseRuleInput{
-		DomainId:   ptr.String("__DomainId__"),
-		CaseRuleId: ptr.String("__CaseRuleId__"),
+		DomainId:       ptr.String("__DomainId__"),
+		CaseRuleId:     ptr.String("__CaseRuleId__"),
+		IdentifierType: types.IdentifierType("ID"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2774,8 +2863,9 @@ func TestUpdateRequestSnapshot_DeleteDomain(t *testing.T) {
 
 func TestUpdateRequestSnapshot_DeleteField(t *testing.T) {
 	input := &DeleteFieldInput{
-		DomainId: ptr.String("__DomainId__"),
-		FieldId:  ptr.String("__FieldId__"),
+		DomainId:       ptr.String("__DomainId__"),
+		FieldId:        ptr.String("__FieldId__"),
+		IdentifierType: types.IdentifierType("ID"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2802,8 +2892,9 @@ func TestUpdateRequestSnapshot_DeleteField(t *testing.T) {
 
 func TestUpdateRequestSnapshot_DeleteLayout(t *testing.T) {
 	input := &DeleteLayoutInput{
-		DomainId: ptr.String("__DomainId__"),
-		LayoutId: ptr.String("__LayoutId__"),
+		DomainId:       ptr.String("__DomainId__"),
+		LayoutId:       ptr.String("__LayoutId__"),
+		IdentifierType: types.IdentifierType("ID"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2830,9 +2921,10 @@ func TestUpdateRequestSnapshot_DeleteLayout(t *testing.T) {
 
 func TestUpdateRequestSnapshot_DeleteRelatedItem(t *testing.T) {
 	input := &DeleteRelatedItemInput{
-		DomainId:      ptr.String("__DomainId__"),
-		CaseId:        ptr.String("__CaseId__"),
-		RelatedItemId: ptr.String("__RelatedItemId__"),
+		DomainId:       ptr.String("__DomainId__"),
+		CaseId:         ptr.String("__CaseId__"),
+		RelatedItemId:  ptr.String("__RelatedItemId__"),
+		IdentifierType: types.IdentifierType("ID"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2859,8 +2951,9 @@ func TestUpdateRequestSnapshot_DeleteRelatedItem(t *testing.T) {
 
 func TestUpdateRequestSnapshot_DeleteTemplate(t *testing.T) {
 	input := &DeleteTemplateInput{
-		DomainId:   ptr.String("__DomainId__"),
-		TemplateId: ptr.String("__TemplateId__"),
+		DomainId:       ptr.String("__DomainId__"),
+		TemplateId:     ptr.String("__TemplateId__"),
+		IdentifierType: types.IdentifierType("ID"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2891,13 +2984,16 @@ func TestUpdateRequestSnapshot_GetCase(t *testing.T) {
 		DomainId: ptr.String("__DomainId__"),
 		Fields: []types.FieldIdentifier{
 			{
-				Id: ptr.String("__Id__"),
+				Id:   ptr.String("__Id__"),
+				Name: ptr.String("__Name__"),
 			},
 			{
-				Id: ptr.String("__Id__"),
+				Id:   ptr.String("__Id__"),
+				Name: ptr.String("__Name__"),
 			},
 		},
-		NextToken: ptr.String("__NextToken__"),
+		NextToken:      ptr.String("__NextToken__"),
+		IdentifierType: types.IdentifierType("ID"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -3008,8 +3104,9 @@ func TestUpdateRequestSnapshot_GetDomain(t *testing.T) {
 
 func TestUpdateRequestSnapshot_GetLayout(t *testing.T) {
 	input := &GetLayoutInput{
-		DomainId: ptr.String("__DomainId__"),
-		LayoutId: ptr.String("__LayoutId__"),
+		DomainId:       ptr.String("__DomainId__"),
+		LayoutId:       ptr.String("__LayoutId__"),
+		IdentifierType: types.IdentifierType("ID"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -3064,8 +3161,9 @@ func TestUpdateRequestSnapshot_GetMergeCasesStatus(t *testing.T) {
 
 func TestUpdateRequestSnapshot_GetTemplate(t *testing.T) {
 	input := &GetTemplateInput{
-		DomainId:   ptr.String("__DomainId__"),
-		TemplateId: ptr.String("__TemplateId__"),
+		DomainId:       ptr.String("__DomainId__"),
+		TemplateId:     ptr.String("__TemplateId__"),
+		IdentifierType: types.IdentifierType("ID"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -3338,10 +3436,12 @@ func TestUpdateRequestSnapshot_PutCaseEventConfiguration(t *testing.T) {
 				CaseData: &types.CaseEventIncludedData{
 					Fields: []types.FieldIdentifier{
 						{
-							Id: ptr.String("__Id__"),
+							Id:   ptr.String("__Id__"),
+							Name: ptr.String("__Name__"),
 						},
 						{
-							Id: ptr.String("__Id__"),
+							Id:   ptr.String("__Id__"),
+							Name: ptr.String("__Name__"),
 						},
 					},
 					AutoIncludeFields: types.AutoIncludeFields("All"),
@@ -3447,6 +3547,7 @@ func TestUpdateRequestSnapshot_SearchCases(t *testing.T) {
 					Value: &types.FieldValueUnionMemberStringValue{
 						Value: "__FieldValueUnionMemberStringValue__",
 					},
+					Name: ptr.String("__Name__"),
 				},
 			},
 		},
@@ -3462,10 +3563,12 @@ func TestUpdateRequestSnapshot_SearchCases(t *testing.T) {
 		},
 		Fields: []types.FieldIdentifier{
 			{
-				Id: ptr.String("__Id__"),
+				Id:   ptr.String("__Id__"),
+				Name: ptr.String("__Name__"),
 			},
 			{
-				Id: ptr.String("__Id__"),
+				Id:   ptr.String("__Id__"),
+				Name: ptr.String("__Name__"),
 			},
 		},
 	}
@@ -3518,6 +3621,7 @@ func TestUpdateRequestSnapshot_SearchRelatedItems(t *testing.T) {
 				},
 			},
 		},
+		IdentifierType: types.IdentifierType("ID"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -3554,10 +3658,12 @@ func TestUpdateRequestSnapshot_StartMergeCases(t *testing.T) {
 			{
 				FieldIds: []types.FieldIdentifier{
 					{
-						Id: ptr.String("__Id__"),
+						Id:   ptr.String("__Id__"),
+						Name: ptr.String("__Name__"),
 					},
 					{
-						Id: ptr.String("__Id__"),
+						Id:   ptr.String("__Id__"),
+						Name: ptr.String("__Name__"),
 					},
 				},
 				SourceCaseId: ptr.String("__SourceCaseId__"),
@@ -3565,10 +3671,12 @@ func TestUpdateRequestSnapshot_StartMergeCases(t *testing.T) {
 			{
 				FieldIds: []types.FieldIdentifier{
 					{
-						Id: ptr.String("__Id__"),
+						Id:   ptr.String("__Id__"),
+						Name: ptr.String("__Name__"),
 					},
 					{
-						Id: ptr.String("__Id__"),
+						Id:   ptr.String("__Id__"),
+						Name: ptr.String("__Name__"),
 					},
 				},
 				SourceCaseId: ptr.String("__SourceCaseId__"),
@@ -3678,17 +3786,23 @@ func TestUpdateRequestSnapshot_UpdateCase(t *testing.T) {
 				Value: &types.FieldValueUnionMemberStringValue{
 					Value: "__FieldValueUnionMemberStringValue__",
 				},
+				Name: ptr.String("__Name__"),
 			},
 			{
 				Id: ptr.String("__Id__"),
 				Value: &types.FieldValueUnionMemberStringValue{
 					Value: "__FieldValueUnionMemberStringValue__",
 				},
+				Name: ptr.String("__Name__"),
 			},
 		},
 		PerformedBy: &types.UserUnionMemberUserArn{
 			Value: "__UserUnionMemberUserArn__",
 		},
+		CustomerId:     ptr.String("__CustomerId__"),
+		Title:          ptr.String("__Title__"),
+		Status:         ptr.String("__Status__"),
+		IdentifierType: types.IdentifierType("ID"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -3748,6 +3862,7 @@ func TestUpdateRequestSnapshot_UpdateCaseRule(t *testing.T) {
 				},
 			},
 		},
+		IdentifierType: types.IdentifierType("ID"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -3783,6 +3898,7 @@ func TestUpdateRequestSnapshot_UpdateField(t *testing.T) {
 				IsMultiline: ptr.Bool(true),
 			},
 		},
+		IdentifierType: types.IdentifierType("ID"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -3821,10 +3937,12 @@ func TestUpdateRequestSnapshot_UpdateLayout(t *testing.T) {
 								Name: ptr.String("__Name__"),
 								Fields: []types.FieldItem{
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 								},
 							},
@@ -3834,10 +3952,12 @@ func TestUpdateRequestSnapshot_UpdateLayout(t *testing.T) {
 								Name: ptr.String("__Name__"),
 								Fields: []types.FieldItem{
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 								},
 							},
@@ -3851,10 +3971,12 @@ func TestUpdateRequestSnapshot_UpdateLayout(t *testing.T) {
 								Name: ptr.String("__Name__"),
 								Fields: []types.FieldItem{
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 								},
 							},
@@ -3864,10 +3986,12 @@ func TestUpdateRequestSnapshot_UpdateLayout(t *testing.T) {
 								Name: ptr.String("__Name__"),
 								Fields: []types.FieldItem{
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 								},
 							},
@@ -3876,6 +4000,7 @@ func TestUpdateRequestSnapshot_UpdateLayout(t *testing.T) {
 				},
 			},
 		},
+		IdentifierType: types.IdentifierType("ID"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -3914,6 +4039,7 @@ func TestUpdateRequestSnapshot_UpdateRelatedItem(t *testing.T) {
 		PerformedBy: &types.UserUnionMemberUserArn{
 			Value: "__UserUnionMemberUserArn__",
 		},
+		IdentifierType: types.IdentifierType("ID"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -3945,14 +4071,17 @@ func TestUpdateRequestSnapshot_UpdateTemplate(t *testing.T) {
 		Name:        ptr.String("__Name__"),
 		Description: ptr.String("__Description__"),
 		LayoutConfiguration: &types.LayoutConfiguration{
-			DefaultLayout: ptr.String("__DefaultLayout__"),
+			DefaultLayout:     ptr.String("__DefaultLayout__"),
+			DefaultLayoutName: ptr.String("__DefaultLayoutName__"),
 		},
 		RequiredFields: []types.RequiredField{
 			{
 				FieldId: ptr.String("__FieldId__"),
+				Name:    ptr.String("__Name__"),
 			},
 			{
 				FieldId: ptr.String("__FieldId__"),
+				Name:    ptr.String("__Name__"),
 			},
 		},
 		Status: types.TemplateStatus("Active"),
@@ -3980,6 +4109,7 @@ func TestUpdateRequestSnapshot_UpdateTemplate(t *testing.T) {
 				},
 			},
 		},
+		IdentifierType: types.IdentifierType("ID"),
 	}
 	body := &bytes.Buffer{}
 	method := ""

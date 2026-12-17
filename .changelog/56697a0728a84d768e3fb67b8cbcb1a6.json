@@ -1,0 +1,8 @@
+{
+    "id": "56697a07-28a8-4d76-8e3f-b67b8cbcb1a6",
+    "type": "feature",
+    "description": "AWS DevOps Agent is now AWS Ops Agent. This release updates the service name in the SDK and API documentation. Service identifiers, endpoints, and SDK client names are unchanged.",
+    "modules": [
+        "service/devopsagent"
+    ]
+}

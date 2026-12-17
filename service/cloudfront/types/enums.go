@@ -1024,6 +1024,35 @@ func (SSLSupportMethod) Values() []SSLSupportMethod {
 	}
 }
 
+type StatusReasonCode string
+
+// Enum values for StatusReasonCode
+const (
+	StatusReasonCodeDomainControlNotEstablished            StatusReasonCode = "domain-control-not-established"
+	StatusReasonCodeHttpOnlyNoCoveringCertificate          StatusReasonCode = "http-only-no-covering-certificate"
+	StatusReasonCodeHttpOnlyExpiredTenantCertificate       StatusReasonCode = "http-only-expired-tenant-certificate"
+	StatusReasonCodeHttpOnlyExpiredDistributionCertificate StatusReasonCode = "http-only-expired-distribution-certificate"
+	StatusReasonCodeHttpsDistributionCertificate           StatusReasonCode = "https-distribution-certificate"
+	StatusReasonCodeHttpsTenantCertificate                 StatusReasonCode = "https-tenant-certificate"
+	StatusReasonCodeNotEvaluated                           StatusReasonCode = "not-evaluated"
+)
+
+// Values returns all known values for StatusReasonCode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (StatusReasonCode) Values() []StatusReasonCode {
+	return []StatusReasonCode{
+		"domain-control-not-established",
+		"http-only-no-covering-certificate",
+		"http-only-expired-tenant-certificate",
+		"http-only-expired-distribution-certificate",
+		"https-distribution-certificate",
+		"https-tenant-certificate",
+		"not-evaluated",
+	}
+}
+
 type TrustStoreStatus string
 
 // Enum values for TrustStoreStatus

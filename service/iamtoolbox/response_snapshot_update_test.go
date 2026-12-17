@@ -452,6 +452,258 @@ func TestUpdateResponseSnapshot_GetRequestAuthorizationPolicy(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_TestRequestAuthorizationPolicies(t *testing.T) {
+	want := &TestRequestAuthorizationPoliciesOutput{
+		RequestContext: map[string]document.Interface{
+			"key0": document.NewLazyDocument("__Document__"),
+		},
+		Evaluations: []types.Evaluation{
+			{
+				Action:   ptr.String("__Action__"),
+				Resource: ptr.String("__Resource__"),
+				Context: map[string]document.Interface{
+					"key0": document.NewLazyDocument("__Document__"),
+				},
+				EvaluatedEffect: types.EvaluatedEffect("ALLOW"),
+				MatchedPolicies: []types.MatchedPolicy{
+					{
+						Uri: ptr.String("__Uri__"),
+						MatchedStatements: []types.MatchedStatement{
+							{
+								Sid:             ptr.String("__Sid__"),
+								EvaluatedEffect: types.StatementEffect("ALLOW"),
+							},
+							{
+								Sid:             ptr.String("__Sid__"),
+								EvaluatedEffect: types.StatementEffect("ALLOW"),
+							},
+						},
+					},
+					{
+						Uri: ptr.String("__Uri__"),
+						MatchedStatements: []types.MatchedStatement{
+							{
+								Sid:             ptr.String("__Sid__"),
+								EvaluatedEffect: types.StatementEffect("ALLOW"),
+							},
+							{
+								Sid:             ptr.String("__Sid__"),
+								EvaluatedEffect: types.StatementEffect("ALLOW"),
+							},
+						},
+					},
+				},
+				Checks: []types.Check{
+					{
+						CheckType:       types.CheckType("SERVICE_CONTROL_POLICY"),
+						EvaluatedEffect: types.CheckEffect("ALLOW"),
+						TargetArn:       ptr.String("__TargetArn__"),
+						RelevantPolicyTypes: []types.PolicyType{
+							types.PolicyType("IDENTITY_BASED_POLICY"),
+							types.PolicyType("IDENTITY_BASED_POLICY"),
+						},
+						MatchedPolicies: []types.MatchedPolicy{
+							{
+								Uri: ptr.String("__Uri__"),
+								MatchedStatements: []types.MatchedStatement{
+									{
+										Sid:             ptr.String("__Sid__"),
+										EvaluatedEffect: types.StatementEffect("ALLOW"),
+									},
+									{
+										Sid:             ptr.String("__Sid__"),
+										EvaluatedEffect: types.StatementEffect("ALLOW"),
+									},
+								},
+							},
+							{
+								Uri: ptr.String("__Uri__"),
+								MatchedStatements: []types.MatchedStatement{
+									{
+										Sid:             ptr.String("__Sid__"),
+										EvaluatedEffect: types.StatementEffect("ALLOW"),
+									},
+									{
+										Sid:             ptr.String("__Sid__"),
+										EvaluatedEffect: types.StatementEffect("ALLOW"),
+									},
+								},
+							},
+						},
+					},
+					{
+						CheckType:       types.CheckType("SERVICE_CONTROL_POLICY"),
+						EvaluatedEffect: types.CheckEffect("ALLOW"),
+						TargetArn:       ptr.String("__TargetArn__"),
+						RelevantPolicyTypes: []types.PolicyType{
+							types.PolicyType("IDENTITY_BASED_POLICY"),
+							types.PolicyType("IDENTITY_BASED_POLICY"),
+						},
+						MatchedPolicies: []types.MatchedPolicy{
+							{
+								Uri: ptr.String("__Uri__"),
+								MatchedStatements: []types.MatchedStatement{
+									{
+										Sid:             ptr.String("__Sid__"),
+										EvaluatedEffect: types.StatementEffect("ALLOW"),
+									},
+									{
+										Sid:             ptr.String("__Sid__"),
+										EvaluatedEffect: types.StatementEffect("ALLOW"),
+									},
+								},
+							},
+							{
+								Uri: ptr.String("__Uri__"),
+								MatchedStatements: []types.MatchedStatement{
+									{
+										Sid:             ptr.String("__Sid__"),
+										EvaluatedEffect: types.StatementEffect("ALLOW"),
+									},
+									{
+										Sid:             ptr.String("__Sid__"),
+										EvaluatedEffect: types.StatementEffect("ALLOW"),
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+			{
+				Action:   ptr.String("__Action__"),
+				Resource: ptr.String("__Resource__"),
+				Context: map[string]document.Interface{
+					"key0": document.NewLazyDocument("__Document__"),
+				},
+				EvaluatedEffect: types.EvaluatedEffect("ALLOW"),
+				MatchedPolicies: []types.MatchedPolicy{
+					{
+						Uri: ptr.String("__Uri__"),
+						MatchedStatements: []types.MatchedStatement{
+							{
+								Sid:             ptr.String("__Sid__"),
+								EvaluatedEffect: types.StatementEffect("ALLOW"),
+							},
+							{
+								Sid:             ptr.String("__Sid__"),
+								EvaluatedEffect: types.StatementEffect("ALLOW"),
+							},
+						},
+					},
+					{
+						Uri: ptr.String("__Uri__"),
+						MatchedStatements: []types.MatchedStatement{
+							{
+								Sid:             ptr.String("__Sid__"),
+								EvaluatedEffect: types.StatementEffect("ALLOW"),
+							},
+							{
+								Sid:             ptr.String("__Sid__"),
+								EvaluatedEffect: types.StatementEffect("ALLOW"),
+							},
+						},
+					},
+				},
+				Checks: []types.Check{
+					{
+						CheckType:       types.CheckType("SERVICE_CONTROL_POLICY"),
+						EvaluatedEffect: types.CheckEffect("ALLOW"),
+						TargetArn:       ptr.String("__TargetArn__"),
+						RelevantPolicyTypes: []types.PolicyType{
+							types.PolicyType("IDENTITY_BASED_POLICY"),
+							types.PolicyType("IDENTITY_BASED_POLICY"),
+						},
+						MatchedPolicies: []types.MatchedPolicy{
+							{
+								Uri: ptr.String("__Uri__"),
+								MatchedStatements: []types.MatchedStatement{
+									{
+										Sid:             ptr.String("__Sid__"),
+										EvaluatedEffect: types.StatementEffect("ALLOW"),
+									},
+									{
+										Sid:             ptr.String("__Sid__"),
+										EvaluatedEffect: types.StatementEffect("ALLOW"),
+									},
+								},
+							},
+							{
+								Uri: ptr.String("__Uri__"),
+								MatchedStatements: []types.MatchedStatement{
+									{
+										Sid:             ptr.String("__Sid__"),
+										EvaluatedEffect: types.StatementEffect("ALLOW"),
+									},
+									{
+										Sid:             ptr.String("__Sid__"),
+										EvaluatedEffect: types.StatementEffect("ALLOW"),
+									},
+								},
+							},
+						},
+					},
+					{
+						CheckType:       types.CheckType("SERVICE_CONTROL_POLICY"),
+						EvaluatedEffect: types.CheckEffect("ALLOW"),
+						TargetArn:       ptr.String("__TargetArn__"),
+						RelevantPolicyTypes: []types.PolicyType{
+							types.PolicyType("IDENTITY_BASED_POLICY"),
+							types.PolicyType("IDENTITY_BASED_POLICY"),
+						},
+						MatchedPolicies: []types.MatchedPolicy{
+							{
+								Uri: ptr.String("__Uri__"),
+								MatchedStatements: []types.MatchedStatement{
+									{
+										Sid:             ptr.String("__Sid__"),
+										EvaluatedEffect: types.StatementEffect("ALLOW"),
+									},
+									{
+										Sid:             ptr.String("__Sid__"),
+										EvaluatedEffect: types.StatementEffect("ALLOW"),
+									},
+								},
+							},
+							{
+								Uri: ptr.String("__Uri__"),
+								MatchedStatements: []types.MatchedStatement{
+									{
+										Sid:             ptr.String("__Sid__"),
+										EvaluatedEffect: types.StatementEffect("ALLOW"),
+									},
+									{
+										Sid:             ptr.String("__Sid__"),
+										EvaluatedEffect: types.StatementEffect("ALLOW"),
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+	}
+	proto := restjson1.New(schemas.AuthRequestService)
+	opSchema := smithy.NewOperationSchema(schemas.TestRequestAuthorizationPolicies, schemas.TestRequestAuthorizationPoliciesOutput, schemas.TestRequestAuthorizationPoliciesOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("TestRequestAuthorizationPolicies.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 	want := &types.AccessDeniedException{
 		Message: ptr.String("__Message__"),

@@ -1,0 +1,8 @@
+{
+    "id": "11b843e1-3eb6-4a62-aafe-a2e37e3d9082",
+    "type": "feature",
+    "description": "Minor model reformatting, no functional change",
+    "modules": [
+        "service/continuum"
+    ]
+}
