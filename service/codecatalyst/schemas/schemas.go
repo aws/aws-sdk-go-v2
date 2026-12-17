@@ -774,7 +774,8 @@ var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.codecatalyst",
 	Name:      "ThrottlingException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 429})
+	&smithytraits.HTTPError{Code: 429},
+	&smithytraits.Retryable{Throttling: false})
 var ThrottlingException_message *smithy.Schema
 
 var _Timestamp = smithy.NewSchema(smithy.ShapeID{

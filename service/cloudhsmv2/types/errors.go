@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/service/cloudhsmv2/schemas"
 	smithy "github.com/aws/smithy-go"
-	smithytraits "github.com/aws/smithy-go/traits"
 )
 
 // The request was rejected because the requester does not have permission to
@@ -36,10 +35,9 @@ func (e *CloudHsmAccessDeniedException) ErrorCode() string {
 }
 func (e *CloudHsmAccessDeniedException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *CloudHsmAccessDeniedException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *CloudHsmAccessDeniedException) SmithySchema() *smithy.Schema {
+	return schemas.CloudHsmAccessDeniedException
 }
 
 func (v *CloudHsmAccessDeniedException) Serialize(s smithy.ShapeSerializer) {
@@ -91,10 +89,9 @@ func (e *CloudHsmInternalFailureException) ErrorCode() string {
 }
 func (e *CloudHsmInternalFailureException) ErrorFault() smithy.ErrorFault { return smithy.FaultServer }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *CloudHsmInternalFailureException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *CloudHsmInternalFailureException) SmithySchema() *smithy.Schema {
+	return schemas.CloudHsmInternalFailureException
 }
 
 func (v *CloudHsmInternalFailureException) Serialize(s smithy.ShapeSerializer) {
@@ -145,10 +142,9 @@ func (e *CloudHsmInvalidRequestException) ErrorCode() string {
 }
 func (e *CloudHsmInvalidRequestException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *CloudHsmInvalidRequestException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *CloudHsmInvalidRequestException) SmithySchema() *smithy.Schema {
+	return schemas.CloudHsmInvalidRequestException
 }
 
 func (v *CloudHsmInvalidRequestException) Serialize(s smithy.ShapeSerializer) {
@@ -201,10 +197,9 @@ func (e *CloudHsmResourceLimitExceededException) ErrorFault() smithy.ErrorFault 
 	return smithy.FaultClient
 }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *CloudHsmResourceLimitExceededException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *CloudHsmResourceLimitExceededException) SmithySchema() *smithy.Schema {
+	return schemas.CloudHsmResourceLimitExceededException
 }
 
 func (v *CloudHsmResourceLimitExceededException) Serialize(s smithy.ShapeSerializer) {
@@ -255,10 +250,9 @@ func (e *CloudHsmResourceNotFoundException) ErrorCode() string {
 }
 func (e *CloudHsmResourceNotFoundException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *CloudHsmResourceNotFoundException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *CloudHsmResourceNotFoundException) SmithySchema() *smithy.Schema {
+	return schemas.CloudHsmResourceNotFoundException
 }
 
 func (v *CloudHsmResourceNotFoundException) Serialize(s smithy.ShapeSerializer) {
@@ -309,10 +303,9 @@ func (e *CloudHsmServiceException) ErrorCode() string {
 }
 func (e *CloudHsmServiceException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *CloudHsmServiceException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *CloudHsmServiceException) SmithySchema() *smithy.Schema {
+	return schemas.CloudHsmServiceException
 }
 
 func (v *CloudHsmServiceException) Serialize(s smithy.ShapeSerializer) {
@@ -364,11 +357,8 @@ func (e *CloudHsmTagException) ErrorCode() string {
 }
 func (e *CloudHsmTagException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *CloudHsmTagException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *CloudHsmTagException) SmithySchema() *smithy.Schema { return schemas.CloudHsmTagException }
 
 func (v *CloudHsmTagException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.CloudHsmTagException)

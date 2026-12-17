@@ -51,13 +51,13 @@ func newRetryableTraitClient(errorType string, attempts *int) *Client {
 	})
 }
 
-// TestRetryableTrait verifies that modeled errors report the smithy.api#retryable
-// trait, and that the default retryer honors it.
+// TestRetryableTrait verifies that modeled error schemas carry the
+// smithy.api#retryable trait, and that the default retryer honors it.
 func TestRetryableTrait(t *testing.T) {
 	cases := map[string]struct {
 		ErrorType      string
 		ExpectModeled  bool
-		ExpectTrait    smithytraits.Retryable
+		ExpectTrait    *smithytraits.Retryable
 		ExpectAttempts int
 		ExpectThrottle bool
 	}{
@@ -68,12 +68,13 @@ func TestRetryableTrait(t *testing.T) {
 		"retryable": {
 			ErrorType:      "RetryableTraitError",
 			ExpectModeled:  true,
+			ExpectTrait:    &smithytraits.Retryable{},
 			ExpectAttempts: 3,
 		},
 		"retryable throttling": {
 			ErrorType:      "ThrottlingRetryableTraitError",
 			ExpectModeled:  true,
-			ExpectTrait:    smithytraits.Retryable{Throttling: true},
+			ExpectTrait:    &smithytraits.Retryable{Throttling: true},
 			ExpectAttempts: 3,
 			ExpectThrottle: true,
 		},
@@ -95,17 +96,17 @@ func TestRetryableTrait(t *testing.T) {
 			}
 
 			var modeled interface {
-				RetryableTrait() (smithytraits.Retryable, bool)
+				SmithySchema() *smithy.Schema
 			}
 			if !errors.As(err, &modeled) {
-				t.Fatalf("expect modeled error with RetryableTrait, got %T", err)
+				t.Fatalf("expect modeled error with SmithySchema, got %T", err)
 			}
-			trait, ok := modeled.RetryableTrait()
+			trait, ok := smithy.SchemaTrait[*smithytraits.Retryable](modeled.SmithySchema())
 			if e, a := c.ExpectModeled, ok; e != a {
 				t.Errorf("expect modeled with trait %v, got %v", e, a)
 			}
-			if e, a := c.ExpectTrait, trait; e != a {
-				t.Errorf("expect trait %+v, got %+v", e, a)
+			if ok && *c.ExpectTrait != *trait {
+				t.Errorf("expect trait %+v, got %+v", *c.ExpectTrait, *trait)
 			}
 
 			if e, a := c.ExpectAttempts, attempts; e != a {

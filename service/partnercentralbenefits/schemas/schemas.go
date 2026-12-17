@@ -854,7 +854,8 @@ var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.partnercentralbenefits",
 	Name:      "ServiceQuotaExceededException",
 }, smithy.ShapeTypeStructure, 4, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 402})
+	&smithytraits.HTTPError{Code: 402},
+	&smithytraits.Retryable{Throttling: false})
 var ServiceQuotaExceededException_Message *smithy.Schema
 
 var ServiceQuotaExceededException_ResourceId *smithy.Schema

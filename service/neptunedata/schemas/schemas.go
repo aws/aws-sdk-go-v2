@@ -385,7 +385,8 @@ var BulkLoadIdNotFoundException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.neptunedata",
 	Name:      "BulkLoadIdNotFoundException",
 }, smithy.ShapeTypeStructure, 3, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 404})
+	&smithytraits.HTTPError{Code: 404},
+	&smithytraits.Retryable{Throttling: false})
 var BulkLoadIdNotFoundException_detailedMessage *smithy.Schema
 
 var BulkLoadIdNotFoundException_requestId *smithy.Schema
@@ -396,7 +397,8 @@ var CancelledByMaintenanceException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.neptunedata",
 	Name:      "CancelledByMaintenanceException",
 }, smithy.ShapeTypeStructure, 3, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 500})
+	&smithytraits.HTTPError{Code: 500},
+	&smithytraits.Retryable{Throttling: false})
 var CancelledByMaintenanceException_detailedMessage *smithy.Schema
 
 var CancelledByMaintenanceException_requestId *smithy.Schema
@@ -424,7 +426,8 @@ var ClientTimeoutException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.neptunedata",
 	Name:      "ClientTimeoutException",
 }, smithy.ShapeTypeStructure, 3, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 408})
+	&smithytraits.HTTPError{Code: 408},
+	&smithytraits.Retryable{Throttling: false})
 var ClientTimeoutException_detailedMessage *smithy.Schema
 
 var ClientTimeoutException_requestId *smithy.Schema
@@ -435,7 +438,8 @@ var ConcurrentModificationException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.neptunedata",
 	Name:      "ConcurrentModificationException",
 }, smithy.ShapeTypeStructure, 3, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 500})
+	&smithytraits.HTTPError{Code: 500},
+	&smithytraits.Retryable{Throttling: false})
 var ConcurrentModificationException_detailedMessage *smithy.Schema
 
 var ConcurrentModificationException_requestId *smithy.Schema
@@ -446,7 +450,8 @@ var ConstraintViolationException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.neptunedata",
 	Name:      "ConstraintViolationException",
 }, smithy.ShapeTypeStructure, 3, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 400})
+	&smithytraits.HTTPError{Code: 400},
+	&smithytraits.Retryable{Throttling: false})
 var ConstraintViolationException_detailedMessage *smithy.Schema
 
 var ConstraintViolationException_requestId *smithy.Schema
@@ -542,7 +547,8 @@ var FailureByQueryException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.neptunedata",
 	Name:      "FailureByQueryException",
 }, smithy.ShapeTypeStructure, 3, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 500})
+	&smithytraits.HTTPError{Code: 500},
+	&smithytraits.Retryable{Throttling: false})
 var FailureByQueryException_detailedMessage *smithy.Schema
 
 var FailureByQueryException_requestId *smithy.Schema
@@ -718,7 +724,8 @@ var MemoryLimitExceededException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.neptunedata",
 	Name:      "MemoryLimitExceededException",
 }, smithy.ShapeTypeStructure, 3, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 500})
+	&smithytraits.HTTPError{Code: 500},
+	&smithytraits.Retryable{Throttling: false})
 var MemoryLimitExceededException_detailedMessage *smithy.Schema
 
 var MemoryLimitExceededException_requestId *smithy.Schema
@@ -1021,7 +1028,8 @@ var QueryLimitExceededException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.neptunedata",
 	Name:      "QueryLimitExceededException",
 }, smithy.ShapeTypeStructure, 3, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 500})
+	&smithytraits.HTTPError{Code: 500},
+	&smithytraits.Retryable{Throttling: false})
 var QueryLimitExceededException_detailedMessage *smithy.Schema
 
 var QueryLimitExceededException_requestId *smithy.Schema
@@ -1218,7 +1226,8 @@ var S3Exception = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.neptunedata",
 	Name:      "S3Exception",
 }, smithy.ShapeTypeStructure, 3, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 400})
+	&smithytraits.HTTPError{Code: 400},
+	&smithytraits.Retryable{Throttling: false})
 var S3Exception_detailedMessage *smithy.Schema
 
 var S3Exception_requestId *smithy.Schema
@@ -1370,7 +1379,8 @@ var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.neptunedata",
 	Name:      "ThrottlingException",
 }, smithy.ShapeTypeStructure, 3, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 500})
+	&smithytraits.HTTPError{Code: 500},
+	&smithytraits.Retryable{Throttling: false})
 var ThrottlingException_detailedMessage *smithy.Schema
 
 var ThrottlingException_requestId *smithy.Schema
@@ -1381,7 +1391,8 @@ var TimeLimitExceededException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.neptunedata",
 	Name:      "TimeLimitExceededException",
 }, smithy.ShapeTypeStructure, 3, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 500})
+	&smithytraits.HTTPError{Code: 500},
+	&smithytraits.Retryable{Throttling: false})
 var TimeLimitExceededException_detailedMessage *smithy.Schema
 
 var TimeLimitExceededException_requestId *smithy.Schema
@@ -1392,7 +1403,8 @@ var TooManyRequestsException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.neptunedata",
 	Name:      "TooManyRequestsException",
 }, smithy.ShapeTypeStructure, 3, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 429})
+	&smithytraits.HTTPError{Code: 429},
+	&smithytraits.Retryable{Throttling: false})
 var TooManyRequestsException_detailedMessage *smithy.Schema
 
 var TooManyRequestsException_requestId *smithy.Schema

@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/service/wafv2/schemas"
 	smithy "github.com/aws/smithy-go"
-	smithytraits "github.com/aws/smithy-go/traits"
 )
 
 // WAF couldn’t perform the operation because your resource is being used by
@@ -36,10 +35,9 @@ func (e *WAFAssociatedItemException) ErrorCode() string {
 }
 func (e *WAFAssociatedItemException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *WAFAssociatedItemException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *WAFAssociatedItemException) SmithySchema() *smithy.Schema {
+	return schemas.WAFAssociatedItemException
 }
 
 func (v *WAFAssociatedItemException) Serialize(s smithy.ShapeSerializer) {
@@ -101,10 +99,9 @@ func (e *WAFConfigurationWarningException) ErrorCode() string {
 }
 func (e *WAFConfigurationWarningException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *WAFConfigurationWarningException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *WAFConfigurationWarningException) SmithySchema() *smithy.Schema {
+	return schemas.WAFConfigurationWarningException
 }
 
 func (v *WAFConfigurationWarningException) Serialize(s smithy.ShapeSerializer) {
@@ -156,10 +153,9 @@ func (e *WAFDuplicateItemException) ErrorCode() string {
 }
 func (e *WAFDuplicateItemException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *WAFDuplicateItemException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *WAFDuplicateItemException) SmithySchema() *smithy.Schema {
+	return schemas.WAFDuplicateItemException
 }
 
 func (v *WAFDuplicateItemException) Serialize(s smithy.ShapeSerializer) {
@@ -214,10 +210,9 @@ func (e *WAFExpiredManagedRuleGroupVersionException) ErrorFault() smithy.ErrorFa
 	return smithy.FaultClient
 }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *WAFExpiredManagedRuleGroupVersionException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *WAFExpiredManagedRuleGroupVersionException) SmithySchema() *smithy.Schema {
+	return schemas.WAFExpiredManagedRuleGroupVersionException
 }
 
 func (v *WAFExpiredManagedRuleGroupVersionException) Serialize(s smithy.ShapeSerializer) {
@@ -273,10 +268,9 @@ func (e *WAFFeatureNotIncludedInPricingPlanException) ErrorFault() smithy.ErrorF
 	return smithy.FaultClient
 }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *WAFFeatureNotIncludedInPricingPlanException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *WAFFeatureNotIncludedInPricingPlanException) SmithySchema() *smithy.Schema {
+	return schemas.WAFFeatureNotIncludedInPricingPlanException
 }
 
 func (v *WAFFeatureNotIncludedInPricingPlanException) Serialize(s smithy.ShapeSerializer) {
@@ -333,10 +327,9 @@ func (e *WAFInternalErrorException) ErrorCode() string {
 }
 func (e *WAFInternalErrorException) ErrorFault() smithy.ErrorFault { return smithy.FaultServer }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *WAFInternalErrorException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *WAFInternalErrorException) SmithySchema() *smithy.Schema {
+	return schemas.WAFInternalErrorException
 }
 
 func (v *WAFInternalErrorException) Serialize(s smithy.ShapeSerializer) {
@@ -387,10 +380,9 @@ func (e *WAFInvalidOperationException) ErrorCode() string {
 }
 func (e *WAFInvalidOperationException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *WAFInvalidOperationException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *WAFInvalidOperationException) SmithySchema() *smithy.Schema {
+	return schemas.WAFInvalidOperationException
 }
 
 func (v *WAFInvalidOperationException) Serialize(s smithy.ShapeSerializer) {
@@ -457,10 +449,9 @@ func (e *WAFInvalidParameterException) ErrorCode() string {
 }
 func (e *WAFInvalidParameterException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *WAFInvalidParameterException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *WAFInvalidParameterException) SmithySchema() *smithy.Schema {
+	return schemas.WAFInvalidParameterException
 }
 
 func (v *WAFInvalidParameterException) Serialize(s smithy.ShapeSerializer) {
@@ -554,10 +545,9 @@ func (e *WAFInvalidPermissionPolicyException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *WAFInvalidPermissionPolicyException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *WAFInvalidPermissionPolicyException) SmithySchema() *smithy.Schema {
+	return schemas.WAFInvalidPermissionPolicyException
 }
 
 func (v *WAFInvalidPermissionPolicyException) Serialize(s smithy.ShapeSerializer) {
@@ -609,10 +599,9 @@ func (e *WAFInvalidResourceException) ErrorCode() string {
 }
 func (e *WAFInvalidResourceException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *WAFInvalidResourceException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *WAFInvalidResourceException) SmithySchema() *smithy.Schema {
+	return schemas.WAFInvalidResourceException
 }
 
 func (v *WAFInvalidResourceException) Serialize(s smithy.ShapeSerializer) {
@@ -670,10 +659,9 @@ func (e *WAFLimitsExceededException) ErrorCode() string {
 }
 func (e *WAFLimitsExceededException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *WAFLimitsExceededException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *WAFLimitsExceededException) SmithySchema() *smithy.Schema {
+	return schemas.WAFLimitsExceededException
 }
 
 func (v *WAFLimitsExceededException) Serialize(s smithy.ShapeSerializer) {
@@ -735,10 +723,9 @@ func (e *WAFLogDestinationPermissionIssueException) ErrorFault() smithy.ErrorFau
 	return smithy.FaultClient
 }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *WAFLogDestinationPermissionIssueException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *WAFLogDestinationPermissionIssueException) SmithySchema() *smithy.Schema {
+	return schemas.WAFLogDestinationPermissionIssueException
 }
 
 func (v *WAFLogDestinationPermissionIssueException) Serialize(s smithy.ShapeSerializer) {
@@ -792,10 +779,9 @@ func (e *WAFNonexistentItemException) ErrorCode() string {
 }
 func (e *WAFNonexistentItemException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *WAFNonexistentItemException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *WAFNonexistentItemException) SmithySchema() *smithy.Schema {
+	return schemas.WAFNonexistentItemException
 }
 
 func (v *WAFNonexistentItemException) Serialize(s smithy.ShapeSerializer) {
@@ -848,10 +834,9 @@ func (e *WAFOptimisticLockException) ErrorCode() string {
 }
 func (e *WAFOptimisticLockException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *WAFOptimisticLockException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *WAFOptimisticLockException) SmithySchema() *smithy.Schema {
+	return schemas.WAFOptimisticLockException
 }
 
 func (v *WAFOptimisticLockException) Serialize(s smithy.ShapeSerializer) {
@@ -911,10 +896,9 @@ func (e *WAFServiceLinkedRoleErrorException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *WAFServiceLinkedRoleErrorException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *WAFServiceLinkedRoleErrorException) SmithySchema() *smithy.Schema {
+	return schemas.WAFServiceLinkedRoleErrorException
 }
 
 func (v *WAFServiceLinkedRoleErrorException) Serialize(s smithy.ShapeSerializer) {
@@ -966,10 +950,9 @@ func (e *WAFSubscriptionNotFoundException) ErrorCode() string {
 }
 func (e *WAFSubscriptionNotFoundException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *WAFSubscriptionNotFoundException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *WAFSubscriptionNotFoundException) SmithySchema() *smithy.Schema {
+	return schemas.WAFSubscriptionNotFoundException
 }
 
 func (v *WAFSubscriptionNotFoundException) Serialize(s smithy.ShapeSerializer) {
@@ -1020,10 +1003,9 @@ func (e *WAFTagOperationException) ErrorCode() string {
 }
 func (e *WAFTagOperationException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *WAFTagOperationException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *WAFTagOperationException) SmithySchema() *smithy.Schema {
+	return schemas.WAFTagOperationException
 }
 
 func (v *WAFTagOperationException) Serialize(s smithy.ShapeSerializer) {
@@ -1077,10 +1059,9 @@ func (e *WAFTagOperationInternalErrorException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultServer
 }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *WAFTagOperationInternalErrorException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *WAFTagOperationInternalErrorException) SmithySchema() *smithy.Schema {
+	return schemas.WAFTagOperationInternalErrorException
 }
 
 func (v *WAFTagOperationInternalErrorException) Serialize(s smithy.ShapeSerializer) {
@@ -1135,10 +1116,9 @@ func (e *WAFUnavailableEntityException) ErrorCode() string {
 }
 func (e *WAFUnavailableEntityException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *WAFUnavailableEntityException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *WAFUnavailableEntityException) SmithySchema() *smithy.Schema {
+	return schemas.WAFUnavailableEntityException
 }
 
 func (v *WAFUnavailableEntityException) Serialize(s smithy.ShapeSerializer) {
@@ -1193,10 +1173,9 @@ func (e *WAFUnsupportedAggregateKeyTypeException) ErrorFault() smithy.ErrorFault
 	return smithy.FaultClient
 }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *WAFUnsupportedAggregateKeyTypeException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *WAFUnsupportedAggregateKeyTypeException) SmithySchema() *smithy.Schema {
+	return schemas.WAFUnsupportedAggregateKeyTypeException
 }
 
 func (v *WAFUnsupportedAggregateKeyTypeException) Serialize(s smithy.ShapeSerializer) {

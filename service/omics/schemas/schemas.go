@@ -1658,7 +1658,8 @@ var InternalServerException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.omics",
 	Name:      "InternalServerException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 500})
+	&smithytraits.HTTPError{Code: 500},
+	&smithytraits.Retryable{Throttling: false})
 var InternalServerException_message *smithy.Schema
 
 var _JobStatus = smithy.NewSchema(smithy.ShapeID{
@@ -1809,7 +1810,8 @@ var RangeNotSatisfiableException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.omics",
 	Name:      "RangeNotSatisfiableException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 416})
+	&smithytraits.HTTPError{Code: 416},
+	&smithytraits.Retryable{Throttling: false})
 var RangeNotSatisfiableException_message *smithy.Schema
 
 var _ReadmeMarkdown = smithy.NewSchema(smithy.ShapeID{
@@ -3183,7 +3185,8 @@ var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.omics",
 	Name:      "ThrottlingException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 429})
+	&smithytraits.HTTPError{Code: 429},
+	&smithytraits.Retryable{Throttling: true})
 var ThrottlingException_message *smithy.Schema
 
 var TsvOptions = smithy.NewSchema(smithy.ShapeID{

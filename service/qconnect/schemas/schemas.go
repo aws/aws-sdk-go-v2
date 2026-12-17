@@ -4215,7 +4215,8 @@ var RequestTimeoutException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.qconnect",
 	Name:      "RequestTimeoutException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 408})
+	&smithytraits.HTTPError{Code: 408},
+	&smithytraits.Retryable{Throttling: false})
 var RequestTimeoutException_message *smithy.Schema
 
 var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
@@ -4898,7 +4899,8 @@ var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.qconnect",
 	Name:      "ThrottlingException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 400})
+	&smithytraits.HTTPError{Code: 400},
+	&smithytraits.Retryable{Throttling: false})
 var ThrottlingException_message *smithy.Schema
 
 var _TimeToLive = smithy.NewSchema(smithy.ShapeID{

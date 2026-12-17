@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/service/chatbot/schemas"
 	smithy "github.com/aws/smithy-go"
-	smithytraits "github.com/aws/smithy-go/traits"
 )
 
 // There was an issue processing your request.
@@ -35,11 +34,8 @@ func (e *ConflictException) ErrorCode() string {
 }
 func (e *ConflictException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *ConflictException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *ConflictException) SmithySchema() *smithy.Schema { return schemas.ConflictException }
 
 func (v *ConflictException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.ConflictException)
@@ -92,10 +88,9 @@ func (e *CreateChimeWebhookConfigurationException) ErrorFault() smithy.ErrorFaul
 	return smithy.FaultServer
 }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *CreateChimeWebhookConfigurationException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *CreateChimeWebhookConfigurationException) SmithySchema() *smithy.Schema {
+	return schemas.CreateChimeWebhookConfigurationException
 }
 
 func (v *CreateChimeWebhookConfigurationException) Serialize(s smithy.ShapeSerializer) {
@@ -149,10 +144,9 @@ func (e *CreateSlackChannelConfigurationException) ErrorFault() smithy.ErrorFaul
 	return smithy.FaultServer
 }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *CreateSlackChannelConfigurationException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *CreateSlackChannelConfigurationException) SmithySchema() *smithy.Schema {
+	return schemas.CreateSlackChannelConfigurationException
 }
 
 func (v *CreateSlackChannelConfigurationException) Serialize(s smithy.ShapeSerializer) {
@@ -206,10 +200,9 @@ func (e *CreateTeamsChannelConfigurationException) ErrorFault() smithy.ErrorFaul
 	return smithy.FaultServer
 }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *CreateTeamsChannelConfigurationException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *CreateTeamsChannelConfigurationException) SmithySchema() *smithy.Schema {
+	return schemas.CreateTeamsChannelConfigurationException
 }
 
 func (v *CreateTeamsChannelConfigurationException) Serialize(s smithy.ShapeSerializer) {
@@ -263,10 +256,9 @@ func (e *DeleteChimeWebhookConfigurationException) ErrorFault() smithy.ErrorFaul
 	return smithy.FaultServer
 }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *DeleteChimeWebhookConfigurationException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *DeleteChimeWebhookConfigurationException) SmithySchema() *smithy.Schema {
+	return schemas.DeleteChimeWebhookConfigurationException
 }
 
 func (v *DeleteChimeWebhookConfigurationException) Serialize(s smithy.ShapeSerializer) {
@@ -320,10 +312,9 @@ func (e *DeleteMicrosoftTeamsUserIdentityException) ErrorFault() smithy.ErrorFau
 	return smithy.FaultServer
 }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *DeleteMicrosoftTeamsUserIdentityException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *DeleteMicrosoftTeamsUserIdentityException) SmithySchema() *smithy.Schema {
+	return schemas.DeleteMicrosoftTeamsUserIdentityException
 }
 
 func (v *DeleteMicrosoftTeamsUserIdentityException) Serialize(s smithy.ShapeSerializer) {
@@ -377,10 +368,9 @@ func (e *DeleteSlackChannelConfigurationException) ErrorFault() smithy.ErrorFaul
 	return smithy.FaultServer
 }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *DeleteSlackChannelConfigurationException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *DeleteSlackChannelConfigurationException) SmithySchema() *smithy.Schema {
+	return schemas.DeleteSlackChannelConfigurationException
 }
 
 func (v *DeleteSlackChannelConfigurationException) Serialize(s smithy.ShapeSerializer) {
@@ -432,10 +422,9 @@ func (e *DeleteSlackUserIdentityException) ErrorCode() string {
 }
 func (e *DeleteSlackUserIdentityException) ErrorFault() smithy.ErrorFault { return smithy.FaultServer }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *DeleteSlackUserIdentityException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *DeleteSlackUserIdentityException) SmithySchema() *smithy.Schema {
+	return schemas.DeleteSlackUserIdentityException
 }
 
 func (v *DeleteSlackUserIdentityException) Serialize(s smithy.ShapeSerializer) {
@@ -488,10 +477,9 @@ func (e *DeleteSlackWorkspaceAuthorizationFault) ErrorFault() smithy.ErrorFault 
 	return smithy.FaultServer
 }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *DeleteSlackWorkspaceAuthorizationFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *DeleteSlackWorkspaceAuthorizationFault) SmithySchema() *smithy.Schema {
+	return schemas.DeleteSlackWorkspaceAuthorizationFault
 }
 
 func (v *DeleteSlackWorkspaceAuthorizationFault) Serialize(s smithy.ShapeSerializer) {
@@ -545,10 +533,9 @@ func (e *DeleteTeamsChannelConfigurationException) ErrorFault() smithy.ErrorFaul
 	return smithy.FaultServer
 }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *DeleteTeamsChannelConfigurationException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *DeleteTeamsChannelConfigurationException) SmithySchema() *smithy.Schema {
+	return schemas.DeleteTeamsChannelConfigurationException
 }
 
 func (v *DeleteTeamsChannelConfigurationException) Serialize(s smithy.ShapeSerializer) {
@@ -602,10 +589,9 @@ func (e *DeleteTeamsConfiguredTeamException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultServer
 }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *DeleteTeamsConfiguredTeamException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *DeleteTeamsConfiguredTeamException) SmithySchema() *smithy.Schema {
+	return schemas.DeleteTeamsConfiguredTeamException
 }
 
 func (v *DeleteTeamsConfiguredTeamException) Serialize(s smithy.ShapeSerializer) {
@@ -659,10 +645,9 @@ func (e *DescribeChimeWebhookConfigurationsException) ErrorFault() smithy.ErrorF
 	return smithy.FaultServer
 }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *DescribeChimeWebhookConfigurationsException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *DescribeChimeWebhookConfigurationsException) SmithySchema() *smithy.Schema {
+	return schemas.DescribeChimeWebhookConfigurationsException
 }
 
 func (v *DescribeChimeWebhookConfigurationsException) Serialize(s smithy.ShapeSerializer) {
@@ -716,10 +701,9 @@ func (e *DescribeSlackChannelConfigurationsException) ErrorFault() smithy.ErrorF
 	return smithy.FaultServer
 }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *DescribeSlackChannelConfigurationsException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *DescribeSlackChannelConfigurationsException) SmithySchema() *smithy.Schema {
+	return schemas.DescribeSlackChannelConfigurationsException
 }
 
 func (v *DescribeSlackChannelConfigurationsException) Serialize(s smithy.ShapeSerializer) {
@@ -773,10 +757,9 @@ func (e *DescribeSlackUserIdentitiesException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultServer
 }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *DescribeSlackUserIdentitiesException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *DescribeSlackUserIdentitiesException) SmithySchema() *smithy.Schema {
+	return schemas.DescribeSlackUserIdentitiesException
 }
 
 func (v *DescribeSlackUserIdentitiesException) Serialize(s smithy.ShapeSerializer) {
@@ -828,10 +811,9 @@ func (e *DescribeSlackWorkspacesException) ErrorCode() string {
 }
 func (e *DescribeSlackWorkspacesException) ErrorFault() smithy.ErrorFault { return smithy.FaultServer }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *DescribeSlackWorkspacesException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *DescribeSlackWorkspacesException) SmithySchema() *smithy.Schema {
+	return schemas.DescribeSlackWorkspacesException
 }
 
 func (v *DescribeSlackWorkspacesException) Serialize(s smithy.ShapeSerializer) {
@@ -883,10 +865,9 @@ func (e *GetAccountPreferencesException) ErrorCode() string {
 }
 func (e *GetAccountPreferencesException) ErrorFault() smithy.ErrorFault { return smithy.FaultServer }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *GetAccountPreferencesException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *GetAccountPreferencesException) SmithySchema() *smithy.Schema {
+	return schemas.GetAccountPreferencesException
 }
 
 func (v *GetAccountPreferencesException) Serialize(s smithy.ShapeSerializer) {
@@ -940,10 +921,9 @@ func (e *GetTeamsChannelConfigurationException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultServer
 }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *GetTeamsChannelConfigurationException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *GetTeamsChannelConfigurationException) SmithySchema() *smithy.Schema {
+	return schemas.GetTeamsChannelConfigurationException
 }
 
 func (v *GetTeamsChannelConfigurationException) Serialize(s smithy.ShapeSerializer) {
@@ -994,11 +974,8 @@ func (e *InternalServiceError) ErrorCode() string {
 }
 func (e *InternalServiceError) ErrorFault() smithy.ErrorFault { return smithy.FaultServer }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *InternalServiceError) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *InternalServiceError) SmithySchema() *smithy.Schema { return schemas.InternalServiceError }
 
 func (v *InternalServiceError) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InternalServiceError)
@@ -1048,10 +1025,9 @@ func (e *InvalidParameterException) ErrorCode() string {
 }
 func (e *InvalidParameterException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *InvalidParameterException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidParameterException) SmithySchema() *smithy.Schema {
+	return schemas.InvalidParameterException
 }
 
 func (v *InvalidParameterException) Serialize(s smithy.ShapeSerializer) {
@@ -1102,10 +1078,9 @@ func (e *InvalidRequestException) ErrorCode() string {
 }
 func (e *InvalidRequestException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *InvalidRequestException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidRequestException) SmithySchema() *smithy.Schema {
+	return schemas.InvalidRequestException
 }
 
 func (v *InvalidRequestException) Serialize(s smithy.ShapeSerializer) {
@@ -1156,11 +1131,8 @@ func (e *LimitExceededException) ErrorCode() string {
 }
 func (e *LimitExceededException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *LimitExceededException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *LimitExceededException) SmithySchema() *smithy.Schema { return schemas.LimitExceededException }
 
 func (v *LimitExceededException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.LimitExceededException)
@@ -1213,10 +1185,9 @@ func (e *ListMicrosoftTeamsConfiguredTeamsException) ErrorFault() smithy.ErrorFa
 	return smithy.FaultServer
 }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *ListMicrosoftTeamsConfiguredTeamsException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *ListMicrosoftTeamsConfiguredTeamsException) SmithySchema() *smithy.Schema {
+	return schemas.ListMicrosoftTeamsConfiguredTeamsException
 }
 
 func (v *ListMicrosoftTeamsConfiguredTeamsException) Serialize(s smithy.ShapeSerializer) {
@@ -1270,10 +1241,9 @@ func (e *ListMicrosoftTeamsUserIdentitiesException) ErrorFault() smithy.ErrorFau
 	return smithy.FaultServer
 }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *ListMicrosoftTeamsUserIdentitiesException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *ListMicrosoftTeamsUserIdentitiesException) SmithySchema() *smithy.Schema {
+	return schemas.ListMicrosoftTeamsUserIdentitiesException
 }
 
 func (v *ListMicrosoftTeamsUserIdentitiesException) Serialize(s smithy.ShapeSerializer) {
@@ -1327,10 +1297,9 @@ func (e *ListTeamsChannelConfigurationsException) ErrorFault() smithy.ErrorFault
 	return smithy.FaultServer
 }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *ListTeamsChannelConfigurationsException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *ListTeamsChannelConfigurationsException) SmithySchema() *smithy.Schema {
+	return schemas.ListTeamsChannelConfigurationsException
 }
 
 func (v *ListTeamsChannelConfigurationsException) Serialize(s smithy.ShapeSerializer) {
@@ -1381,10 +1350,9 @@ func (e *ResourceNotFoundException) ErrorCode() string {
 }
 func (e *ResourceNotFoundException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *ResourceNotFoundException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *ResourceNotFoundException) SmithySchema() *smithy.Schema {
+	return schemas.ResourceNotFoundException
 }
 
 func (v *ResourceNotFoundException) Serialize(s smithy.ShapeSerializer) {
@@ -1436,10 +1404,9 @@ func (e *ServiceUnavailableException) ErrorCode() string {
 }
 func (e *ServiceUnavailableException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *ServiceUnavailableException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *ServiceUnavailableException) SmithySchema() *smithy.Schema {
+	return schemas.ServiceUnavailableException
 }
 
 func (v *ServiceUnavailableException) Serialize(s smithy.ShapeSerializer) {
@@ -1490,11 +1457,8 @@ func (e *TooManyTagsException) ErrorCode() string {
 }
 func (e *TooManyTagsException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *TooManyTagsException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *TooManyTagsException) SmithySchema() *smithy.Schema { return schemas.TooManyTagsException }
 
 func (v *TooManyTagsException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.TooManyTagsException)
@@ -1545,11 +1509,8 @@ func (e *UnauthorizedException) ErrorCode() string {
 }
 func (e *UnauthorizedException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *UnauthorizedException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *UnauthorizedException) SmithySchema() *smithy.Schema { return schemas.UnauthorizedException }
 
 func (v *UnauthorizedException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.UnauthorizedException)
@@ -1600,10 +1561,9 @@ func (e *UpdateAccountPreferencesException) ErrorCode() string {
 }
 func (e *UpdateAccountPreferencesException) ErrorFault() smithy.ErrorFault { return smithy.FaultServer }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *UpdateAccountPreferencesException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *UpdateAccountPreferencesException) SmithySchema() *smithy.Schema {
+	return schemas.UpdateAccountPreferencesException
 }
 
 func (v *UpdateAccountPreferencesException) Serialize(s smithy.ShapeSerializer) {
@@ -1657,10 +1617,9 @@ func (e *UpdateChimeWebhookConfigurationException) ErrorFault() smithy.ErrorFaul
 	return smithy.FaultServer
 }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *UpdateChimeWebhookConfigurationException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *UpdateChimeWebhookConfigurationException) SmithySchema() *smithy.Schema {
+	return schemas.UpdateChimeWebhookConfigurationException
 }
 
 func (v *UpdateChimeWebhookConfigurationException) Serialize(s smithy.ShapeSerializer) {
@@ -1714,10 +1673,9 @@ func (e *UpdateSlackChannelConfigurationException) ErrorFault() smithy.ErrorFaul
 	return smithy.FaultServer
 }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *UpdateSlackChannelConfigurationException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *UpdateSlackChannelConfigurationException) SmithySchema() *smithy.Schema {
+	return schemas.UpdateSlackChannelConfigurationException
 }
 
 func (v *UpdateSlackChannelConfigurationException) Serialize(s smithy.ShapeSerializer) {
@@ -1771,10 +1729,9 @@ func (e *UpdateTeamsChannelConfigurationException) ErrorFault() smithy.ErrorFaul
 	return smithy.FaultServer
 }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *UpdateTeamsChannelConfigurationException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *UpdateTeamsChannelConfigurationException) SmithySchema() *smithy.Schema {
+	return schemas.UpdateTeamsChannelConfigurationException
 }
 
 func (v *UpdateTeamsChannelConfigurationException) Serialize(s smithy.ShapeSerializer) {

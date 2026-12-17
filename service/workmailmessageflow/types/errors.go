@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/service/workmailmessageflow/schemas"
 	smithy "github.com/aws/smithy-go"
-	smithytraits "github.com/aws/smithy-go/traits"
 )
 
 // WorkMail could not access the updated email content. Possible reasons:
@@ -45,11 +44,8 @@ func (e *InvalidContentLocation) ErrorCode() string {
 }
 func (e *InvalidContentLocation) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *InvalidContentLocation) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidContentLocation) SmithySchema() *smithy.Schema { return schemas.InvalidContentLocation }
 
 func (v *InvalidContentLocation) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InvalidContentLocation)
@@ -100,11 +96,8 @@ func (e *MessageFrozen) ErrorCode() string {
 }
 func (e *MessageFrozen) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *MessageFrozen) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *MessageFrozen) SmithySchema() *smithy.Schema { return schemas.MessageFrozen }
 
 func (v *MessageFrozen) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.MessageFrozen)
@@ -155,11 +148,8 @@ func (e *MessageRejected) ErrorCode() string {
 }
 func (e *MessageRejected) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *MessageRejected) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *MessageRejected) SmithySchema() *smithy.Schema { return schemas.MessageRejected }
 
 func (v *MessageRejected) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.MessageRejected)
@@ -209,10 +199,9 @@ func (e *ResourceNotFoundException) ErrorCode() string {
 }
 func (e *ResourceNotFoundException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *ResourceNotFoundException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *ResourceNotFoundException) SmithySchema() *smithy.Schema {
+	return schemas.ResourceNotFoundException
 }
 
 func (v *ResourceNotFoundException) Serialize(s smithy.ShapeSerializer) {

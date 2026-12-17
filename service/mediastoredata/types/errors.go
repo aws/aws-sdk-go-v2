@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/service/mediastoredata/schemas"
 	smithy "github.com/aws/smithy-go"
-	smithytraits "github.com/aws/smithy-go/traits"
 )
 
 // The specified container was not found for the specified account.
@@ -35,10 +34,9 @@ func (e *ContainerNotFoundException) ErrorCode() string {
 }
 func (e *ContainerNotFoundException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *ContainerNotFoundException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *ContainerNotFoundException) SmithySchema() *smithy.Schema {
+	return schemas.ContainerNotFoundException
 }
 
 func (v *ContainerNotFoundException) Serialize(s smithy.ShapeSerializer) {
@@ -89,11 +87,8 @@ func (e *InternalServerError) ErrorCode() string {
 }
 func (e *InternalServerError) ErrorFault() smithy.ErrorFault { return smithy.FaultServer }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *InternalServerError) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *InternalServerError) SmithySchema() *smithy.Schema { return schemas.InternalServerError }
 
 func (v *InternalServerError) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InternalServerError)
@@ -143,10 +138,9 @@ func (e *ObjectNotFoundException) ErrorCode() string {
 }
 func (e *ObjectNotFoundException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *ObjectNotFoundException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *ObjectNotFoundException) SmithySchema() *smithy.Schema {
+	return schemas.ObjectNotFoundException
 }
 
 func (v *ObjectNotFoundException) Serialize(s smithy.ShapeSerializer) {
@@ -199,10 +193,9 @@ func (e *RequestedRangeNotSatisfiableException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *RequestedRangeNotSatisfiableException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *RequestedRangeNotSatisfiableException) SmithySchema() *smithy.Schema {
+	return schemas.RequestedRangeNotSatisfiableException
 }
 
 func (v *RequestedRangeNotSatisfiableException) Serialize(s smithy.ShapeSerializer) {

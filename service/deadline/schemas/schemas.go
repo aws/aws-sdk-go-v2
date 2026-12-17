@@ -2744,7 +2744,8 @@ var InternalServerErrorException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.deadline",
 	Name:      "InternalServerErrorException",
 }, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 500})
+	&smithytraits.HTTPError{Code: 500},
+	&smithytraits.Retryable{Throttling: false})
 var InternalServerErrorException_message *smithy.Schema
 
 var InternalServerErrorException_retryAfterSeconds *smithy.Schema
@@ -5111,7 +5112,8 @@ var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.deadline",
 	Name:      "ThrottlingException",
 }, smithy.ShapeTypeStructure, 5, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 429})
+	&smithytraits.HTTPError{Code: 429},
+	&smithytraits.Retryable{Throttling: true})
 var ThrottlingException_message *smithy.Schema
 
 var ThrottlingException_serviceCode *smithy.Schema

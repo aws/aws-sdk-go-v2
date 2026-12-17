@@ -64,7 +64,8 @@ var InternalServerException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemakergatewayruntime",
 	Name:      "InternalServerException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 500})
+	&smithytraits.HTTPError{Code: 500},
+	&smithytraits.Retryable{Throttling: false})
 var InternalServerException_Message *smithy.Schema
 
 var InternalStreamFailure = smithy.NewSchema(smithy.ShapeID{
@@ -138,7 +139,8 @@ var ServiceUnavailableException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemakergatewayruntime",
 	Name:      "ServiceUnavailableException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 503})
+	&smithytraits.HTTPError{Code: 503},
+	&smithytraits.Retryable{Throttling: false})
 var ServiceUnavailableException_Message *smithy.Schema
 
 var _StreamChunkBlob = smithy.NewSchema(smithy.ShapeID{
@@ -158,7 +160,8 @@ var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemakergatewayruntime",
 	Name:      "ThrottlingException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 429})
+	&smithytraits.HTTPError{Code: 429},
+	&smithytraits.Retryable{Throttling: true})
 var ThrottlingException_Message *smithy.Schema
 
 var InvokeGlobalInferenceGatewayInput = smithy.NewSchema(smithy.ShapeID{

@@ -1851,7 +1851,8 @@ var _IdentityIdentifierList_member *smithy.Schema
 var InternalServerException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
 	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "server"})
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "server"},
+	&smithytraits.Retryable{Throttling: false})
 var InternalServerException_message *smithy.Schema
 
 var _InUseList = smithy.NewSchema(smithy.ShapeID{

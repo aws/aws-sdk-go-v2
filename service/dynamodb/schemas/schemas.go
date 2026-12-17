@@ -2996,7 +2996,8 @@ var _ReplicaStatusPercentProgress = smithy.NewSchema(smithy.ShapeID{
 var ReplicatedWriteConflictException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.dynamodb",
 	Name:      "ReplicatedWriteConflictException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"})
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.Retryable{Throttling: false})
 var ReplicatedWriteConflictException_message *smithy.Schema
 
 var ReplicationGroupUpdate = smithy.NewSchema(smithy.ShapeID{

@@ -1411,7 +1411,8 @@ var ConflictException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.mediaconnect",
 	Name:      "ConflictException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 409})
+	&smithytraits.HTTPError{Code: 409},
+	&smithytraits.Retryable{Throttling: false})
 var ConflictException_Message *smithy.Schema
 
 var ConnectionStatus = smithy.NewSchema(smithy.ShapeID{
@@ -2323,7 +2324,8 @@ var InternalServerErrorException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.mediaconnect",
 	Name:      "InternalServerErrorException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 500})
+	&smithytraits.HTTPError{Code: 500},
+	&smithytraits.Retryable{Throttling: false})
 var InternalServerErrorException_Message *smithy.Schema
 
 var KeyFrameFabricSwitchingConfiguration = smithy.NewSchema(smithy.ShapeID{
@@ -4357,7 +4359,8 @@ var ServiceUnavailableException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.mediaconnect",
 	Name:      "ServiceUnavailableException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 503})
+	&smithytraits.HTTPError{Code: 503},
+	&smithytraits.Retryable{Throttling: false})
 var ServiceUnavailableException_Message *smithy.Schema
 
 var SetGatewayBridgeSourceRequest = smithy.NewSchema(smithy.ShapeID{
@@ -5077,7 +5080,8 @@ var TooManyRequestsException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.mediaconnect",
 	Name:      "TooManyRequestsException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 429})
+	&smithytraits.HTTPError{Code: 429},
+	&smithytraits.Retryable{Throttling: false})
 var TooManyRequestsException_Message *smithy.Schema
 
 var Transport = smithy.NewSchema(smithy.ShapeID{

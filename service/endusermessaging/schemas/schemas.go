@@ -455,7 +455,8 @@ var InternalServerException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.endusermessaging",
 	Name:      "InternalServerException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 500})
+	&smithytraits.HTTPError{Code: 500},
+	&smithytraits.Retryable{Throttling: false})
 var InternalServerException_message *smithy.Schema
 
 var _JobErrorCode = smithy.NewSchema(smithy.ShapeID{
@@ -795,7 +796,8 @@ var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.endusermessaging",
 	Name:      "ThrottlingException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 429})
+	&smithytraits.HTTPError{Code: 429},
+	&smithytraits.Retryable{Throttling: true})
 var ThrottlingException_message *smithy.Schema
 
 var UpdateChannelParameters = smithy.NewSchema(smithy.ShapeID{

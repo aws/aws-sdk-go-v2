@@ -367,7 +367,8 @@ var ConflictException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.elementalinference",
 	Name:      "ConflictException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 409})
+	&smithytraits.HTTPError{Code: 409},
+	&smithytraits.Retryable{Throttling: false})
 var ConflictException_message *smithy.Schema
 
 var ContextType = smithy.NewSchema(smithy.ShapeID{
@@ -769,7 +770,8 @@ var GatewayTimedOutException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.elementalinference",
 	Name:      "GatewayTimedOutException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 504})
+	&smithytraits.HTTPError{Code: 504},
+	&smithytraits.Retryable{Throttling: false})
 var GatewayTimedOutException_message *smithy.Schema
 
 var GetOutput = smithy.NewSchema(smithy.ShapeID{
@@ -801,7 +803,8 @@ var InternalServerErrorException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.elementalinference",
 	Name:      "InternalServerErrorException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 500})
+	&smithytraits.HTTPError{Code: 500},
+	&smithytraits.Retryable{Throttling: false})
 var InternalServerErrorException_message *smithy.Schema
 
 var _JsonataExpression = smithy.NewSchema(smithy.ShapeID{
@@ -1084,7 +1087,8 @@ var ServiceUnavailableException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.elementalinference",
 	Name:      "ServiceUnavailableException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 503})
+	&smithytraits.HTTPError{Code: 503},
+	&smithytraits.Retryable{Throttling: false})
 var ServiceUnavailableException_message *smithy.Schema
 
 var ShotTrigger = smithy.NewSchema(smithy.ShapeID{
@@ -1172,7 +1176,8 @@ var TooManyRequestException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.elementalinference",
 	Name:      "TooManyRequestException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 429})
+	&smithytraits.HTTPError{Code: 429},
+	&smithytraits.Retryable{Throttling: false})
 var TooManyRequestException_message *smithy.Schema
 
 var TranscriptionLanguage = smithy.NewSchema(smithy.ShapeID{

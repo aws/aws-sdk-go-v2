@@ -275,7 +275,8 @@ var InternalServerException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.account",
 	Name:      "InternalServerException",
 }, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 500})
+	&smithytraits.HTTPError{Code: 500},
+	&smithytraits.Retryable{Throttling: false})
 var InternalServerException_message *smithy.Schema
 
 var InternalServerException_errorType *smithy.Schema
@@ -382,7 +383,8 @@ var TooManyRequestsException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.account",
 	Name:      "TooManyRequestsException",
 }, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 429})
+	&smithytraits.HTTPError{Code: 429},
+	&smithytraits.Retryable{Throttling: true})
 var TooManyRequestsException_message *smithy.Schema
 
 var TooManyRequestsException_errorType *smithy.Schema

@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/service/polly/schemas"
 	smithy "github.com/aws/smithy-go"
-	smithytraits "github.com/aws/smithy-go/traits"
 )
 
 // You don't have sufficient permissions to perform this action. For a custom
@@ -36,6 +35,10 @@ func (e *AccessDeniedException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *AccessDeniedException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *AccessDeniedException) SmithySchema() *smithy.Schema { return schemas.AccessDeniedException }
+
 func (v *AccessDeniedException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.AccessDeniedException)
 	v.SerializeMembers(s)
@@ -88,6 +91,10 @@ func (e *ConflictException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *ConflictException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+
+// SmithySchema returns the schema of the error's shape.
+func (e *ConflictException) SmithySchema() *smithy.Schema { return schemas.ConflictException }
+
 func (v *ConflictException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.ConflictException)
 	v.SerializeMembers(s)
@@ -154,10 +161,9 @@ func (e *EngineNotSupportedException) ErrorCode() string {
 }
 func (e *EngineNotSupportedException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *EngineNotSupportedException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *EngineNotSupportedException) SmithySchema() *smithy.Schema {
+	return schemas.EngineNotSupportedException
 }
 
 func (v *EngineNotSupportedException) Serialize(s smithy.ShapeSerializer) {
@@ -209,10 +215,9 @@ func (e *InvalidLexiconException) ErrorCode() string {
 }
 func (e *InvalidLexiconException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *InvalidLexiconException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidLexiconException) SmithySchema() *smithy.Schema {
+	return schemas.InvalidLexiconException
 }
 
 func (v *InvalidLexiconException) Serialize(s smithy.ShapeSerializer) {
@@ -264,10 +269,9 @@ func (e *InvalidNextTokenException) ErrorCode() string {
 }
 func (e *InvalidNextTokenException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *InvalidNextTokenException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidNextTokenException) SmithySchema() *smithy.Schema {
+	return schemas.InvalidNextTokenException
 }
 
 func (v *InvalidNextTokenException) Serialize(s smithy.ShapeSerializer) {
@@ -319,10 +323,9 @@ func (e *InvalidS3BucketException) ErrorCode() string {
 }
 func (e *InvalidS3BucketException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *InvalidS3BucketException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidS3BucketException) SmithySchema() *smithy.Schema {
+	return schemas.InvalidS3BucketException
 }
 
 func (v *InvalidS3BucketException) Serialize(s smithy.ShapeSerializer) {
@@ -374,11 +377,8 @@ func (e *InvalidS3KeyException) ErrorCode() string {
 }
 func (e *InvalidS3KeyException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *InvalidS3KeyException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidS3KeyException) SmithySchema() *smithy.Schema { return schemas.InvalidS3KeyException }
 
 func (v *InvalidS3KeyException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InvalidS3KeyException)
@@ -428,10 +428,9 @@ func (e *InvalidSampleRateException) ErrorCode() string {
 }
 func (e *InvalidSampleRateException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *InvalidSampleRateException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidSampleRateException) SmithySchema() *smithy.Schema {
+	return schemas.InvalidSampleRateException
 }
 
 func (v *InvalidSampleRateException) Serialize(s smithy.ShapeSerializer) {
@@ -483,10 +482,9 @@ func (e *InvalidSnsTopicArnException) ErrorCode() string {
 }
 func (e *InvalidSnsTopicArnException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *InvalidSnsTopicArnException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidSnsTopicArnException) SmithySchema() *smithy.Schema {
+	return schemas.InvalidSnsTopicArnException
 }
 
 func (v *InvalidSnsTopicArnException) Serialize(s smithy.ShapeSerializer) {
@@ -538,11 +536,8 @@ func (e *InvalidSsmlException) ErrorCode() string {
 }
 func (e *InvalidSsmlException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *InvalidSsmlException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidSsmlException) SmithySchema() *smithy.Schema { return schemas.InvalidSsmlException }
 
 func (v *InvalidSsmlException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InvalidSsmlException)
@@ -596,10 +591,9 @@ func (e *InvalidTagParameterException) ErrorCode() string {
 }
 func (e *InvalidTagParameterException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *InvalidTagParameterException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidTagParameterException) SmithySchema() *smithy.Schema {
+	return schemas.InvalidTagParameterException
 }
 
 func (v *InvalidTagParameterException) Serialize(s smithy.ShapeSerializer) {
@@ -650,11 +644,8 @@ func (e *InvalidTaskIdException) ErrorCode() string {
 }
 func (e *InvalidTaskIdException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *InvalidTaskIdException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidTaskIdException) SmithySchema() *smithy.Schema { return schemas.InvalidTaskIdException }
 
 func (v *InvalidTaskIdException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InvalidTaskIdException)
@@ -705,10 +696,9 @@ func (e *LanguageNotSupportedException) ErrorCode() string {
 }
 func (e *LanguageNotSupportedException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *LanguageNotSupportedException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *LanguageNotSupportedException) SmithySchema() *smithy.Schema {
+	return schemas.LanguageNotSupportedException
 }
 
 func (v *LanguageNotSupportedException) Serialize(s smithy.ShapeSerializer) {
@@ -764,10 +754,9 @@ func (e *LexiconNotFoundException) ErrorCode() string {
 }
 func (e *LexiconNotFoundException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *LexiconNotFoundException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *LexiconNotFoundException) SmithySchema() *smithy.Schema {
+	return schemas.LexiconNotFoundException
 }
 
 func (v *LexiconNotFoundException) Serialize(s smithy.ShapeSerializer) {
@@ -818,10 +807,9 @@ func (e *LexiconSizeExceededException) ErrorCode() string {
 }
 func (e *LexiconSizeExceededException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *LexiconSizeExceededException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *LexiconSizeExceededException) SmithySchema() *smithy.Schema {
+	return schemas.LexiconSizeExceededException
 }
 
 func (v *LexiconSizeExceededException) Serialize(s smithy.ShapeSerializer) {
@@ -875,10 +863,9 @@ func (e *MarksNotSupportedForFormatException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *MarksNotSupportedForFormatException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *MarksNotSupportedForFormatException) SmithySchema() *smithy.Schema {
+	return schemas.MarksNotSupportedForFormatException
 }
 
 func (v *MarksNotSupportedForFormatException) Serialize(s smithy.ShapeSerializer) {
@@ -929,10 +916,9 @@ func (e *MaxLexemeLengthExceededException) ErrorCode() string {
 }
 func (e *MaxLexemeLengthExceededException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *MaxLexemeLengthExceededException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *MaxLexemeLengthExceededException) SmithySchema() *smithy.Schema {
+	return schemas.MaxLexemeLengthExceededException
 }
 
 func (v *MaxLexemeLengthExceededException) Serialize(s smithy.ShapeSerializer) {
@@ -985,10 +971,9 @@ func (e *MaxLexiconsNumberExceededException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *MaxLexiconsNumberExceededException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *MaxLexiconsNumberExceededException) SmithySchema() *smithy.Schema {
+	return schemas.MaxLexiconsNumberExceededException
 }
 
 func (v *MaxLexiconsNumberExceededException) Serialize(s smithy.ShapeSerializer) {
@@ -1044,10 +1029,9 @@ func (e *ResourceNotFoundException) ErrorCode() string {
 }
 func (e *ResourceNotFoundException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *ResourceNotFoundException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *ResourceNotFoundException) SmithySchema() *smithy.Schema {
+	return schemas.ResourceNotFoundException
 }
 
 func (v *ResourceNotFoundException) Serialize(s smithy.ShapeSerializer) {
@@ -1114,10 +1098,9 @@ func (e *ServiceFailureException) ErrorCode() string {
 }
 func (e *ServiceFailureException) ErrorFault() smithy.ErrorFault { return smithy.FaultServer }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *ServiceFailureException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *ServiceFailureException) SmithySchema() *smithy.Schema {
+	return schemas.ServiceFailureException
 }
 
 func (v *ServiceFailureException) Serialize(s smithy.ShapeSerializer) {
@@ -1171,10 +1154,9 @@ func (e *ServiceQuotaExceededException) ErrorCode() string {
 }
 func (e *ServiceQuotaExceededException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *ServiceQuotaExceededException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *ServiceQuotaExceededException) SmithySchema() *smithy.Schema {
+	return schemas.ServiceQuotaExceededException
 }
 
 func (v *ServiceQuotaExceededException) Serialize(s smithy.ShapeSerializer) {
@@ -1247,10 +1229,9 @@ func (e *SsmlMarksNotSupportedForTextTypeException) ErrorFault() smithy.ErrorFau
 	return smithy.FaultClient
 }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *SsmlMarksNotSupportedForTextTypeException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *SsmlMarksNotSupportedForTextTypeException) SmithySchema() *smithy.Schema {
+	return schemas.SsmlMarksNotSupportedForTextTypeException
 }
 
 func (v *SsmlMarksNotSupportedForTextTypeException) Serialize(s smithy.ShapeSerializer) {
@@ -1301,10 +1282,9 @@ func (e *SynthesisTaskNotFoundException) ErrorCode() string {
 }
 func (e *SynthesisTaskNotFoundException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *SynthesisTaskNotFoundException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *SynthesisTaskNotFoundException) SmithySchema() *smithy.Schema {
+	return schemas.SynthesisTaskNotFoundException
 }
 
 func (v *SynthesisTaskNotFoundException) Serialize(s smithy.ShapeSerializer) {
@@ -1360,10 +1340,9 @@ func (e *TextLengthExceededException) ErrorCode() string {
 }
 func (e *TextLengthExceededException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *TextLengthExceededException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *TextLengthExceededException) SmithySchema() *smithy.Schema {
+	return schemas.TextLengthExceededException
 }
 
 func (v *TextLengthExceededException) Serialize(s smithy.ShapeSerializer) {
@@ -1416,11 +1395,8 @@ func (e *ThrottlingException) ErrorCode() string {
 }
 func (e *ThrottlingException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *ThrottlingException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *ThrottlingException) SmithySchema() *smithy.Schema { return schemas.ThrottlingException }
 
 func (v *ThrottlingException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.ThrottlingException)
@@ -1477,11 +1453,8 @@ func (e *TooManyTagsException) ErrorCode() string {
 }
 func (e *TooManyTagsException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *TooManyTagsException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *TooManyTagsException) SmithySchema() *smithy.Schema { return schemas.TooManyTagsException }
 
 func (v *TooManyTagsException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.TooManyTagsException)
@@ -1534,10 +1507,9 @@ func (e *UnsupportedPlsAlphabetException) ErrorCode() string {
 }
 func (e *UnsupportedPlsAlphabetException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *UnsupportedPlsAlphabetException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *UnsupportedPlsAlphabetException) SmithySchema() *smithy.Schema {
+	return schemas.UnsupportedPlsAlphabetException
 }
 
 func (v *UnsupportedPlsAlphabetException) Serialize(s smithy.ShapeSerializer) {
@@ -1591,10 +1563,9 @@ func (e *UnsupportedPlsLanguageException) ErrorCode() string {
 }
 func (e *UnsupportedPlsLanguageException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *UnsupportedPlsLanguageException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *UnsupportedPlsLanguageException) SmithySchema() *smithy.Schema {
+	return schemas.UnsupportedPlsLanguageException
 }
 
 func (v *UnsupportedPlsLanguageException) Serialize(s smithy.ShapeSerializer) {
@@ -1648,11 +1619,8 @@ func (e *ValidationException) ErrorCode() string {
 }
 func (e *ValidationException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *ValidationException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *ValidationException) SmithySchema() *smithy.Schema { return schemas.ValidationException }
 
 func (v *ValidationException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.ValidationException)

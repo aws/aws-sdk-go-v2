@@ -1402,7 +1402,8 @@ var RetryableConflictException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.arcregionswitch",
 	Name:      "RetryableConflictException",
 }, smithy.ShapeTypeStructure, 3, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 409})
+	&smithytraits.HTTPError{Code: 409},
+	&smithytraits.Retryable{Throttling: false})
 var RetryableConflictException_message *smithy.Schema
 
 var RetryableConflictException_resourceId *smithy.Schema

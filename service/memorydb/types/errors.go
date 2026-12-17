@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/service/memorydb/schemas"
 	smithy "github.com/aws/smithy-go"
-	smithytraits "github.com/aws/smithy-go/traits"
 )
 
 // An ACL with the specified name already exists.
@@ -35,11 +34,8 @@ func (e *ACLAlreadyExistsFault) ErrorCode() string {
 }
 func (e *ACLAlreadyExistsFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *ACLAlreadyExistsFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *ACLAlreadyExistsFault) SmithySchema() *smithy.Schema { return schemas.ACLAlreadyExistsFault }
 
 func (v *ACLAlreadyExistsFault) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.ACLAlreadyExistsFault)
@@ -89,11 +85,8 @@ func (e *ACLNotFoundFault) ErrorCode() string {
 }
 func (e *ACLNotFoundFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *ACLNotFoundFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *ACLNotFoundFault) SmithySchema() *smithy.Schema { return schemas.ACLNotFoundFault }
 
 func (v *ACLNotFoundFault) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.ACLNotFoundFault)
@@ -144,11 +137,8 @@ func (e *ACLQuotaExceededFault) ErrorCode() string {
 }
 func (e *ACLQuotaExceededFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *ACLQuotaExceededFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *ACLQuotaExceededFault) SmithySchema() *smithy.Schema { return schemas.ACLQuotaExceededFault }
 
 func (v *ACLQuotaExceededFault) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.ACLQuotaExceededFault)
@@ -201,10 +191,9 @@ func (e *APICallRateForCustomerExceededFault) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *APICallRateForCustomerExceededFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *APICallRateForCustomerExceededFault) SmithySchema() *smithy.Schema {
+	return schemas.APICallRateForCustomerExceededFault
 }
 
 func (v *APICallRateForCustomerExceededFault) Serialize(s smithy.ShapeSerializer) {
@@ -255,10 +244,9 @@ func (e *ClusterAlreadyExistsFault) ErrorCode() string {
 }
 func (e *ClusterAlreadyExistsFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *ClusterAlreadyExistsFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *ClusterAlreadyExistsFault) SmithySchema() *smithy.Schema {
+	return schemas.ClusterAlreadyExistsFault
 }
 
 func (v *ClusterAlreadyExistsFault) Serialize(s smithy.ShapeSerializer) {
@@ -309,11 +297,8 @@ func (e *ClusterNotFoundFault) ErrorCode() string {
 }
 func (e *ClusterNotFoundFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *ClusterNotFoundFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *ClusterNotFoundFault) SmithySchema() *smithy.Schema { return schemas.ClusterNotFoundFault }
 
 func (v *ClusterNotFoundFault) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.ClusterNotFoundFault)
@@ -366,10 +351,9 @@ func (e *ClusterQuotaForCustomerExceededFault) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *ClusterQuotaForCustomerExceededFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *ClusterQuotaForCustomerExceededFault) SmithySchema() *smithy.Schema {
+	return schemas.ClusterQuotaForCustomerExceededFault
 }
 
 func (v *ClusterQuotaForCustomerExceededFault) Serialize(s smithy.ShapeSerializer) {
@@ -420,11 +404,8 @@ func (e *DefaultUserRequired) ErrorCode() string {
 }
 func (e *DefaultUserRequired) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *DefaultUserRequired) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *DefaultUserRequired) SmithySchema() *smithy.Schema { return schemas.DefaultUserRequired }
 
 func (v *DefaultUserRequired) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.DefaultUserRequired)
@@ -474,11 +455,8 @@ func (e *DuplicateUserNameFault) ErrorCode() string {
 }
 func (e *DuplicateUserNameFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *DuplicateUserNameFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *DuplicateUserNameFault) SmithySchema() *smithy.Schema { return schemas.DuplicateUserNameFault }
 
 func (v *DuplicateUserNameFault) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.DuplicateUserNameFault)
@@ -529,10 +507,9 @@ func (e *InsufficientClusterCapacityFault) ErrorCode() string {
 }
 func (e *InsufficientClusterCapacityFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *InsufficientClusterCapacityFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *InsufficientClusterCapacityFault) SmithySchema() *smithy.Schema {
+	return schemas.InsufficientClusterCapacityFault
 }
 
 func (v *InsufficientClusterCapacityFault) Serialize(s smithy.ShapeSerializer) {
@@ -583,11 +560,8 @@ func (e *InvalidACLStateFault) ErrorCode() string {
 }
 func (e *InvalidACLStateFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *InvalidACLStateFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidACLStateFault) SmithySchema() *smithy.Schema { return schemas.InvalidACLStateFault }
 
 func (v *InvalidACLStateFault) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InvalidACLStateFault)
@@ -637,11 +611,8 @@ func (e *InvalidARNFault) ErrorCode() string {
 }
 func (e *InvalidARNFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *InvalidARNFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidARNFault) SmithySchema() *smithy.Schema { return schemas.InvalidARNFault }
 
 func (v *InvalidARNFault) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InvalidARNFault)
@@ -691,10 +662,9 @@ func (e *InvalidClusterStateFault) ErrorCode() string {
 }
 func (e *InvalidClusterStateFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *InvalidClusterStateFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidClusterStateFault) SmithySchema() *smithy.Schema {
+	return schemas.InvalidClusterStateFault
 }
 
 func (v *InvalidClusterStateFault) Serialize(s smithy.ShapeSerializer) {
@@ -745,10 +715,9 @@ func (e *InvalidCredentialsException) ErrorCode() string {
 }
 func (e *InvalidCredentialsException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *InvalidCredentialsException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidCredentialsException) SmithySchema() *smithy.Schema {
+	return schemas.InvalidCredentialsException
 }
 
 func (v *InvalidCredentialsException) Serialize(s smithy.ShapeSerializer) {
@@ -799,11 +768,8 @@ func (e *InvalidKMSKeyFault) ErrorCode() string {
 }
 func (e *InvalidKMSKeyFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *InvalidKMSKeyFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidKMSKeyFault) SmithySchema() *smithy.Schema { return schemas.InvalidKMSKeyFault }
 
 func (v *InvalidKMSKeyFault) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InvalidKMSKeyFault)
@@ -856,10 +822,9 @@ func (e *InvalidMultiRegionClusterStateFault) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *InvalidMultiRegionClusterStateFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidMultiRegionClusterStateFault) SmithySchema() *smithy.Schema {
+	return schemas.InvalidMultiRegionClusterStateFault
 }
 
 func (v *InvalidMultiRegionClusterStateFault) Serialize(s smithy.ShapeSerializer) {
@@ -910,11 +875,8 @@ func (e *InvalidNodeStateFault) ErrorCode() string {
 }
 func (e *InvalidNodeStateFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *InvalidNodeStateFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidNodeStateFault) SmithySchema() *smithy.Schema { return schemas.InvalidNodeStateFault }
 
 func (v *InvalidNodeStateFault) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InvalidNodeStateFault)
@@ -966,10 +928,9 @@ func (e *InvalidParameterCombinationException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *InvalidParameterCombinationException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidParameterCombinationException) SmithySchema() *smithy.Schema {
+	return schemas.InvalidParameterCombinationException
 }
 
 func (v *InvalidParameterCombinationException) Serialize(s smithy.ShapeSerializer) {
@@ -1020,10 +981,9 @@ func (e *InvalidParameterGroupStateFault) ErrorCode() string {
 }
 func (e *InvalidParameterGroupStateFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *InvalidParameterGroupStateFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidParameterGroupStateFault) SmithySchema() *smithy.Schema {
+	return schemas.InvalidParameterGroupStateFault
 }
 
 func (v *InvalidParameterGroupStateFault) Serialize(s smithy.ShapeSerializer) {
@@ -1074,10 +1034,9 @@ func (e *InvalidParameterValueException) ErrorCode() string {
 }
 func (e *InvalidParameterValueException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *InvalidParameterValueException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidParameterValueException) SmithySchema() *smithy.Schema {
+	return schemas.InvalidParameterValueException
 }
 
 func (v *InvalidParameterValueException) Serialize(s smithy.ShapeSerializer) {
@@ -1128,10 +1087,9 @@ func (e *InvalidSnapshotStateFault) ErrorCode() string {
 }
 func (e *InvalidSnapshotStateFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *InvalidSnapshotStateFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidSnapshotStateFault) SmithySchema() *smithy.Schema {
+	return schemas.InvalidSnapshotStateFault
 }
 
 func (v *InvalidSnapshotStateFault) Serialize(s smithy.ShapeSerializer) {
@@ -1182,11 +1140,8 @@ func (e *InvalidSubnet) ErrorCode() string {
 }
 func (e *InvalidSubnet) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *InvalidSubnet) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidSubnet) SmithySchema() *smithy.Schema { return schemas.InvalidSubnet }
 
 func (v *InvalidSubnet) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InvalidSubnet)
@@ -1236,11 +1191,8 @@ func (e *InvalidUserStateFault) ErrorCode() string {
 }
 func (e *InvalidUserStateFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *InvalidUserStateFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidUserStateFault) SmithySchema() *smithy.Schema { return schemas.InvalidUserStateFault }
 
 func (v *InvalidUserStateFault) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InvalidUserStateFault)
@@ -1290,10 +1242,9 @@ func (e *InvalidVPCNetworkStateFault) ErrorCode() string {
 }
 func (e *InvalidVPCNetworkStateFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *InvalidVPCNetworkStateFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidVPCNetworkStateFault) SmithySchema() *smithy.Schema {
+	return schemas.InvalidVPCNetworkStateFault
 }
 
 func (v *InvalidVPCNetworkStateFault) Serialize(s smithy.ShapeSerializer) {
@@ -1346,10 +1297,9 @@ func (e *MultiRegionClusterAlreadyExistsFault) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *MultiRegionClusterAlreadyExistsFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *MultiRegionClusterAlreadyExistsFault) SmithySchema() *smithy.Schema {
+	return schemas.MultiRegionClusterAlreadyExistsFault
 }
 
 func (v *MultiRegionClusterAlreadyExistsFault) Serialize(s smithy.ShapeSerializer) {
@@ -1400,10 +1350,9 @@ func (e *MultiRegionClusterNotFoundFault) ErrorCode() string {
 }
 func (e *MultiRegionClusterNotFoundFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *MultiRegionClusterNotFoundFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *MultiRegionClusterNotFoundFault) SmithySchema() *smithy.Schema {
+	return schemas.MultiRegionClusterNotFoundFault
 }
 
 func (v *MultiRegionClusterNotFoundFault) Serialize(s smithy.ShapeSerializer) {
@@ -1456,10 +1405,9 @@ func (e *MultiRegionParameterGroupNotFoundFault) ErrorFault() smithy.ErrorFault 
 	return smithy.FaultClient
 }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *MultiRegionParameterGroupNotFoundFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *MultiRegionParameterGroupNotFoundFault) SmithySchema() *smithy.Schema {
+	return schemas.MultiRegionParameterGroupNotFoundFault
 }
 
 func (v *MultiRegionParameterGroupNotFoundFault) Serialize(s smithy.ShapeSerializer) {
@@ -1511,10 +1459,9 @@ func (e *NodeQuotaForClusterExceededFault) ErrorCode() string {
 }
 func (e *NodeQuotaForClusterExceededFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *NodeQuotaForClusterExceededFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *NodeQuotaForClusterExceededFault) SmithySchema() *smithy.Schema {
+	return schemas.NodeQuotaForClusterExceededFault
 }
 
 func (v *NodeQuotaForClusterExceededFault) Serialize(s smithy.ShapeSerializer) {
@@ -1566,10 +1513,9 @@ func (e *NodeQuotaForCustomerExceededFault) ErrorCode() string {
 }
 func (e *NodeQuotaForCustomerExceededFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *NodeQuotaForCustomerExceededFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *NodeQuotaForCustomerExceededFault) SmithySchema() *smithy.Schema {
+	return schemas.NodeQuotaForCustomerExceededFault
 }
 
 func (v *NodeQuotaForCustomerExceededFault) Serialize(s smithy.ShapeSerializer) {
@@ -1620,11 +1566,8 @@ func (e *NoOperationFault) ErrorCode() string {
 }
 func (e *NoOperationFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *NoOperationFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *NoOperationFault) SmithySchema() *smithy.Schema { return schemas.NoOperationFault }
 
 func (v *NoOperationFault) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.NoOperationFault)
@@ -1674,10 +1617,9 @@ func (e *ParameterGroupAlreadyExistsFault) ErrorCode() string {
 }
 func (e *ParameterGroupAlreadyExistsFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *ParameterGroupAlreadyExistsFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *ParameterGroupAlreadyExistsFault) SmithySchema() *smithy.Schema {
+	return schemas.ParameterGroupAlreadyExistsFault
 }
 
 func (v *ParameterGroupAlreadyExistsFault) Serialize(s smithy.ShapeSerializer) {
@@ -1728,10 +1670,9 @@ func (e *ParameterGroupNotFoundFault) ErrorCode() string {
 }
 func (e *ParameterGroupNotFoundFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *ParameterGroupNotFoundFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *ParameterGroupNotFoundFault) SmithySchema() *smithy.Schema {
+	return schemas.ParameterGroupNotFoundFault
 }
 
 func (v *ParameterGroupNotFoundFault) Serialize(s smithy.ShapeSerializer) {
@@ -1783,10 +1724,9 @@ func (e *ParameterGroupQuotaExceededFault) ErrorCode() string {
 }
 func (e *ParameterGroupQuotaExceededFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *ParameterGroupQuotaExceededFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *ParameterGroupQuotaExceededFault) SmithySchema() *smithy.Schema {
+	return schemas.ParameterGroupQuotaExceededFault
 }
 
 func (v *ParameterGroupQuotaExceededFault) Serialize(s smithy.ShapeSerializer) {
@@ -1837,10 +1777,9 @@ func (e *ReservedNodeAlreadyExistsFault) ErrorCode() string {
 }
 func (e *ReservedNodeAlreadyExistsFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *ReservedNodeAlreadyExistsFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *ReservedNodeAlreadyExistsFault) SmithySchema() *smithy.Schema {
+	return schemas.ReservedNodeAlreadyExistsFault
 }
 
 func (v *ReservedNodeAlreadyExistsFault) Serialize(s smithy.ShapeSerializer) {
@@ -1891,10 +1830,9 @@ func (e *ReservedNodeNotFoundFault) ErrorCode() string {
 }
 func (e *ReservedNodeNotFoundFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *ReservedNodeNotFoundFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *ReservedNodeNotFoundFault) SmithySchema() *smithy.Schema {
+	return schemas.ReservedNodeNotFoundFault
 }
 
 func (v *ReservedNodeNotFoundFault) Serialize(s smithy.ShapeSerializer) {
@@ -1945,10 +1883,9 @@ func (e *ReservedNodeQuotaExceededFault) ErrorCode() string {
 }
 func (e *ReservedNodeQuotaExceededFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *ReservedNodeQuotaExceededFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *ReservedNodeQuotaExceededFault) SmithySchema() *smithy.Schema {
+	return schemas.ReservedNodeQuotaExceededFault
 }
 
 func (v *ReservedNodeQuotaExceededFault) Serialize(s smithy.ShapeSerializer) {
@@ -2001,10 +1938,9 @@ func (e *ReservedNodesOfferingNotFoundFault) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *ReservedNodesOfferingNotFoundFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *ReservedNodesOfferingNotFoundFault) SmithySchema() *smithy.Schema {
+	return schemas.ReservedNodesOfferingNotFoundFault
 }
 
 func (v *ReservedNodesOfferingNotFoundFault) Serialize(s smithy.ShapeSerializer) {
@@ -2055,10 +1991,9 @@ func (e *ServiceLinkedRoleNotFoundFault) ErrorCode() string {
 }
 func (e *ServiceLinkedRoleNotFoundFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *ServiceLinkedRoleNotFoundFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *ServiceLinkedRoleNotFoundFault) SmithySchema() *smithy.Schema {
+	return schemas.ServiceLinkedRoleNotFoundFault
 }
 
 func (v *ServiceLinkedRoleNotFoundFault) Serialize(s smithy.ShapeSerializer) {
@@ -2109,10 +2044,9 @@ func (e *ServiceUpdateNotFoundFault) ErrorCode() string {
 }
 func (e *ServiceUpdateNotFoundFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *ServiceUpdateNotFoundFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *ServiceUpdateNotFoundFault) SmithySchema() *smithy.Schema {
+	return schemas.ServiceUpdateNotFoundFault
 }
 
 func (v *ServiceUpdateNotFoundFault) Serialize(s smithy.ShapeSerializer) {
@@ -2163,11 +2097,8 @@ func (e *ShardNotFoundFault) ErrorCode() string {
 }
 func (e *ShardNotFoundFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *ShardNotFoundFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *ShardNotFoundFault) SmithySchema() *smithy.Schema { return schemas.ShardNotFoundFault }
 
 func (v *ShardNotFoundFault) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.ShardNotFoundFault)
@@ -2220,10 +2151,9 @@ func (e *ShardsPerClusterQuotaExceededFault) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *ShardsPerClusterQuotaExceededFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *ShardsPerClusterQuotaExceededFault) SmithySchema() *smithy.Schema {
+	return schemas.ShardsPerClusterQuotaExceededFault
 }
 
 func (v *ShardsPerClusterQuotaExceededFault) Serialize(s smithy.ShapeSerializer) {
@@ -2274,10 +2204,9 @@ func (e *SnapshotAlreadyExistsFault) ErrorCode() string {
 }
 func (e *SnapshotAlreadyExistsFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *SnapshotAlreadyExistsFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *SnapshotAlreadyExistsFault) SmithySchema() *smithy.Schema {
+	return schemas.SnapshotAlreadyExistsFault
 }
 
 func (v *SnapshotAlreadyExistsFault) Serialize(s smithy.ShapeSerializer) {
@@ -2328,11 +2257,8 @@ func (e *SnapshotNotFoundFault) ErrorCode() string {
 }
 func (e *SnapshotNotFoundFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *SnapshotNotFoundFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *SnapshotNotFoundFault) SmithySchema() *smithy.Schema { return schemas.SnapshotNotFoundFault }
 
 func (v *SnapshotNotFoundFault) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.SnapshotNotFoundFault)
@@ -2383,10 +2309,9 @@ func (e *SnapshotQuotaExceededFault) ErrorCode() string {
 }
 func (e *SnapshotQuotaExceededFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *SnapshotQuotaExceededFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *SnapshotQuotaExceededFault) SmithySchema() *smithy.Schema {
+	return schemas.SnapshotQuotaExceededFault
 }
 
 func (v *SnapshotQuotaExceededFault) Serialize(s smithy.ShapeSerializer) {
@@ -2437,10 +2362,9 @@ func (e *SubnetGroupAlreadyExistsFault) ErrorCode() string {
 }
 func (e *SubnetGroupAlreadyExistsFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *SubnetGroupAlreadyExistsFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *SubnetGroupAlreadyExistsFault) SmithySchema() *smithy.Schema {
+	return schemas.SubnetGroupAlreadyExistsFault
 }
 
 func (v *SubnetGroupAlreadyExistsFault) Serialize(s smithy.ShapeSerializer) {
@@ -2491,11 +2415,8 @@ func (e *SubnetGroupInUseFault) ErrorCode() string {
 }
 func (e *SubnetGroupInUseFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *SubnetGroupInUseFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *SubnetGroupInUseFault) SmithySchema() *smithy.Schema { return schemas.SubnetGroupInUseFault }
 
 func (v *SubnetGroupInUseFault) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.SubnetGroupInUseFault)
@@ -2545,10 +2466,9 @@ func (e *SubnetGroupNotFoundFault) ErrorCode() string {
 }
 func (e *SubnetGroupNotFoundFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *SubnetGroupNotFoundFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *SubnetGroupNotFoundFault) SmithySchema() *smithy.Schema {
+	return schemas.SubnetGroupNotFoundFault
 }
 
 func (v *SubnetGroupNotFoundFault) Serialize(s smithy.ShapeSerializer) {
@@ -2600,10 +2520,9 @@ func (e *SubnetGroupQuotaExceededFault) ErrorCode() string {
 }
 func (e *SubnetGroupQuotaExceededFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *SubnetGroupQuotaExceededFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *SubnetGroupQuotaExceededFault) SmithySchema() *smithy.Schema {
+	return schemas.SubnetGroupQuotaExceededFault
 }
 
 func (v *SubnetGroupQuotaExceededFault) Serialize(s smithy.ShapeSerializer) {
@@ -2654,11 +2573,8 @@ func (e *SubnetInUse) ErrorCode() string {
 }
 func (e *SubnetInUse) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *SubnetInUse) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *SubnetInUse) SmithySchema() *smithy.Schema { return schemas.SubnetInUse }
 
 func (v *SubnetInUse) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.SubnetInUse)
@@ -2708,11 +2624,8 @@ func (e *SubnetNotAllowedFault) ErrorCode() string {
 }
 func (e *SubnetNotAllowedFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *SubnetNotAllowedFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *SubnetNotAllowedFault) SmithySchema() *smithy.Schema { return schemas.SubnetNotAllowedFault }
 
 func (v *SubnetNotAllowedFault) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.SubnetNotAllowedFault)
@@ -2763,10 +2676,9 @@ func (e *SubnetQuotaExceededFault) ErrorCode() string {
 }
 func (e *SubnetQuotaExceededFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *SubnetQuotaExceededFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *SubnetQuotaExceededFault) SmithySchema() *smithy.Schema {
+	return schemas.SubnetQuotaExceededFault
 }
 
 func (v *SubnetQuotaExceededFault) Serialize(s smithy.ShapeSerializer) {
@@ -2817,11 +2729,8 @@ func (e *TagNotFoundFault) ErrorCode() string {
 }
 func (e *TagNotFoundFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *TagNotFoundFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *TagNotFoundFault) SmithySchema() *smithy.Schema { return schemas.TagNotFoundFault }
 
 func (v *TagNotFoundFault) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.TagNotFoundFault)
@@ -2872,10 +2781,9 @@ func (e *TagQuotaPerResourceExceeded) ErrorCode() string {
 }
 func (e *TagQuotaPerResourceExceeded) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *TagQuotaPerResourceExceeded) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *TagQuotaPerResourceExceeded) SmithySchema() *smithy.Schema {
+	return schemas.TagQuotaPerResourceExceeded
 }
 
 func (v *TagQuotaPerResourceExceeded) Serialize(s smithy.ShapeSerializer) {
@@ -2926,10 +2834,9 @@ func (e *TestFailoverNotAvailableFault) ErrorCode() string {
 }
 func (e *TestFailoverNotAvailableFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *TestFailoverNotAvailableFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *TestFailoverNotAvailableFault) SmithySchema() *smithy.Schema {
+	return schemas.TestFailoverNotAvailableFault
 }
 
 func (v *TestFailoverNotAvailableFault) Serialize(s smithy.ShapeSerializer) {
@@ -2980,11 +2887,8 @@ func (e *UserAlreadyExistsFault) ErrorCode() string {
 }
 func (e *UserAlreadyExistsFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *UserAlreadyExistsFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *UserAlreadyExistsFault) SmithySchema() *smithy.Schema { return schemas.UserAlreadyExistsFault }
 
 func (v *UserAlreadyExistsFault) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.UserAlreadyExistsFault)
@@ -3034,11 +2938,8 @@ func (e *UserNotFoundFault) ErrorCode() string {
 }
 func (e *UserNotFoundFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *UserNotFoundFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *UserNotFoundFault) SmithySchema() *smithy.Schema { return schemas.UserNotFoundFault }
 
 func (v *UserNotFoundFault) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.UserNotFoundFault)
@@ -3089,11 +2990,8 @@ func (e *UserQuotaExceededFault) ErrorCode() string {
 }
 func (e *UserQuotaExceededFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *UserQuotaExceededFault) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *UserQuotaExceededFault) SmithySchema() *smithy.Schema { return schemas.UserQuotaExceededFault }
 
 func (v *UserQuotaExceededFault) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.UserQuotaExceededFault)

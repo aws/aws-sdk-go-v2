@@ -224,7 +224,8 @@ var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.agentdiscovery",
 	Name:      "ThrottlingException",
 }, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 429})
+	&smithytraits.HTTPError{Code: 429},
+	&smithytraits.Retryable{Throttling: true})
 var ThrottlingException_message *smithy.Schema
 
 var ThrottlingException_errorCode *smithy.Schema

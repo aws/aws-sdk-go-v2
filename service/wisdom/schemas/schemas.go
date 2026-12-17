@@ -1299,7 +1299,8 @@ var RequestTimeoutException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.wisdom",
 	Name:      "RequestTimeoutException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 408})
+	&smithytraits.HTTPError{Code: 408},
+	&smithytraits.Retryable{Throttling: false})
 var RequestTimeoutException_message *smithy.Schema
 
 var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{

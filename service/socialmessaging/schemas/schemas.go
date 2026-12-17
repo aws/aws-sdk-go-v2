@@ -361,7 +361,8 @@ var DependencyException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.socialmessaging",
 	Name:      "DependencyException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 502})
+	&smithytraits.HTTPError{Code: 502},
+	&smithytraits.Retryable{Throttling: false})
 var DependencyException_message *smithy.Schema
 
 var _DirectSendEnforcementStatus = smithy.NewSchema(smithy.ShapeID{
@@ -409,7 +410,8 @@ var InternalServiceException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.socialmessaging",
 	Name:      "InternalServiceException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 500})
+	&smithytraits.HTTPError{Code: 500},
+	&smithytraits.Retryable{Throttling: false})
 var InternalServiceException_message *smithy.Schema
 
 var InvalidParametersException = smithy.NewSchema(smithy.ShapeID{
@@ -1104,7 +1106,8 @@ var ThrottledRequestException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.socialmessaging",
 	Name:      "ThrottledRequestException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 429})
+	&smithytraits.HTTPError{Code: 429},
+	&smithytraits.Retryable{Throttling: false})
 var ThrottledRequestException_message *smithy.Schema
 
 var _TwoFactorPin = smithy.NewSchema(smithy.ShapeID{

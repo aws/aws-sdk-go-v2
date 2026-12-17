@@ -8643,7 +8643,8 @@ var RetryableConflictException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "RetryableConflictException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 409})
+	&smithytraits.HTTPError{Code: 409},
+	&smithytraits.Retryable{Throttling: false})
 var RetryableConflictException_message *smithy.Schema
 
 var _RoleArn = smithy.NewSchema(smithy.ShapeID{
@@ -9116,7 +9117,8 @@ var ServiceException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "ServiceException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 500})
+	&smithytraits.HTTPError{Code: 500},
+	&smithytraits.Retryable{Throttling: false})
 var ServiceException_message *smithy.Schema
 
 var _ServiceName = smithy.NewSchema(smithy.ShapeID{
@@ -9760,7 +9762,8 @@ var ThrottledException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "ThrottledException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 429})
+	&smithytraits.HTTPError{Code: 429},
+	&smithytraits.Retryable{Throttling: false})
 var ThrottledException_message *smithy.Schema
 
 var ThrottlingException = smithy.NewSchema(smithy.ShapeID{

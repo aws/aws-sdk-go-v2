@@ -12,7 +12,7 @@ import (
 )
 
 // mockTraitError is a modeled error type. Like generated error types, each
-// distinct type reports its smithy.api#retryable trait through RetryableTrait.
+// distinct type returns the schema of its shape through SmithySchema.
 type mockTraitError struct {
 	code   string
 	status int
@@ -24,23 +24,31 @@ func (e *mockTraitError) ErrorMessage() string          { return "" }
 func (e *mockTraitError) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 func (e *mockTraitError) HTTPStatusCode() int           { return e.status }
 
+func newMockSchema(name string, ts ...smithy.Trait) *smithy.Schema {
+	return smithy.NewSchema(smithy.ShapeID{Namespace: "aws.retry.test", Name: name}, smithy.ShapeTypeStructure, 0, ts...)
+}
+
+var (
+	mockRetryableSchema  = newMockSchema("Retryable", &smithytraits.Error{Type: "client"}, &smithytraits.Retryable{})
+	mockThrottlingSchema = newMockSchema("Throttling", &smithytraits.Error{Type: "client"}, &smithytraits.Retryable{Throttling: true})
+	mockNoTraitSchema    = newMockSchema("NoTrait", &smithytraits.Error{Type: "client"})
+)
+
 type mockRetryableTraitError struct{ mockTraitError }
 
-func (*mockRetryableTraitError) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, true
-}
+func (*mockRetryableTraitError) SmithySchema() *smithy.Schema { return mockRetryableSchema }
 
 type mockThrottlingTraitError struct{ mockTraitError }
 
-func (*mockThrottlingTraitError) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{Throttling: true}, true
-}
+func (*mockThrottlingTraitError) SmithySchema() *smithy.Schema { return mockThrottlingSchema }
 
 type mockNoTraitError struct{ mockTraitError }
 
-func (*mockNoTraitError) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+func (*mockNoTraitError) SmithySchema() *smithy.Schema { return mockNoTraitSchema }
+
+type mockNilSchemaError struct{ mockTraitError }
+
+func (*mockNilSchemaError) SmithySchema() *smithy.Schema { return nil }
 
 func TestRetryableTraitChecks(t *testing.T) {
 	cases := map[string]struct {
@@ -65,7 +73,10 @@ func TestRetryableTraitChecks(t *testing.T) {
 		"modeled without trait": {
 			Err: &mockNoTraitError{mockTraitError{code: "SomeError", status: 400}},
 		},
-		"modeled error without RetryableTrait": {
+		"nil schema": {
+			Err: &mockNilSchemaError{mockTraitError{code: "SomeError", status: 400}},
+		},
+		"modeled error without SmithySchema": {
 			Err: &mockModeledAPIError{code: "ConcurrentResourcesLimitExceededException", err: &mockStatusCodeError{code: 429}},
 		},
 		"not an API error": {

@@ -629,7 +629,8 @@ var InternalServerException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.securityir",
 	Name:      "InternalServerException",
 }, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 500})
+	&smithytraits.HTTPError{Code: 500},
+	&smithytraits.Retryable{Throttling: false})
 var InternalServerException_message *smithy.Schema
 
 var InternalServerException_retryAfterSeconds *smithy.Schema
@@ -638,7 +639,8 @@ var InvalidTokenException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.securityir",
 	Name:      "InvalidTokenException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 423})
+	&smithytraits.HTTPError{Code: 423},
+	&smithytraits.Retryable{Throttling: false})
 var InvalidTokenException_message *smithy.Schema
 
 var InvestigationAction = smithy.NewSchema(smithy.ShapeID{
@@ -978,7 +980,8 @@ var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.securityir",
 	Name:      "ThrottlingException",
 }, smithy.ShapeTypeStructure, 4, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 429})
+	&smithytraits.HTTPError{Code: 429},
+	&smithytraits.Retryable{Throttling: true})
 var ThrottlingException_message *smithy.Schema
 
 var ThrottlingException_serviceCode *smithy.Schema

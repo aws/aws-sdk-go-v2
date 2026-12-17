@@ -236,7 +236,8 @@ var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.migrationhuborchestrator",
 	Name:      "AccessDeniedException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 403})
+	&smithytraits.HTTPError{Code: 403},
+	&smithytraits.Retryable{Throttling: false})
 var AccessDeniedException_message *smithy.Schema
 
 var _ApplicationConfigurationName = smithy.NewSchema(smithy.ShapeID{
@@ -253,7 +254,8 @@ var ConflictException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.migrationhuborchestrator",
 	Name:      "ConflictException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 409})
+	&smithytraits.HTTPError{Code: 409},
+	&smithytraits.Retryable{Throttling: false})
 var ConflictException_message *smithy.Schema
 
 var _DataType = smithy.NewSchema(smithy.ShapeID{
@@ -723,7 +725,8 @@ var ValidationException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.migrationhuborchestrator",
 	Name:      "ValidationException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 400})
+	&smithytraits.HTTPError{Code: 400},
+	&smithytraits.Retryable{Throttling: false})
 var ValidationException_message *smithy.Schema
 
 var WorkflowStepAutomationConfiguration = smithy.NewSchema(smithy.ShapeID{

@@ -120,7 +120,8 @@ var MessageEvent_body *smithy.Schema
 var RetryableTraitError = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "aws.kitchensinktest",
 	Name:      "RetryableTraitError",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"})
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.Retryable{Throttling: false})
 var RetryableTraitError_message *smithy.Schema
 
 var _SparseStringList = smithy.NewSchema(smithy.ShapeID{
@@ -140,7 +141,8 @@ var _SparseStringMap_value *smithy.Schema
 var ThrottlingRetryableTraitError = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "aws.kitchensinktest",
 	Name:      "ThrottlingRetryableTraitError",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"})
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.Retryable{Throttling: true})
 var ThrottlingRetryableTraitError_message *smithy.Schema
 
 var GetItemInput = smithy.NewSchema(smithy.ShapeID{

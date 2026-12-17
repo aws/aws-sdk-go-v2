@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/service/support/schemas"
 	smithy "github.com/aws/smithy-go"
-	smithytraits "github.com/aws/smithy-go/traits"
 )
 
 // An attachment with the specified ID could not be found.
@@ -35,11 +34,8 @@ func (e *AttachmentIdNotFound) ErrorCode() string {
 }
 func (e *AttachmentIdNotFound) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *AttachmentIdNotFound) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *AttachmentIdNotFound) SmithySchema() *smithy.Schema { return schemas.AttachmentIdNotFound }
 
 func (v *AttachmentIdNotFound) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.AttachmentIdNotFound)
@@ -90,10 +86,9 @@ func (e *AttachmentLimitExceeded) ErrorCode() string {
 }
 func (e *AttachmentLimitExceeded) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *AttachmentLimitExceeded) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *AttachmentLimitExceeded) SmithySchema() *smithy.Schema {
+	return schemas.AttachmentLimitExceeded
 }
 
 func (v *AttachmentLimitExceeded) Serialize(s smithy.ShapeSerializer) {
@@ -145,11 +140,8 @@ func (e *AttachmentSetExpired) ErrorCode() string {
 }
 func (e *AttachmentSetExpired) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *AttachmentSetExpired) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *AttachmentSetExpired) SmithySchema() *smithy.Schema { return schemas.AttachmentSetExpired }
 
 func (v *AttachmentSetExpired) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.AttachmentSetExpired)
@@ -199,10 +191,9 @@ func (e *AttachmentSetIdNotFound) ErrorCode() string {
 }
 func (e *AttachmentSetIdNotFound) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *AttachmentSetIdNotFound) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *AttachmentSetIdNotFound) SmithySchema() *smithy.Schema {
+	return schemas.AttachmentSetIdNotFound
 }
 
 func (v *AttachmentSetIdNotFound) Serialize(s smithy.ShapeSerializer) {
@@ -254,10 +245,9 @@ func (e *AttachmentSetSizeLimitExceeded) ErrorCode() string {
 }
 func (e *AttachmentSetSizeLimitExceeded) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *AttachmentSetSizeLimitExceeded) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *AttachmentSetSizeLimitExceeded) SmithySchema() *smithy.Schema {
+	return schemas.AttachmentSetSizeLimitExceeded
 }
 
 func (v *AttachmentSetSizeLimitExceeded) Serialize(s smithy.ShapeSerializer) {
@@ -308,10 +298,9 @@ func (e *CaseCreationLimitExceeded) ErrorCode() string {
 }
 func (e *CaseCreationLimitExceeded) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *CaseCreationLimitExceeded) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *CaseCreationLimitExceeded) SmithySchema() *smithy.Schema {
+	return schemas.CaseCreationLimitExceeded
 }
 
 func (v *CaseCreationLimitExceeded) Serialize(s smithy.ShapeSerializer) {
@@ -362,11 +351,8 @@ func (e *CaseIdNotFound) ErrorCode() string {
 }
 func (e *CaseIdNotFound) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *CaseIdNotFound) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *CaseIdNotFound) SmithySchema() *smithy.Schema { return schemas.CaseIdNotFound }
 
 func (v *CaseIdNotFound) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.CaseIdNotFound)
@@ -417,10 +403,9 @@ func (e *DescribeAttachmentLimitExceeded) ErrorCode() string {
 }
 func (e *DescribeAttachmentLimitExceeded) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *DescribeAttachmentLimitExceeded) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *DescribeAttachmentLimitExceeded) SmithySchema() *smithy.Schema {
+	return schemas.DescribeAttachmentLimitExceeded
 }
 
 func (v *DescribeAttachmentLimitExceeded) Serialize(s smithy.ShapeSerializer) {
@@ -472,10 +457,9 @@ func (e *DryRunOperationException) ErrorCode() string {
 }
 func (e *DryRunOperationException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *DryRunOperationException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *DryRunOperationException) SmithySchema() *smithy.Schema {
+	return schemas.DryRunOperationException
 }
 
 func (v *DryRunOperationException) Serialize(s smithy.ShapeSerializer) {
@@ -526,11 +510,8 @@ func (e *InternalServerError) ErrorCode() string {
 }
 func (e *InternalServerError) ErrorFault() smithy.ErrorFault { return smithy.FaultServer }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *InternalServerError) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *InternalServerError) SmithySchema() *smithy.Schema { return schemas.InternalServerError }
 
 func (v *InternalServerError) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InternalServerError)
@@ -584,11 +565,8 @@ func (e *ThrottlingException) ErrorCode() string {
 }
 func (e *ThrottlingException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *ThrottlingException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *ThrottlingException) SmithySchema() *smithy.Schema { return schemas.ThrottlingException }
 
 func (v *ThrottlingException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.ThrottlingException)
@@ -643,11 +621,8 @@ func (e *UploadIdNotFound) ErrorCode() string {
 }
 func (e *UploadIdNotFound) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *UploadIdNotFound) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *UploadIdNotFound) SmithySchema() *smithy.Schema { return schemas.UploadIdNotFound }
 
 func (v *UploadIdNotFound) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.UploadIdNotFound)

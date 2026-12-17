@@ -1495,7 +1495,8 @@ var QueryTimeoutException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.iottwinmaker",
 	Name:      "QueryTimeoutException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 400})
+	&smithytraits.HTTPError{Code: 400},
+	&smithytraits.Retryable{Throttling: false})
 var QueryTimeoutException_message *smithy.Schema
 
 var Relationship = smithy.NewSchema(smithy.ShapeID{

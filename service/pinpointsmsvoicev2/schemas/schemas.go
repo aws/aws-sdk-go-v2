@@ -1021,7 +1021,8 @@ var _IamRoleArnOrUnset = smithy.NewSchema(smithy.ShapeID{
 var InternalServerException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.pinpointsmsvoicev2",
 	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "server"})
+}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "server"},
+	&smithytraits.Retryable{Throttling: false})
 var InternalServerException_Message *smithy.Schema
 
 var InternalServerException_RequestId *smithy.Schema
@@ -3080,7 +3081,8 @@ var _TextValue = smithy.NewSchema(smithy.ShapeID{
 var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.pinpointsmsvoicev2",
 	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"})
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.Retryable{Throttling: true})
 var ThrottlingException_Message *smithy.Schema
 
 var _TierUpgradeStatus = smithy.NewSchema(smithy.ShapeID{

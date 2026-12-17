@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/internal/protocoltest/query/schemas"
 	smithy "github.com/aws/smithy-go"
-	smithytraits "github.com/aws/smithy-go/traits"
 )
 
 // This error is thrown when a request is invalid.
@@ -38,11 +37,8 @@ func (e *ComplexError) ErrorCode() string {
 }
 func (e *ComplexError) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *ComplexError) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *ComplexError) SmithySchema() *smithy.Schema { return schemas.ComplexError }
 
 func (v *ComplexError) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.ComplexError)
@@ -99,11 +95,8 @@ func (e *CustomCodeError) ErrorCode() string {
 }
 func (e *CustomCodeError) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *CustomCodeError) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *CustomCodeError) SmithySchema() *smithy.Schema { return schemas.CustomCodeError }
 
 func (v *CustomCodeError) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.CustomCodeError)
@@ -153,11 +146,8 @@ func (e *InvalidGreeting) ErrorCode() string {
 }
 func (e *InvalidGreeting) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *InvalidGreeting) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *InvalidGreeting) SmithySchema() *smithy.Schema { return schemas.InvalidGreeting }
 
 func (v *InvalidGreeting) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.InvalidGreeting)

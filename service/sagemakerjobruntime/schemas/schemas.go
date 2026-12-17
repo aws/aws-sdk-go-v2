@@ -90,7 +90,8 @@ var InternalServiceError = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemakerjobruntime",
 	Name:      "InternalServiceError",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 500})
+	&smithytraits.HTTPError{Code: 500},
+	&smithytraits.Retryable{Throttling: false})
 var InternalServiceError_Message *smithy.Schema
 
 var _JobArn = smithy.NewSchema(smithy.ShapeID{
@@ -123,7 +124,8 @@ var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemakerjobruntime",
 	Name:      "ThrottlingException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 429})
+	&smithytraits.HTTPError{Code: 429},
+	&smithytraits.Retryable{Throttling: false})
 var ThrottlingException_Message *smithy.Schema
 
 var _TrajectoryId = smithy.NewSchema(smithy.ShapeID{

@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/service/marketplacecommerceanalytics/schemas"
 	smithy "github.com/aws/smithy-go"
-	smithytraits "github.com/aws/smithy-go/traits"
 )
 
 // This exception is thrown when an internal service error occurs.
@@ -37,10 +36,9 @@ func (e *MarketplaceCommerceAnalyticsException) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultServer
 }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *MarketplaceCommerceAnalyticsException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *MarketplaceCommerceAnalyticsException) SmithySchema() *smithy.Schema {
+	return schemas.MarketplaceCommerceAnalyticsException
 }
 
 func (v *MarketplaceCommerceAnalyticsException) Serialize(s smithy.ShapeSerializer) {

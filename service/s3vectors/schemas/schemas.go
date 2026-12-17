@@ -329,7 +329,8 @@ var InternalServerException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.s3vectors",
 	Name:      "InternalServerException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 500})
+	&smithytraits.HTTPError{Code: 500},
+	&smithytraits.Retryable{Throttling: false})
 var InternalServerException_message *smithy.Schema
 
 var KmsDisabledException = smithy.NewSchema(smithy.ShapeID{
@@ -577,7 +578,8 @@ var RequestTimeoutException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.s3vectors",
 	Name:      "RequestTimeoutException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 408})
+	&smithytraits.HTTPError{Code: 408},
+	&smithytraits.Retryable{Throttling: false})
 var RequestTimeoutException_message *smithy.Schema
 
 var _ResourceARN = smithy.NewSchema(smithy.ShapeID{
@@ -596,7 +598,8 @@ var ServiceUnavailableException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.s3vectors",
 	Name:      "ServiceUnavailableException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 503})
+	&smithytraits.HTTPError{Code: 503},
+	&smithytraits.Retryable{Throttling: false})
 var ServiceUnavailableException_message *smithy.Schema
 
 var SseType = smithy.NewSchema(smithy.ShapeID{
@@ -663,7 +666,8 @@ var TooManyRequestsException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.s3vectors",
 	Name:      "TooManyRequestsException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 429})
+	&smithytraits.HTTPError{Code: 429},
+	&smithytraits.Retryable{Throttling: true})
 var TooManyRequestsException_message *smithy.Schema
 
 var _TopK = smithy.NewSchema(smithy.ShapeID{

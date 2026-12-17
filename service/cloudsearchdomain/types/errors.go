@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/service/cloudsearchdomain/schemas"
 	smithy "github.com/aws/smithy-go"
-	smithytraits "github.com/aws/smithy-go/traits"
 )
 
 // Information about any problems encountered while processing an upload request.
@@ -37,10 +36,9 @@ func (e *DocumentServiceException) ErrorCode() string {
 }
 func (e *DocumentServiceException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *DocumentServiceException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
+// SmithySchema returns the schema of the error's shape.
+func (e *DocumentServiceException) SmithySchema() *smithy.Schema {
+	return schemas.DocumentServiceException
 }
 
 func (v *DocumentServiceException) Serialize(s smithy.ShapeSerializer) {
@@ -97,11 +95,8 @@ func (e *SearchException) ErrorCode() string {
 }
 func (e *SearchException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
 
-// RetryableTrait returns the error's smithy.api#retryable trait, and
-// whether the error is modeled with the trait.
-func (e *SearchException) RetryableTrait() (smithytraits.Retryable, bool) {
-	return smithytraits.Retryable{}, false
-}
+// SmithySchema returns the schema of the error's shape.
+func (e *SearchException) SmithySchema() *smithy.Schema { return schemas.SearchException }
 
 func (v *SearchException) Serialize(s smithy.ShapeSerializer) {
 	s.WriteStruct(schemas.SearchException)

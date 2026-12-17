@@ -207,7 +207,8 @@ var ConcurrentModificationException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.eventbridgev2",
 	Name:      "ConcurrentModificationException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 409})
+	&smithytraits.HTTPError{Code: 409},
+	&smithytraits.Retryable{Throttling: false})
 var ConcurrentModificationException_Message *smithy.Schema
 
 var ConflictException = smithy.NewSchema(smithy.ShapeID{
@@ -575,7 +576,8 @@ var InternalException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.eventbridgev2",
 	Name:      "InternalException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 500})
+	&smithytraits.HTTPError{Code: 500},
+	&smithytraits.Retryable{Throttling: false})
 var InternalException_Message *smithy.Schema
 
 var InvalidInputException = smithy.NewSchema(smithy.ShapeID{
@@ -1081,7 +1083,8 @@ var SchemaRegistryUnavailableException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.eventbridgev2",
 	Name:      "SchemaRegistryUnavailableException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 400})
+	&smithytraits.HTTPError{Code: 400},
+	&smithytraits.Retryable{Throttling: false})
 var SchemaRegistryUnavailableException_Message *smithy.Schema
 
 var _SchemaRegistryUri = smithy.NewSchema(smithy.ShapeID{
@@ -1307,7 +1310,8 @@ var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.eventbridgev2",
 	Name:      "ThrottlingException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 429})
+	&smithytraits.HTTPError{Code: 429},
+	&smithytraits.Retryable{Throttling: true})
 var ThrottlingException_Message *smithy.Schema
 
 var _Timestamp = smithy.NewSchema(smithy.ShapeID{

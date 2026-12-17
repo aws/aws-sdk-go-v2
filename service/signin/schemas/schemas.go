@@ -527,7 +527,8 @@ var ServiceUnavailableException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.signin",
 	Name:      "ServiceUnavailableException",
 }, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 503})
+	&smithytraits.HTTPError{Code: 503},
+	&smithytraits.Retryable{Throttling: false})
 var ServiceUnavailableException_error *smithy.Schema
 
 var ServiceUnavailableException_message *smithy.Schema

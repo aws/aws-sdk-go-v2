@@ -4,23 +4,29 @@ import (
 	"errors"
 
 	"github.com/aws/aws-sdk-go-v2/aws"
+	"github.com/aws/smithy-go"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-// retryableTraitError is implemented by every modeled error type. The bool
-// reports whether the error is modeled with the smithy.api#retryable trait.
-type retryableTraitError interface {
-	RetryableTrait() (smithytraits.Retryable, bool)
+// schemaError is implemented by modeled error types generated with
+// schema-based serde. SmithySchema returns the schema of the error's shape.
+type schemaError interface {
+	SmithySchema() *smithy.Schema
 }
 
-// modeledRetryableTrait returns the smithy.api#retryable trait of the first
-// modeled error in err's chain, and whether that error is modeled with it.
-func modeledRetryableTrait(err error) (smithytraits.Retryable, bool) {
-	var v retryableTraitError
+// modeledRetryableTrait returns the smithy.api#retryable trait from the
+// schema of the first modeled error in err's chain, and whether the error's
+// shape has the trait.
+func modeledRetryableTrait(err error) (*smithytraits.Retryable, bool) {
+	var v schemaError
 	if !errors.As(err, &v) {
-		return smithytraits.Retryable{}, false
+		return nil, false
 	}
-	return v.RetryableTrait()
+	schema := v.SmithySchema()
+	if schema == nil {
+		return nil, false
+	}
+	return smithy.SchemaTrait[*smithytraits.Retryable](schema)
 }
 
 // RetryableTrait is a retryable check for modeled errors targeted by the

@@ -667,7 +667,8 @@ var DependencyException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.agentregistrycontrol",
 	Name:      "DependencyException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 503})
+	&smithytraits.HTTPError{Code: 503},
+	&smithytraits.Retryable{Throttling: false})
 var DependencyException_message *smithy.Schema
 
 var _Description = smithy.NewSchema(smithy.ShapeID{

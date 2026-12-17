@@ -1003,7 +1003,8 @@ var InternalServerErrorException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.appmesh",
 	Name:      "InternalServerErrorException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 500})
+	&smithytraits.HTTPError{Code: 500},
+	&smithytraits.Retryable{Throttling: false})
 var InternalServerErrorException_message *smithy.Schema
 
 var _IpPreference = smithy.NewSchema(smithy.ShapeID{
@@ -1480,7 +1481,8 @@ var ServiceUnavailableException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.appmesh",
 	Name:      "ServiceUnavailableException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 503})
+	&smithytraits.HTTPError{Code: 503},
+	&smithytraits.Retryable{Throttling: false})
 var ServiceUnavailableException_message *smithy.Schema
 
 var _SubjectAlternativeName = smithy.NewSchema(smithy.ShapeID{
@@ -1630,7 +1632,8 @@ var TooManyRequestsException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.appmesh",
 	Name:      "TooManyRequestsException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 429})
+	&smithytraits.HTTPError{Code: 429},
+	&smithytraits.Retryable{Throttling: true})
 var TooManyRequestsException_message *smithy.Schema
 
 var TooManyTagsException = smithy.NewSchema(smithy.ShapeID{

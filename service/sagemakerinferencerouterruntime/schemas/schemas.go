@@ -77,14 +77,16 @@ var ModelNotReadyException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemakerinferencerouterruntime",
 	Name:      "ModelNotReadyException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 429})
+	&smithytraits.HTTPError{Code: 429},
+	&smithytraits.Retryable{Throttling: true})
 var ModelNotReadyException_Message *smithy.Schema
 
 var RequestTimeoutException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemakerinferencerouterruntime",
 	Name:      "RequestTimeoutException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 408})
+	&smithytraits.HTTPError{Code: 408},
+	&smithytraits.Retryable{Throttling: false})
 var RequestTimeoutException_Message *smithy.Schema
 
 var ServiceUnavailableException = smithy.NewSchema(smithy.ShapeID{
@@ -98,7 +100,8 @@ var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemakerinferencerouterruntime",
 	Name:      "ThrottlingException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 429})
+	&smithytraits.HTTPError{Code: 429},
+	&smithytraits.Retryable{Throttling: true})
 var ThrottlingException_Message *smithy.Schema
 
 var ValidationException = smithy.NewSchema(smithy.ShapeID{

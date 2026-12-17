@@ -2154,7 +2154,8 @@ var ModelNotReadyException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockruntime",
 	Name:      "ModelNotReadyException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 429})
+	&smithytraits.HTTPError{Code: 429},
+	&smithytraits.Retryable{Throttling: false})
 var ModelNotReadyException_message *smithy.Schema
 
 var _ModelOutputs = smithy.NewSchema(smithy.ShapeID{

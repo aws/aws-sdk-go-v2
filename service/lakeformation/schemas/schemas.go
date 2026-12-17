@@ -2141,7 +2141,8 @@ var ThrottledException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.lakeformation",
 	Name:      "ThrottledException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 429})
+	&smithytraits.HTTPError{Code: 429},
+	&smithytraits.Retryable{Throttling: true})
 var ThrottledException_Message *smithy.Schema
 
 var _Timestamp = smithy.NewSchema(smithy.ShapeID{

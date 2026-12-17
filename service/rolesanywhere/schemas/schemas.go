@@ -522,7 +522,8 @@ var ServiceUnavailableException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rolesanywhere",
 	Name:      "ServiceUnavailableException",
 }, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 503})
+	&smithytraits.HTTPError{Code: 503},
+	&smithytraits.Retryable{Throttling: false})
 var ServiceUnavailableException_message *smithy.Schema
 
 var ServiceUnavailableException_retryAfterSeconds *smithy.Schema
