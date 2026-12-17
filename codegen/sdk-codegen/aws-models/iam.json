@@ -4240,7 +4240,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Creates an IAM role from the specified role template. The new role takes its\n            configuration—including its name, path, trust policy, inline and managed policies,\n            permissions boundary, tags, and maximum session duration—from the role\n            template version that you specify. For more information about roles, see <a href=\"https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html\">IAM roles</a> in the\n                <i>IAM User Guide</i>.</p>\n         <p>If the template version defines parameters, use the <code>ReplacementValues</code>\n            parameter to supply the values that the service substitutes into the role during\n            creation.</p>"
+                "smithy.api#documentation": "<p>Acquires an IAM role from the specified role template, creating the role if it\n            does not already exist in the account. The role takes its\n            configuration—including its name, path, trust policy, inline and managed policies,\n            permissions boundary, tags, and maximum session duration—from the role\n            template version that you specify. For more information about roles, see <a href=\"https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html\">IAM roles</a> in the\n                <i>IAM User Guide</i>.</p>\n         <p>If the template version defines parameters, use the <code>ReplacementValues</code>\n            parameter to supply the values that the service substitutes into the role during\n            creation.</p>"
             }
         },
         "com.amazonaws.iam#AcquireRoleRequest": {
@@ -4276,7 +4276,7 @@
                 "Role": {
                     "target": "com.amazonaws.iam#Role",
                     "traits": {
-                        "smithy.api#documentation": "<p>A structure that contains details about the IAM role that was created.</p>",
+                        "smithy.api#documentation": "<p>A structure that contains details about the IAM role that <code>AcquireRole</code> created or returned.</p>",
                         "smithy.api#required": {}
                     }
                 }

@@ -4422,6 +4422,12 @@
                         "smithy.api#enumValue": "COUPA"
                     }
                 },
+                "JAGGAER": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "JAGGAER"
+                    }
+                },
                 "ZIP": {
                     "target": "smithy.api#Unit",
                     "traits": {
