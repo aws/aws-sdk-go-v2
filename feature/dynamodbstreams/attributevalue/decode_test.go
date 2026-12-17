@@ -1436,3 +1436,29 @@ func TestDecodeDoublePointer(t *testing.T) {
 		})
 	}
 }
+
+func TestUnmarshalBinaryIntoByteArray(t *testing.T) {
+	type myByte byte
+	cases := map[string]struct {
+		in       []byte
+		actual   interface{}
+		expected interface{}
+	}{
+		"same length":   {in: []byte{1, 2, 3}, actual: &[3]byte{}, expected: &[3]byte{1, 2, 3}},
+		"shorter value": {in: []byte{1, 2}, actual: &[3]byte{9, 9, 9}, expected: &[3]byte{1, 2, 0}},
+		"longer value":  {in: []byte{1, 2, 3, 4}, actual: &[3]byte{}, expected: &[3]byte{1, 2, 3}},
+		"named elem":    {in: []byte{1, 2}, actual: &[3]myByte{}, expected: &[3]myByte{1, 2, 0}},
+		"empty value":   {in: []byte{}, actual: &[2]byte{7, 7}, expected: &[2]byte{0, 0}},
+	}
+	for name, c := range cases {
+		t.Run(name, func(t *testing.T) {
+			err := Unmarshal(&types.AttributeValueMemberB{Value: c.in}, c.actual)
+			if err != nil {
+				t.Fatalf("expect no error, got %v", err)
+			}
+			if diff := cmpDiff(c.expected, c.actual); diff != "" {
+				t.Errorf("expect value match\n%s", diff)
+			}
+		})
+	}
+}
