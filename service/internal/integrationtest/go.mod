@@ -13,7 +13,7 @@ require (
 	github.com/aws/aws-sdk-go-v2/service/sqs v1.55.1
 	github.com/aws/aws-sdk-go-v2/service/sts v1.57.1
 	github.com/aws/aws-sdk-go-v2/service/transcribestreaming v1.46.1
-	github.com/aws/smithy-go v1.31.1
+	github.com/aws/smithy-go v1.31.2
 )
 
 require (
