@@ -2,4 +2,4 @@
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: CODA_20261007.GetCapabilityGrant
 
-{"CapabilityGrant":{"CapabilityArn":"__CapabilityArn__","CapabilityGrantArn":"__CapabilityGrantArn__","CreatedAt":946684800,"DelegationArn":"__DelegationArn__","ExpiresAt":946684800,"LinkedAccountArn":"__LinkedAccountArn__","Parameters":[{"Name":"__Name__","Value":"__Value__"},{"Name":"__Name__","Value":"__Value__"}],"RoleArn":"__RoleArn__","Status":"ACTIVE","Tags":{"key0":"__Value__"},"Type":"DELEGATION_AND_ACCESS","UpdatedAt":946684800}}
+{"CapabilityGrant":{"CapabilityArn":"__CapabilityArn__","CapabilityGrantArn":"__CapabilityGrantArn__","CreatedAt":946684800,"DelegationArn":"__DelegationArn__","LinkedAccountArn":"__LinkedAccountArn__","Parameters":[{"Name":"__Name__","Value":"__Value__"},{"Name":"__Name__","Value":"__Value__"}],"RoleArn":"__RoleArn__","Status":"ACTIVE","Tags":{"key0":"__Value__"},"Type":"DELEGATION_AND_ACCESS","UpdatedAt":946684800}}

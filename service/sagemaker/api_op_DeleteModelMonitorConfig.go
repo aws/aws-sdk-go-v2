@@ -13,9 +13,6 @@ import (
 // name or Amazon Resource Name (ARN). Deletion is asynchronous: the status of the
 // configuration changes to Deleting , and SageMaker AI removes the configuration
 // when deletion completes. The response is empty.
-//
-// This operation is in public preview release for Amazon SageMaker AI and is
-// subject to change. This feature is not recommended for production environments.
 func (c *Client) DeleteModelMonitorConfig(ctx context.Context, params *DeleteModelMonitorConfigInput, optFns ...func(*Options)) (*DeleteModelMonitorConfigOutput, error) {
 	if params == nil {
 		params = &DeleteModelMonitorConfigInput{}

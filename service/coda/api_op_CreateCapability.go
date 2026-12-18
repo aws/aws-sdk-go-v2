@@ -50,8 +50,8 @@ type CreateCapabilityInput struct {
 	// The default name for the IAM role provisioned in linked accounts.
 	DefaultRoleName *string
 
-	// A description of the capability, shown to the customer in each delegation that
-	// includes the capability.
+	// A description of the capability. In a delegation that includes the capability,
+	// it is returned only to the service provider that created the delegation.
 	Description *string
 
 	// The ARNs of the Amazon Web Services managed policies to attach to the role.

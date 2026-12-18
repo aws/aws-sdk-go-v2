@@ -1,0 +1,8 @@
+{
+    "id": "bafc047a-a89f-4c24-bcad-c38d536a1d72",
+    "type": "feature",
+    "description": "AWS CloudFormation ListStacks now returns AliasName in each StackSummary, so you can identify the alias associated with each stack directly from the list results.",
+    "modules": [
+        "service/cloudformation"
+    ]
+}

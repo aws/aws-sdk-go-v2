@@ -450,7 +450,6 @@ func TestCheckRequestSnapshot_CreateDelegation(t *testing.T) {
 		},
 		TargetName:  ptr.String("__TargetName__"),
 		ExpiresAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-		Message:     ptr.String("__Message__"),
 		Description: ptr.String("__Description__"),
 		CapabilityParameters: []types.DelegationCapabilityParameter{
 			{
@@ -517,7 +516,6 @@ func TestCheckRequestSnapshot_CreateDelegationRenewal(t *testing.T) {
 		ClientToken:       ptr.String("__ClientToken__"),
 		DelegationArn:     ptr.String("__DelegationArn__"),
 		ProposedExpiresAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-		Message:           ptr.String("__Message__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -1295,7 +1293,6 @@ func TestCheckRequestSnapshot_RejectDelegation(t *testing.T) {
 	input := &RejectDelegationInput{
 		ClientToken:   ptr.String("__ClientToken__"),
 		DelegationArn: ptr.String("__DelegationArn__"),
-		StatusReason:  ptr.String("__StatusReason__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -1324,7 +1321,6 @@ func TestCheckRequestSnapshot_RejectDelegationRenewal(t *testing.T) {
 	input := &RejectDelegationRenewalInput{
 		ClientToken:   ptr.String("__ClientToken__"),
 		DelegationArn: ptr.String("__DelegationArn__"),
-		StatusReason:  ptr.String("__StatusReason__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -1353,7 +1349,6 @@ func TestCheckRequestSnapshot_RevokeDelegation(t *testing.T) {
 	input := &RevokeDelegationInput{
 		ClientToken:   ptr.String("__ClientToken__"),
 		DelegationArn: ptr.String("__DelegationArn__"),
-		StatusReason:  ptr.String("__StatusReason__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -1776,7 +1771,6 @@ func TestUpdateRequestSnapshot_CreateDelegation(t *testing.T) {
 		},
 		TargetName:  ptr.String("__TargetName__"),
 		ExpiresAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-		Message:     ptr.String("__Message__"),
 		Description: ptr.String("__Description__"),
 		CapabilityParameters: []types.DelegationCapabilityParameter{
 			{
@@ -1843,7 +1837,6 @@ func TestUpdateRequestSnapshot_CreateDelegationRenewal(t *testing.T) {
 		ClientToken:       ptr.String("__ClientToken__"),
 		DelegationArn:     ptr.String("__DelegationArn__"),
 		ProposedExpiresAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-		Message:           ptr.String("__Message__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2621,7 +2614,6 @@ func TestUpdateRequestSnapshot_RejectDelegation(t *testing.T) {
 	input := &RejectDelegationInput{
 		ClientToken:   ptr.String("__ClientToken__"),
 		DelegationArn: ptr.String("__DelegationArn__"),
-		StatusReason:  ptr.String("__StatusReason__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2650,7 +2642,6 @@ func TestUpdateRequestSnapshot_RejectDelegationRenewal(t *testing.T) {
 	input := &RejectDelegationRenewalInput{
 		ClientToken:   ptr.String("__ClientToken__"),
 		DelegationArn: ptr.String("__DelegationArn__"),
-		StatusReason:  ptr.String("__StatusReason__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2679,7 +2670,6 @@ func TestUpdateRequestSnapshot_RevokeDelegation(t *testing.T) {
 	input := &RevokeDelegationInput{
 		ClientToken:   ptr.String("__ClientToken__"),
 		DelegationArn: ptr.String("__DelegationArn__"),
-		StatusReason:  ptr.String("__StatusReason__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""

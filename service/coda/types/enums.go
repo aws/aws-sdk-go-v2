@@ -28,8 +28,8 @@ type DelegationAcknowledgment string
 
 // Enum values for DelegationAcknowledgment
 const (
-	// The customer acknowledges that they have reviewed the delegation's description
-	// and IAM roles, including the underlying policies, understand the access that the
+	// The customer acknowledges that they have reviewed the delegation and its IAM
+	// roles, including the underlying policies, understand the access that the
 	// delegation's capability grants provide in the linked accounts, and are
 	// responsible for all actions taken under the delegation using that access.
 	DelegationAcknowledgmentPolicyAndScopeReviewed DelegationAcknowledgment = "POLICY_AND_SCOPE_REVIEWED"

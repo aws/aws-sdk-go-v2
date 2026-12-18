@@ -833,6 +833,28 @@ func TestCheckRequestSnapshot_CreateAIRecommendationJob(t *testing.T) {
 					"__Member__",
 				},
 			},
+			ClusterConfig: &types.AIRecommendationClusterConfig{
+				ClusterArn:        ptr.String("__ClusterArn__"),
+				Namespace:         ptr.String("__Namespace__"),
+				QueueName:         ptr.String("__QueueName__"),
+				PriorityClassName: ptr.String("__PriorityClassName__"),
+				ComputeAllowance: &types.AIRecommendationComputeAllowance{
+					NodeLimits: []types.AIRecommendationNodeLimit{
+						{
+							Selector: &types.AIRecommendationNodeSelector{
+								InstanceType: types.AIRecommendationInstanceType("ml.g5.xlarge"),
+							},
+							MaxNodes: ptr.Int32(1),
+						},
+						{
+							Selector: &types.AIRecommendationNodeSelector{
+								InstanceType: types.AIRecommendationInstanceType("ml.g5.xlarge"),
+							},
+							MaxNodes: ptr.Int32(1),
+						},
+					},
+				},
+			},
 			ResourceLimits: &types.AIRecommendationResourceLimits{
 				AcceleratorLimits: []types.AIRecommendationAcceleratorLimit{
 					{
@@ -25385,6 +25407,28 @@ func TestUpdateRequestSnapshot_CreateAIRecommendationJob(t *testing.T) {
 				MlReservationArns: []string{
 					"__Member__",
 					"__Member__",
+				},
+			},
+			ClusterConfig: &types.AIRecommendationClusterConfig{
+				ClusterArn:        ptr.String("__ClusterArn__"),
+				Namespace:         ptr.String("__Namespace__"),
+				QueueName:         ptr.String("__QueueName__"),
+				PriorityClassName: ptr.String("__PriorityClassName__"),
+				ComputeAllowance: &types.AIRecommendationComputeAllowance{
+					NodeLimits: []types.AIRecommendationNodeLimit{
+						{
+							Selector: &types.AIRecommendationNodeSelector{
+								InstanceType: types.AIRecommendationInstanceType("ml.g5.xlarge"),
+							},
+							MaxNodes: ptr.Int32(1),
+						},
+						{
+							Selector: &types.AIRecommendationNodeSelector{
+								InstanceType: types.AIRecommendationInstanceType("ml.g5.xlarge"),
+							},
+							MaxNodes: ptr.Int32(1),
+						},
+					},
 				},
 			},
 			ResourceLimits: &types.AIRecommendationResourceLimits{

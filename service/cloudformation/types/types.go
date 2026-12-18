@@ -7719,6 +7719,11 @@ type StackSummary struct {
 	// This member is required.
 	StackStatus StackStatus
 
+	// The alias that you assign to the stack, if any. You can use an alias in place
+	// of the stack name in any CloudFormation API call that accepts the StackName
+	// parameter.
+	AliasName *string
+
 	// The time the stack was deleted.
 	DeletionTime *time.Time
 
@@ -7771,6 +7776,9 @@ func (v *StackSummary) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *StackSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AliasName != nil {
+		s.WriteString(schemas.StackSummary_AliasName, *v.AliasName)
+	}
 	if v.CreationTime != nil {
 		s.WriteTime(schemas.StackSummary_CreationTime, *v.CreationTime)
 	}
@@ -7813,6 +7821,9 @@ func (v *StackSummary) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *StackSummary) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.StackSummary, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.StackSummary_AliasName:
+			v.AliasName = new(string)
+			return d.ReadString(schemas.StackSummary_AliasName, v.AliasName)
 		case schemas.StackSummary_CreationTime:
 			v.CreationTime = new(time.Time)
 			return d.ReadTime(schemas.StackSummary_CreationTime, v.CreationTime)

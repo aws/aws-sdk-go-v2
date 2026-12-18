@@ -56,8 +56,7 @@ type GetDelegationOutput struct {
 	// This member is required.
 	Delegation *types.DelegationDetail
 
-	// The permissions that each capability of the delegation provisions, shown to the
-	// customer before acceptance.
+	// The permissions that each capability of the delegation provisions.
 	Capabilities []types.DelegationCapability
 
 	// Metadata pertaining to the operation's result.

@@ -14,9 +14,6 @@ import (
 
 // Lists the executions of a model monitor configuration, newest first. Results
 // are paginated. To get the next page, use NextToken .
-//
-// This operation is in public preview release for Amazon SageMaker AI and is
-// subject to change. This feature is not recommended for production environments.
 func (c *Client) ListModelMonitorExecutions(ctx context.Context, params *ListModelMonitorExecutionsInput, optFns ...func(*Options)) (*ListModelMonitorExecutionsOutput, error) {
 	if params == nil {
 		params = &ListModelMonitorExecutionsInput{}

@@ -57,9 +57,6 @@ type CreateDelegationRenewalInput struct {
 	// of the request.
 	ClientToken *string
 
-	// A message delivered to the customer with the renewal proposal.
-	Message *string
-
 	noSmithyDocumentSerde
 }
 
@@ -75,9 +72,6 @@ func (v *CreateDelegationRenewalInput) SerializeMembers(s smithy.ShapeSerializer
 	}
 	if v.DelegationArn != nil {
 		s.WriteString(schemas.CreateDelegationRenewalInput_DelegationArn, *v.DelegationArn)
-	}
-	if v.Message != nil {
-		s.WriteString(schemas.CreateDelegationRenewalInput_Message, *v.Message)
 	}
 	if v.ProposedExpiresAt != nil {
 		s.WriteTime(schemas.CreateDelegationRenewalInput_ProposedExpiresAt, *v.ProposedExpiresAt)

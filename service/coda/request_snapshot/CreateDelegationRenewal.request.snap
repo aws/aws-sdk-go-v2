@@ -3,4 +3,4 @@ POST /
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: CODA_20261007.CreateDelegationRenewal
 
-{"ClientToken":"__ClientToken__","DelegationArn":"__DelegationArn__","Message":"__Message__","ProposedExpiresAt":946684800}
+{"ClientToken":"__ClientToken__","DelegationArn":"__DelegationArn__","ProposedExpiresAt":946684800}

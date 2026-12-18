@@ -89,8 +89,8 @@ var eT5nn,
 	eauNK, eJTrD,
 	eAe9R, eAGgp, eJz1b, eg7zK, ekg20, eoNVE, eTf4G, euAik, e4m3j, e2TwH, e18Ke, ebFzO, e3uL5,
 	eiRxA,
-	etqVE, elK50, etFKO, emjgq, euXRm, enFsT, eyOaN, eqfxe, eaVpD, eLLjX, eVzWT, ejfFW, eZg6i,
-	eCskI, eBU2j, ezBIB, e0zBw, eJddN, eKEs1, eH6FA, euzmi, ekFjo, ePXym,
+	etqVE, elK50, etFKO, emjgq, euXRm, enFsT, eyOaN, eaVpD, eLLjX, eVzWT, ejfFW, eZg6i,
+	eCskI, eBU2j, ezBIB, e0zBw, eJddN, eKEs1, eH6FA, ekFjo, ePXym,
 	ettXI, e3bys,
 	eVBIA,
 	eLMIy, etxWV, etNXl, erH2H, eDPvn, ewk9H,
@@ -110,17 +110,15 @@ var eT5nn,
 	ewimy, erBEe,
 	ee6vx, e4qhF, eGMKi, eTPVI,
 	eT0WK, e75jF,
-	e5MGG, edWTa, enVh7, eWvKF, eosK4, e1H4T, eqLBD, eB5e1, e1i4Z, eWYBf, ea88x, eprj0, eVliA, e5jg2, ej3aE, ez8Na, eTKVB, exRlE, eaN66, e23I3, eHwdp,
+	e5MGG, edWTa, enVh7, eWvKF, eosK4, eB5e1, e1i4Z, eWYBf, ea88x, eprj0, eVliA, e5jg2, ej3aE, ez8Na, eqLBD, eTKVB, eaN66, e23I3, eHwdp,
 	eMuTr, eXGUb, ee8gc,
-	emYWU,
 	eGtGP, eXajb, eKvR1, enIlU, ez7Rn, eRCJo, eh1SY, ewse2, eGY2W,
 	ev8YH, eKQSk, eTNaF,
 	e5Tyt, eJp2I,
-	euwkv,
-	eJIbO, eaHso, e7uTZ, ezHAc, eC9an, ebtSg, elii5, eUV7u, eeeD0, echyf, evxwY, eiDtH, eeTsC, eAGyq, ebcrY,
+	eJIbO, eaHso, e7uTZ, ezHAc, eC9an, eUV7u, eeeD0, echyf, evxwY, eiDtH, eeTsC, elii5, eAGyq, ebcrY,
 	ekjXx, ePAey,
 	eKB3g, eMZxS, eQ5qB, esliS,
-	eHlf6, ekja5, eAmzu, eVDMZ, eyxQi, e8dQN, eQFim, ewZNB, ehqQD, e0lqP, e1QRq, e2ouX, eZLFn, ezGvi, euKGF,
+	eHlf6, ekja5, eAmzu, eVDMZ, eyxQi, ewZNB, ehqQD, e0lqP, e1QRq, e2ouX, eZLFn, ezGvi, euKGF,
 	eaKgY,
 	eKtJd,
 	elIeI,
@@ -190,9 +188,9 @@ var eT5nn,
 	eSujw, ehp7m,
 	ey9zW, ej1Cw, eJ7M8, eykNG, eNogt, eOIdE, eOIna, evqq6, evtQD, eoYSb,
 	eWI9s, eTNdo,
-	erxE0, eutwV, ech6R, e6qzx, e0sUC, er1fP, elWDJ, e6ecT, ePoxe, euNUS, ebs0e, e9RoA,
+	erxE0, eutwV, ech6R, e6qzx, e0sUC, er1fP, elWDJ, ePoxe, euNUS, ebs0e, e9RoA,
 	e4mkh, eddCK,
-	eM3zt, eIDQ0, ewD7S, eFe98, edC8N,
+	eM3zt, eIDQ0, ewD7S, eFe98,
 	eSj9g, ef3Pi,
 	eqHtU, e5s7P, eJ524, eCagx, e92g8, erE44,
 	eOTsT, eKS64,
@@ -236,11 +234,11 @@ var eT5nn,
 	e1Zyj, ei1yv,
 	eAOjT, e8sVV, e0Ciy, eW69H,
 	eQIQd,
-	ed9zE, eC0Ff, eRDEO, eiP08,
+	ed9zE, eC0Ff, eRDEO,
 	eOXo8, eAgFI,
-	eZAwY, epVPL, eLcMi, e4dyw,
+	eZAwY, epVPL, eLcMi,
 	eh3VO, eFA2K,
-	eWRc4, eL6iY, eWq2z, e1bXW,
+	eWRc4, eL6iY, eWq2z,
 	eDkEf, e5kyi,
 	eC116, exdLs, e1qS3, eKSNS,
 	eSplO,
@@ -326,11 +324,9 @@ var ie6vx = n("DelegationCapabilityParameter")
 var iT0WK = n("DelegationCapabilityParameterList")
 var i5MGG = n("DelegationDetail")
 var iMuTr = n("DelegationDirection")
-var imYWU = n("DelegationMessage")
 var iGtGP = n("DelegationStatus")
 var iv8YH = n("DelegationStatusFilter")
 var i5Tyt = n("DelegationStatusFilterList")
-var iuwkv = n("DelegationStatusReason")
 var iJIbO = n("DelegationSummary")
 var ikjXx = n("DelegationSummaryList")
 var iKB3g = n("DelegationTarget")
@@ -482,8 +478,8 @@ var mYzp0 = l(&sGoKK, &s6Gd8, &s8o8R, &sPmQn)
 var m61F6 = l(&sM0sX)
 var mauNK = l(&sJTrD)
 var mAe9R = lh(&hAe9R, &sAGgp, &sJz1b, &sg7zK, &skg20, &soNVE, &sTf4G, &suAik, &s4m3j, &s2TwH, &s18Ke, &sbFzO, &s3uL5)
-var mtqVE = lh(&htqVE, &slK50, &stFKO, &smjgq, &suXRm, &snFsT, &syOaN, &sqfxe, &saVpD, &sLLjX, &sVzWT, &sjfFW, &sZg6i)
-var mCskI = lh(&hCskI, &sBU2j, &szBIB, &s0zBw, &sJddN, &sKEs1, &sH6FA, &suzmi, &skFjo, &sPXym)
+var mtqVE = lh(&htqVE, &slK50, &stFKO, &smjgq, &suXRm, &snFsT, &syOaN, &saVpD, &sLLjX, &sVzWT, &sjfFW, &sZg6i)
+var mCskI = l(&sBU2j, &szBIB, &s0zBw, &sJddN, &sKEs1, &sH6FA, &skFjo, &sPXym)
 var mttXI = l(&s3bys)
 var mLMIy = l(&stxWV, &stNXl, &srH2H, &sDPvn, &swk9H)
 var mLJEq = l(&s59HX)
@@ -499,15 +495,15 @@ var mc0vF = l(&s1qGa, &s8eta, &sJ0CM, &sEOoQ, &sGga9, &s8KpH, &sGURu, &sh4cm)
 var mwimy = l(&srBEe)
 var me6vx = l(&s4qhF, &sGMKi, &sTPVI)
 var mT0WK = l(&s75jF)
-var m5MGG = lh(&h5MGG, &sdWTa, &snVh7, &sWvKF, &sosK4, &s1H4T, &sqLBD, &sB5e1, &s1i4Z, &sWYBf, &sa88x, &sprj0, &sVliA, &s5jg2, &sj3aE, &sz8Na, &sTKVB, &sxRlE, &saN66, &s23I3, &sHwdp)
+var m5MGG = lh(&h5MGG, &sdWTa, &snVh7, &sWvKF, &sosK4, &sB5e1, &s1i4Z, &sWYBf, &sa88x, &sprj0, &sVliA, &s5jg2, &sj3aE, &sz8Na, &sqLBD, &sTKVB, &saN66, &s23I3, &sHwdp)
 var mMuTr = l(&sXGUb, &se8gc)
 var mGtGP = l(&sXajb, &sKvR1, &snIlU, &sz7Rn, &sRCJo, &sh1SY, &swse2, &sGY2W)
 var mv8YH = l(&sKQSk, &sTNaF)
 var m5Tyt = l(&sJp2I)
-var mJIbO = lh(&hJIbO, &saHso, &s7uTZ, &szHAc, &sC9an, &sbtSg, &slii5, &sUV7u, &seeD0, &schyf, &svxwY, &siDtH, &seTsC, &sAGyq, &sbcrY)
+var mJIbO = lh(&hJIbO, &saHso, &s7uTZ, &szHAc, &sC9an, &sUV7u, &seeD0, &schyf, &svxwY, &siDtH, &seTsC, &slii5, &sAGyq, &sbcrY)
 var mkjXx = l(&sPAey)
 var mKB3g = l(&sMZxS, &sQ5qB, &ssliS)
-var mHlf6 = lh(&hHlf6, &skja5, &sAmzu, &sVDMZ, &syxQi, &s8dQN, &sQFim, &swZNB, &shqQD, &s0lqP, &s1QRq, &s2ouX, &sZLFn, &szGvi, &suKGF)
+var mHlf6 = lh(&hHlf6, &skja5, &sAmzu, &sVDMZ, &syxQi, &swZNB, &shqQD, &s0lqP, &s1QRq, &s2ouX, &sZLFn, &szGvi, &suKGF)
 var mOrO9 = l(&sl0jb, &sbXdx)
 var mcuFa = l(&sVVmw, &s36EP, &sXYdH, &sI2E3, &sLcUF)
 var mT4Hb = l(&sVxec, &sPsRM)
@@ -557,9 +553,9 @@ var mVMyi = l(&svrnl, &sYCD4, &sE2Qe, &sMq7m)
 var mSujw = l(&shp7m)
 var my9zW = lh(&hy9zW, &sj1Cw, &sJ7M8, &sykNG, &sNogt, &sOIdE, &sOIna, &svqq6, &svtQD, &soYSb)
 var mWI9s = l(&sTNdo)
-var mrxE0 = lh(&hrxE0, &sutwV, &sch6R, &s6qzx, &s0sUC, &sr1fP, &slWDJ, &s6ecT, &sPoxe, &suNUS, &sbs0e, &s9RoA)
+var mrxE0 = lh(&hrxE0, &sutwV, &sch6R, &s6qzx, &s0sUC, &sr1fP, &slWDJ, &sPoxe, &suNUS, &sbs0e, &s9RoA)
 var m4mkh = l(&sddCK)
-var mM3zt = l(&sIDQ0, &swD7S, &sFe98, &sdC8N)
+var mM3zt = l(&sIDQ0, &swD7S, &sFe98)
 var mSj9g = l(&sf3Pi)
 var mqHtU = l(&s5s7P, &sJ524, &sCagx, &s92g8, &srE44)
 var mOTsT = l(&sKS64)
@@ -597,11 +593,11 @@ var mlHID = l(&se7dS, &sDmcH)
 var mICp0 = l(&se0xn)
 var m1Zyj = l(&si1yv)
 var mAOjT = l(&s8sVV, &s0Ciy, &sW69H)
-var md9zE = l(&sC0Ff, &sRDEO, &siP08)
+var md9zE = l(&sC0Ff, &sRDEO)
 var mOXo8 = l(&sAgFI)
-var mZAwY = l(&spVPL, &sLcMi, &s4dyw)
+var mZAwY = l(&spVPL, &sLcMi)
 var mh3VO = l(&sFA2K)
-var mWRc4 = l(&sL6iY, &sWq2z, &s1bXW)
+var mWRc4 = l(&sL6iY, &sWq2z)
 var mDkEf = l(&s5kyi)
 var mC116 = l(&sxdLs, &s1qS3, &sKSNS)
 var msgWv = l(&sDAez, &ssuQ9, &s6zNB)
@@ -616,33 +612,29 @@ var hAe9R = smithy.MemberHash{Seed: 11, Slots: []uint16{
 	2, 0, 0, 3, 9, 0, 1, 0, 12, 0, 0, 5, 0, 6, 4, 0, 0, 0, 7, 0, 0, 0, 0, 8,
 	0, 11, 0, 0, 0, 10, 0, 0,
 }}
-var htqVE = smithy.MemberHash{Seed: 7, Slots: []uint16{
-	0, 11, 0, 12, 4, 8, 0, 0, 0, 0, 10, 9, 1, 0, 0, 0, 2, 6, 0, 0, 0, 0, 0, 0,
-	3, 0, 7, 0, 0, 5, 0, 0,
-}}
-var hCskI = smithy.MemberHash{Seed: 2, Slots: []uint16{
-	0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 5, 0, 0, 0, 2, 3, 0, 1, 0, 7, 9, 8, 0,
-	6, 0, 0, 0, 0, 0, 0, 0,
+var htqVE = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	4, 11, 0, 7, 0, 0, 0, 5, 8, 0, 0, 3, 10, 0, 0, 0, 9, 0, 0, 2, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 6, 1, 0,
 }}
 var h5MGG = smithy.MemberHash{Seed: 9, Slots: []uint16{
-	0, 0, 0, 0, 0, 0, 9, 0, 17, 0, 14, 0, 18, 8, 7, 0, 0, 0, 0, 0, 0, 15, 0, 0,
-	4, 0, 0, 0, 13, 0, 0, 0, 0, 11, 0, 19, 0, 6, 0, 0, 0, 0, 0, 0, 10, 0, 2, 0,
-	0, 5, 0, 0, 20, 0, 0, 3, 16, 0, 0, 0, 12, 1, 0, 0,
+	0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 12, 0, 16, 6, 5, 0, 0, 0, 0, 0, 0, 13, 0, 0,
+	4, 0, 0, 0, 11, 0, 0, 0, 0, 9, 0, 17, 0, 14, 0, 0, 0, 0, 0, 0, 8, 0, 2, 0,
+	0, 0, 0, 0, 18, 0, 0, 3, 15, 0, 0, 0, 10, 1, 0, 0,
 }}
 var hJIbO = smithy.MemberHash{Seed: 21, Slots: []uint16{
-	0, 0, 13, 0, 0, 0, 3, 12, 2, 1, 0, 11, 0, 10, 0, 0, 14, 4, 0, 0, 0, 8, 6, 5,
-	0, 0, 7, 0, 0, 0, 9, 0,
+	0, 0, 12, 0, 0, 0, 3, 10, 2, 1, 0, 9, 0, 8, 0, 0, 13, 4, 0, 0, 0, 6, 11, 0,
+	0, 0, 5, 0, 0, 0, 7, 0,
 }}
-var hHlf6 = smithy.MemberHash{Seed: 23, Slots: []uint16{
-	0, 5, 14, 0, 0, 0, 13, 4, 7, 0, 0, 0, 2, 1, 0, 3, 0, 0, 0, 12, 10, 0, 0, 0,
-	0, 11, 9, 8, 0, 0, 0, 6,
+var hHlf6 = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	0, 0, 0, 3, 12, 8, 0, 0, 0, 0, 0, 9, 0, 0, 2, 6, 1, 4, 0, 10, 7, 0, 0, 0,
+	0, 0, 5, 0, 11, 0, 0, 0,
 }}
 var hy9zW = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 9, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0,
 	7, 5, 6, 0, 1, 0, 0, 8,
 }}
 var hrxE0 = smithy.MemberHash{Seed: 1, Slots: []uint16{
-	0, 11, 0, 0, 10, 0, 0, 6, 4, 9, 0, 0, 0, 0, 0, 2, 0, 0, 3, 0, 8, 0, 0, 7,
+	0, 10, 0, 0, 9, 0, 0, 6, 4, 8, 0, 0, 0, 0, 0, 2, 0, 0, 3, 0, 7, 0, 0, 0,
 	0, 0, 0, 0, 1, 0, 5, 0,
 }}
 
@@ -728,7 +720,6 @@ var smjgq = f("CapabilityArn", &iOjJQ, nil, nil, ks, &emjgq)
 var suXRm = f("LinkedAccountArn", &iww4l, nil, nil, ks, &euXRm)
 var snFsT = f("Type", &iG8vX, &mG8vX, nil, ke, &enFsT)
 var syOaN = f("Status", &icuFa, &mcuFa, nil, ke, &eyOaN)
-var sqfxe = f("ExpiresAt", &inIVj, nil, nil, kt, &eqfxe)
 var saVpD = f("CreatedAt", &inIVj, nil, nil, kt, &eaVpD)
 var sLLjX = f("UpdatedAt", &inIVj, nil, nil, kt, &eLLjX)
 var sVzWT = f("RoleArn", &iRsV6, nil, nil, ks, &eVzWT)
@@ -741,7 +732,6 @@ var s0zBw = f("CapabilityArn", &iOjJQ, nil, nil, ks, &e0zBw)
 var sJddN = f("LinkedAccountArn", &iww4l, nil, nil, ks, &eJddN)
 var sKEs1 = f("Type", &iG8vX, &mG8vX, nil, ke, &eKEs1)
 var sH6FA = f("Status", &icuFa, &mcuFa, nil, ke, &eH6FA)
-var suzmi = f("ExpiresAt", &inIVj, nil, nil, kt, &euzmi)
 var skFjo = f("CreatedAt", &inIVj, nil, nil, kt, &ekFjo)
 var sPXym = f("UpdatedAt", &inIVj, nil, nil, kt, &ePXym)
 var sttXI = s(&ittXI, &mttXI, nil, kL, &ettXI)
@@ -807,8 +797,6 @@ var sdWTa = f("DelegationArn", &iLOHe, nil, nil, ks, &edWTa)
 var snVh7 = f("PackageArn", &i9DKv, nil, nil, ks, &enVh7)
 var sWvKF = f("TargetAccountId", &iB6R6, nil, nil, ks, &eWvKF)
 var sosK4 = f("Status", &iGtGP, &mGtGP, nil, ke, &eosK4)
-var s1H4T = f("StatusReason", &iuwkv, nil, &t3, ks, &e1H4T)
-var sqLBD = f("Description", &iaKgY, nil, nil, ks, &eqLBD)
 var sB5e1 = f("ExpiresAt", &inIVj, nil, nil, kt, &eB5e1)
 var s1i4Z = f("AcceptedAt", &inIVj, nil, nil, kt, &e1i4Z)
 var sWYBf = f("RevokedAt", &inIVj, nil, nil, kt, &eWYBf)
@@ -818,15 +806,14 @@ var sVliA = f("RenewalStatus", &iSsgY, &mSsgY, nil, ke, &eVliA)
 var s5jg2 = f("ProposedExpiresAt", &inIVj, nil, nil, kt, &e5jg2)
 var sj3aE = f("DefaultAccessGroupArn", &iG3SG, nil, nil, ks, &ej3aE)
 var sz8Na = f("Target", &iKB3g, &mKB3g, nil, kU, &ez8Na)
+var sqLBD = f("Description", &iaKgY, nil, nil, ks, &eqLBD)
 var sTKVB = f("TargetName", &iIqqO, nil, &t3, ks, &eTKVB)
-var sxRlE = f("Message", &imYWU, nil, &t3, ks, &exRlE)
 var saN66 = f("Tags", &i3suJ, &m3suJ, nil, kM, &eaN66)
 var s23I3 = f("RoleTags", &i6unn, &m6unn, nil, kM, &e23I3)
 var sHwdp = f("AcceptanceAcknowledgments", &iQd4p, &mQd4p, nil, kL, &eHwdp)
 var sMuTr = s(&iMuTr, &mMuTr, nil, ke, &eMuTr)
 var sXGUb = f("INCOMING", &pUnit, nil, nil, kT, &eXGUb)
 var se8gc = f("OUTGOING", &pUnit, nil, nil, kT, &ee8gc)
-var smYWU = s(&imYWU, nil, &t2, ks, &emYWU)
 var sGtGP = s(&iGtGP, &mGtGP, nil, ke, &eGtGP)
 var sXajb = f("REQUESTED", &pUnit, nil, nil, kT, &eXajb)
 var sKvR1 = f("REJECTED", &pUnit, nil, nil, kT, &eKvR1)
@@ -841,20 +828,18 @@ var sKQSk = f("Comparison", &iOrO9, &mOrO9, nil, ke, &eKQSk)
 var sTNaF = f("Value", &iGtGP, &mGtGP, nil, ke, &eTNaF)
 var s5Tyt = s(&i5Tyt, &m5Tyt, nil, kL, &e5Tyt)
 var sJp2I = f("member", &iv8YH, &mv8YH, nil, kT, &eJp2I)
-var suwkv = s(&iuwkv, nil, &t2, ks, &euwkv)
 var sJIbO = s(&iJIbO, &mJIbO, nil, kT, &eJIbO)
 var saHso = f("DelegationArn", &iLOHe, nil, nil, ks, &eaHso)
 var s7uTZ = f("PackageArn", &i9DKv, nil, nil, ks, &e7uTZ)
 var szHAc = f("TargetAccountId", &iB6R6, nil, nil, ks, &ezHAc)
 var sC9an = f("Status", &iGtGP, &mGtGP, nil, ke, &eC9an)
-var sbtSg = f("StatusReason", &iuwkv, nil, &t3, ks, &ebtSg)
-var slii5 = f("Description", &iaKgY, nil, nil, ks, &elii5)
 var sUV7u = f("ExpiresAt", &inIVj, nil, nil, kt, &eUV7u)
 var seeD0 = f("AcceptedAt", &inIVj, nil, nil, kt, &eeeD0)
 var schyf = f("RevokedAt", &inIVj, nil, nil, kt, &echyf)
 var svxwY = f("CreatedAt", &inIVj, nil, nil, kt, &evxwY)
 var siDtH = f("UpdatedAt", &inIVj, nil, nil, kt, &eiDtH)
 var seTsC = f("RenewalStatus", &iSsgY, &mSsgY, nil, ke, &eeTsC)
+var slii5 = f("Description", &iaKgY, nil, nil, ks, &elii5)
 var sAGyq = f("TargetName", &iIqqO, nil, &t3, ks, &eAGyq)
 var sbcrY = f("Tags", &i3suJ, &m3suJ, nil, kM, &ebcrY)
 var skjXx = s(&ikjXx, &mkjXx, nil, kL, &ekjXx)
@@ -868,8 +853,6 @@ var skja5 = f("DelegationArn", &iLOHe, nil, nil, ks, &ekja5)
 var sAmzu = f("PackageArn", &i9DKv, nil, nil, ks, &eAmzu)
 var sVDMZ = f("TargetAccountId", &iB6R6, nil, nil, ks, &eVDMZ)
 var syxQi = f("Status", &iGtGP, &mGtGP, nil, ke, &eyxQi)
-var s8dQN = f("StatusReason", &iuwkv, nil, &t3, ks, &e8dQN)
-var sQFim = f("Description", &iaKgY, nil, nil, ks, &eQFim)
 var swZNB = f("ExpiresAt", &inIVj, nil, nil, kt, &ewZNB)
 var shqQD = f("AcceptedAt", &inIVj, nil, nil, kt, &ehqQD)
 var s0lqP = f("RevokedAt", &inIVj, nil, nil, kt, &e0lqP)
@@ -1077,7 +1060,6 @@ var s6qzx = f("DefaultAccessGroupArn", &iG3SG, nil, nil, ks, &e6qzx)
 var s0sUC = f("Target", &iKB3g, &mKB3g, nil, kU, &e0sUC)
 var sr1fP = f("TargetName", &iIqqO, nil, &t3, ks, &er1fP)
 var slWDJ = f("ExpiresAt", &inIVj, nil, nil, kt, &elWDJ)
-var s6ecT = f("Message", &imYWU, nil, &t3, ks, &e6ecT)
 var sPoxe = f("Description", &iaKgY, nil, nil, ks, &ePoxe)
 var suNUS = f("CapabilityParameters", &iT0WK, &mT0WK, nil, kL, &euNUS)
 var sbs0e = f("RoleTags", &i6unn, &m6unn, nil, kM, &ebs0e)
@@ -1088,7 +1070,6 @@ var sM3zt = s(&iM3zt, &mM3zt, nil, kT, &eM3zt)
 var sIDQ0 = f("ClientToken", &iMQq9, nil, nil, ks, &eIDQ0)
 var swD7S = f("DelegationArn", &iLOHe, nil, nil, ks, &ewD7S)
 var sFe98 = f("ProposedExpiresAt", &inIVj, nil, nil, kt, &eFe98)
-var sdC8N = f("Message", &imYWU, nil, &t3, ks, &edC8N)
 var sSj9g = s(&iSj9g, &mSj9g, nil, kT, &eSj9g)
 var sf3Pi = f("Delegation", &i5MGG, &m5MGG, nil, kT, &ef3Pi)
 var sqHtU = s(&iqHtU, &mqHtU, nil, kT, &eqHtU)
@@ -1214,19 +1195,16 @@ var sQIQd = s(&iQIQd, nil, nil, kT, &eQIQd)
 var sd9zE = s(&id9zE, &md9zE, nil, kT, &ed9zE)
 var sC0Ff = f("ClientToken", &iMQq9, nil, nil, ks, &eC0Ff)
 var sRDEO = f("DelegationArn", &iLOHe, nil, nil, ks, &eRDEO)
-var siP08 = f("StatusReason", &iuwkv, nil, &t3, ks, &eiP08)
 var sOXo8 = s(&iOXo8, &mOXo8, nil, kT, &eOXo8)
 var sAgFI = f("Delegation", &iHlf6, &mHlf6, nil, kT, &eAgFI)
 var sZAwY = s(&iZAwY, &mZAwY, nil, kT, &eZAwY)
 var spVPL = f("ClientToken", &iMQq9, nil, nil, ks, &epVPL)
 var sLcMi = f("DelegationArn", &iLOHe, nil, nil, ks, &eLcMi)
-var s4dyw = f("StatusReason", &iuwkv, nil, &t3, ks, &e4dyw)
 var sh3VO = s(&ih3VO, &mh3VO, nil, kT, &eh3VO)
 var sFA2K = f("Delegation", &iHlf6, &mHlf6, nil, kT, &eFA2K)
 var sWRc4 = s(&iWRc4, &mWRc4, nil, kT, &eWRc4)
 var sL6iY = f("ClientToken", &iMQq9, nil, nil, ks, &eL6iY)
 var sWq2z = f("DelegationArn", &iLOHe, nil, nil, ks, &eWq2z)
-var s1bXW = f("StatusReason", &iuwkv, nil, &t3, ks, &e1bXW)
 var sDkEf = s(&iDkEf, &mDkEf, nil, kT, &eDkEf)
 var s5kyi = f("Delegation", &iHlf6, &mHlf6, nil, kT, &e5kyi)
 var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
@@ -1390,7 +1368,6 @@ var CapabilityGrantDetail_CapabilityArn = &smjgq
 var CapabilityGrantDetail_LinkedAccountArn = &suXRm
 var CapabilityGrantDetail_Type = &snFsT
 var CapabilityGrantDetail_Status = &syOaN
-var CapabilityGrantDetail_ExpiresAt = &sqfxe
 var CapabilityGrantDetail_CreatedAt = &saVpD
 var CapabilityGrantDetail_UpdatedAt = &sLLjX
 var CapabilityGrantDetail_RoleArn = &sVzWT
@@ -1404,7 +1381,6 @@ var CapabilityGrantSummary_CapabilityArn = &s0zBw
 var CapabilityGrantSummary_LinkedAccountArn = &sJddN
 var CapabilityGrantSummary_Type = &sKEs1
 var CapabilityGrantSummary_Status = &sH6FA
-var CapabilityGrantSummary_ExpiresAt = &suzmi
 var CapabilityGrantSummary_CreatedAt = &skFjo
 var CapabilityGrantSummary_UpdatedAt = &sPXym
 
@@ -1490,8 +1466,6 @@ var DelegationDetail_DelegationArn = &sdWTa
 var DelegationDetail_PackageArn = &snVh7
 var DelegationDetail_TargetAccountId = &sWvKF
 var DelegationDetail_Status = &sosK4
-var DelegationDetail_StatusReason = &s1H4T
-var DelegationDetail_Description = &sqLBD
 var DelegationDetail_ExpiresAt = &sB5e1
 var DelegationDetail_AcceptedAt = &s1i4Z
 var DelegationDetail_RevokedAt = &sWYBf
@@ -1501,8 +1475,8 @@ var DelegationDetail_RenewalStatus = &sVliA
 var DelegationDetail_ProposedExpiresAt = &s5jg2
 var DelegationDetail_DefaultAccessGroupArn = &sj3aE
 var DelegationDetail_Target = &sz8Na
+var DelegationDetail_Description = &sqLBD
 var DelegationDetail_TargetName = &sTKVB
-var DelegationDetail_Message = &sxRlE
 var DelegationDetail_Tags = &saN66
 var DelegationDetail_RoleTags = &s23I3
 var DelegationDetail_AcceptanceAcknowledgments = &sHwdp
@@ -1510,8 +1484,6 @@ var DelegationDetail_AcceptanceAcknowledgments = &sHwdp
 var DelegationDirection = &sMuTr
 var DelegationDirection_INCOMING = &sXGUb
 var DelegationDirection_OUTGOING = &se8gc
-
-var _DelegationMessage = &smYWU
 
 var DelegationStatus = &sGtGP
 var DelegationStatus_REQUESTED = &sXajb
@@ -1530,21 +1502,18 @@ var DelegationStatusFilter_Value = &sTNaF
 var _DelegationStatusFilterList = &s5Tyt
 var _DelegationStatusFilterList_member = &sJp2I
 
-var _DelegationStatusReason = &suwkv
-
 var DelegationSummary = &sJIbO
 var DelegationSummary_DelegationArn = &saHso
 var DelegationSummary_PackageArn = &s7uTZ
 var DelegationSummary_TargetAccountId = &szHAc
 var DelegationSummary_Status = &sC9an
-var DelegationSummary_StatusReason = &sbtSg
-var DelegationSummary_Description = &slii5
 var DelegationSummary_ExpiresAt = &sUV7u
 var DelegationSummary_AcceptedAt = &seeD0
 var DelegationSummary_RevokedAt = &schyf
 var DelegationSummary_CreatedAt = &svxwY
 var DelegationSummary_UpdatedAt = &siDtH
 var DelegationSummary_RenewalStatus = &seTsC
+var DelegationSummary_Description = &slii5
 var DelegationSummary_TargetName = &sAGyq
 var DelegationSummary_Tags = &sbcrY
 
@@ -1561,8 +1530,6 @@ var DelegationTransition_DelegationArn = &skja5
 var DelegationTransition_PackageArn = &sAmzu
 var DelegationTransition_TargetAccountId = &sVDMZ
 var DelegationTransition_Status = &syxQi
-var DelegationTransition_StatusReason = &s8dQN
-var DelegationTransition_Description = &sQFim
 var DelegationTransition_ExpiresAt = &swZNB
 var DelegationTransition_AcceptedAt = &shqQD
 var DelegationTransition_RevokedAt = &s0lqP
@@ -1840,7 +1807,6 @@ var CreateDelegationInput_DefaultAccessGroupArn = &s6qzx
 var CreateDelegationInput_Target = &s0sUC
 var CreateDelegationInput_TargetName = &sr1fP
 var CreateDelegationInput_ExpiresAt = &slWDJ
-var CreateDelegationInput_Message = &s6ecT
 var CreateDelegationInput_Description = &sPoxe
 var CreateDelegationInput_CapabilityParameters = &suNUS
 var CreateDelegationInput_RoleTags = &sbs0e
@@ -1853,7 +1819,6 @@ var CreateDelegationRenewalInput = &sM3zt
 var CreateDelegationRenewalInput_ClientToken = &sIDQ0
 var CreateDelegationRenewalInput_DelegationArn = &swD7S
 var CreateDelegationRenewalInput_ProposedExpiresAt = &sFe98
-var CreateDelegationRenewalInput_Message = &sdC8N
 
 var CreateDelegationRenewalOutput = &sSj9g
 var CreateDelegationRenewalOutput_Delegation = &sf3Pi
@@ -2023,7 +1988,6 @@ var PutAccessGroupPolicyOutput = &sQIQd
 var RejectDelegationInput = &sd9zE
 var RejectDelegationInput_ClientToken = &sC0Ff
 var RejectDelegationInput_DelegationArn = &sRDEO
-var RejectDelegationInput_StatusReason = &siP08
 
 var RejectDelegationOutput = &sOXo8
 var RejectDelegationOutput_Delegation = &sAgFI
@@ -2031,7 +1995,6 @@ var RejectDelegationOutput_Delegation = &sAgFI
 var RejectDelegationRenewalInput = &sZAwY
 var RejectDelegationRenewalInput_ClientToken = &spVPL
 var RejectDelegationRenewalInput_DelegationArn = &sLcMi
-var RejectDelegationRenewalInput_StatusReason = &s4dyw
 
 var RejectDelegationRenewalOutput = &sh3VO
 var RejectDelegationRenewalOutput_Delegation = &sFA2K
@@ -2039,7 +2002,6 @@ var RejectDelegationRenewalOutput_Delegation = &sFA2K
 var RevokeDelegationInput = &sWRc4
 var RevokeDelegationInput_ClientToken = &sL6iY
 var RevokeDelegationInput_DelegationArn = &sWq2z
-var RevokeDelegationInput_StatusReason = &s1bXW
 
 var RevokeDelegationOutput = &sDkEf
 var RevokeDelegationOutput_Delegation = &s5kyi

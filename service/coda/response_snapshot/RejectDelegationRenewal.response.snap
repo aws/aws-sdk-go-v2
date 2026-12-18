@@ -2,4 +2,4 @@
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: CODA_20261007.RejectDelegationRenewal
 
-{"Delegation":{"AcceptanceAcknowledgments":["POLICY_AND_SCOPE_REVIEWED","POLICY_AND_SCOPE_REVIEWED"],"AcceptedAt":946684800,"CreatedAt":946684800,"DelegationArn":"__DelegationArn__","Description":"__Description__","ExpiresAt":946684800,"PackageArn":"__PackageArn__","RenewalStatus":"PENDING_RENEWAL","RevokedAt":946684800,"Status":"REQUESTED","StatusReason":"__StatusReason__","Target":{"Account":"__DelegationTargetMemberAccount__"},"TargetAccountId":"__TargetAccountId__","UpdatedAt":946684800}}
+{"Delegation":{"AcceptanceAcknowledgments":["POLICY_AND_SCOPE_REVIEWED","POLICY_AND_SCOPE_REVIEWED"],"AcceptedAt":946684800,"CreatedAt":946684800,"DelegationArn":"__DelegationArn__","ExpiresAt":946684800,"PackageArn":"__PackageArn__","RenewalStatus":"PENDING_RENEWAL","RevokedAt":946684800,"Status":"REQUESTED","Target":{"Account":"__DelegationTargetMemberAccount__"},"TargetAccountId":"__TargetAccountId__","UpdatedAt":946684800}}

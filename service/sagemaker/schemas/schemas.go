@@ -573,7 +573,10 @@ var eNPrG,
 	epPLQ, eepPk,
 	etv77, eTf5m, evx5c,
 	eSkQ4,
-	evmgH, eBTip, eppaQ, eoSl6,
+	ej75r,
+	ekyFT, esskG, e3dt4, eXY11, eyNsx, eKoiX,
+	eyXIF, eFMPi,
+	evmgH, eBTip, eppaQ, e3bJW, eoSl6,
 	eZYyw, eZJJ7, eqqlH, eyRjU,
 	eBbjc, egNsO,
 	ebIeO,
@@ -600,6 +603,10 @@ var eNPrG,
 	eOhRp, eKRvd, eV0Z6, eMiAC, eFRsu, eTEol, elrQP,
 	eVbsS,
 	er4dJ, ek3iT, emxdz, ewbmX,
+	ewMHx,
+	eB2ju,
+	ekLD7, eGwQ1, exuwl,
+	eNuPY, eFAXC,
 	eCUbl, ele8R,
 	eAxCA, eCa8z, eyjry,
 	enO7f, eAnoe, e86uJ,
@@ -615,6 +622,8 @@ var eNPrG,
 	e5TsX,
 	eOJU5,
 	erdiG, e1XJc, eNzfk,
+	enr2U,
+	eDXGp,
 	esygs, eTToG,
 	ehiJL, eg5Yv,
 	eWt6s, euqIU, exuwh,
@@ -4479,6 +4488,9 @@ var iwY1h = n("AIRecommendationAcceleratorLimit")
 var ipPLQ = n("AIRecommendationAcceleratorLimitList")
 var itv77 = n("AIRecommendationAdapterDetails")
 var iSkQ4 = n("AIRecommendationAllowOptimization")
+var ij75r = n("AIRecommendationClusterArn")
+var ikyFT = n("AIRecommendationClusterConfig")
+var iyXIF = n("AIRecommendationComputeAllowance")
 var ivmgH = n("AIRecommendationComputeSpec")
 var iZYyw = n("AIRecommendationConstraint")
 var iBbjc = n("AIRecommendationConstraintList")
@@ -4506,6 +4518,10 @@ var ij2Gg = n("AIRecommendationMeasuredValue")
 var iOhRp = n("AIRecommendationMetric")
 var iVbsS = n("AIRecommendationMinCpuMemoryRequiredInMb")
 var ir4dJ = n("AIRecommendationModelDetails")
+var iwMHx = n("AIRecommendationNamespace")
+var iB2ju = n("AIRecommendationNodeCount")
+var ikLD7 = n("AIRecommendationNodeLimit")
+var iNuPY = n("AIRecommendationNodeLimitList")
 var iCUbl = n("AIRecommendationNodeSelector")
 var iAxCA = n("AIRecommendationOptimizationConfigMap")
 var inO7f = n("AIRecommendationOptimizationDetail")
@@ -4521,6 +4537,8 @@ var itbtb = n("AIRecommendationPriceFilterList")
 var i5TsX = n("AIRecommendationPriceFilterValue")
 var iOJU5 = n("AIRecommendationPriceServiceCode")
 var irdiG = n("AIRecommendationPriceSource")
+var inr2U = n("AIRecommendationPriorityName")
+var iDXGp = n("AIRecommendationQueueName")
 var isygs = n("AIRecommendationResourceLimits")
 var ihiJL = n("AIRecommendationRoutingConfig")
 var iWt6s = n("AIRecommendationRoutingStrategy")
@@ -7921,7 +7939,9 @@ var mBQdI = lh(&hBQdI, &sYyBw, &sOnyN, &s7La5, &s2KrX, &sdrCi, &sGJPK, &sev6f, &
 var mwY1h = l(&s6oct, &sylZC)
 var mpPLQ = l(&sepPk)
 var mtv77 = l(&sTf5m, &svx5c)
-var mvmgH = l(&sBTip, &sppaQ, &soSl6)
+var mkyFT = l(&ssskG, &s3dt4, &sXY11, &syNsx, &sKoiX)
+var myXIF = l(&sFMPi)
+var mvmgH = l(&sBTip, &sppaQ, &s3bJW, &soSl6)
 var mZYyw = l(&sZJJ7, &sqqlH, &syRjU)
 var mBbjc = l(&sgNsO)
 var mLwpd = l(&sfu7T)
@@ -7941,6 +7961,8 @@ var mMC36 = l(&sQahm)
 var mLGCQ = l(&s0ata)
 var mOhRp = l(&sKRvd, &sV0Z6, &sMiAC, &sFRsu, &sTEol, &slrQP)
 var mr4dJ = l(&sk3iT, &smxdz, &swbmX)
+var mkLD7 = l(&sGwQ1, &sxuwl)
+var mNuPY = l(&sFAXC)
 var mCUbl = l(&sle8R)
 var mAxCA = l(&sCa8z, &syjry)
 var mnO7f = l(&sAnoe, &s86uJ)
@@ -12930,9 +12952,19 @@ var stv77 = s(&itv77, &mtv77, nil, kT, &etv77)
 var sTf5m = f("ModelPackageArns", &iLd4J, &mLd4J, nil, kL, &eTf5m)
 var svx5c = f("S3Uris", &i4Tkf, &m4Tkf, nil, kL, &evx5c)
 var sSkQ4 = s(&iSkQ4, nil, nil, kz, &eSkQ4)
+var sj75r = s(&ij75r, nil, nil, ks, &ej75r)
+var skyFT = s(&ikyFT, &mkyFT, nil, kT, &ekyFT)
+var ssskG = f("ClusterArn", &ij75r, nil, nil, ks, &esskG)
+var s3dt4 = f("Namespace", &iwMHx, nil, nil, ks, &e3dt4)
+var sXY11 = f("QueueName", &iDXGp, nil, nil, ks, &eXY11)
+var syNsx = f("PriorityClassName", &inr2U, nil, nil, ks, &eyNsx)
+var sKoiX = f("ComputeAllowance", &iyXIF, &myXIF, nil, kT, &eKoiX)
+var syXIF = s(&iyXIF, &myXIF, nil, kT, &eyXIF)
+var sFMPi = f("NodeLimits", &iNuPY, &mNuPY, nil, kL, &eFMPi)
 var svmgH = s(&ivmgH, &mvmgH, nil, kT, &evmgH)
 var sBTip = f("InstanceTypes", &ip2mz, &mp2mz, nil, kL, &eBTip)
 var sppaQ = f("CapacityReservationConfig", &iSmzA, &mSmzA, nil, kT, &eppaQ)
+var s3bJW = f("ClusterConfig", &ikyFT, &mkyFT, nil, kT, &e3bJW)
 var soSl6 = f("ResourceLimits", &isygs, &msygs, nil, kT, &eoSl6)
 var sZYyw = s(&iZYyw, &mZYyw, nil, kT, &eZYyw)
 var sZJJ7 = f("Metric", &iOhRp, &mOhRp, nil, ke, &eZJJ7)
@@ -13055,6 +13087,13 @@ var sr4dJ = s(&ir4dJ, &mr4dJ, nil, kT, &er4dJ)
 var sk3iT = f("ModelPackageArn", &iqSzX, nil, nil, ks, &ek3iT)
 var smxdz = f("InferenceSpecificationName", &issdi, nil, nil, ks, &emxdz)
 var swbmX = f("InstanceDetails", &iUtHK, &mUtHK, nil, kL, &ewbmX)
+var swMHx = s(&iwMHx, nil, nil, ks, &ewMHx)
+var sB2ju = s(&iB2ju, nil, nil, ki, &eB2ju)
+var skLD7 = s(&ikLD7, &mkLD7, nil, kT, &ekLD7)
+var sGwQ1 = f("Selector", &iCUbl, &mCUbl, nil, kT, &eGwQ1)
+var sxuwl = f("MaxNodes", &iB2ju, nil, nil, ki, &exuwl)
+var sNuPY = s(&iNuPY, &mNuPY, nil, kL, &eNuPY)
+var sFAXC = f("member", &ikLD7, &mkLD7, nil, kT, &eFAXC)
 var sCUbl = s(&iCUbl, &mCUbl, nil, kT, &eCUbl)
 var sle8R = f("InstanceType", &iWBoe, &mWBoe, nil, ke, &ele8R)
 var sAxCA = s(&iAxCA, &mAxCA, nil, kM, &eAxCA)
@@ -13094,6 +13133,8 @@ var sOJU5 = s(&iOJU5, nil, nil, ks, &eOJU5)
 var srdiG = s(&irdiG, &mrdiG, nil, kT, &erdiG)
 var s1XJc = f("ServiceCode", &iOJU5, nil, nil, ks, &e1XJc)
 var sNzfk = f("Filters", &itbtb, &mtbtb, nil, kL, &eNzfk)
+var snr2U = s(&inr2U, nil, nil, ks, &enr2U)
+var sDXGp = s(&iDXGp, nil, nil, ks, &eDXGp)
 var ssygs = s(&isygs, &msygs, nil, kT, &esygs)
 var sTToG = f("AcceleratorLimits", &ipPLQ, &mpPLQ, nil, kL, &eTToG)
 var shiJL = s(&ihiJL, &mhiJL, nil, kT, &ehiJL)
@@ -28060,9 +28101,22 @@ var AIRecommendationAdapterDetails_S3Uris = &svx5c
 
 var _AIRecommendationAllowOptimization = &sSkQ4
 
+var _AIRecommendationClusterArn = &sj75r
+
+var AIRecommendationClusterConfig = &skyFT
+var AIRecommendationClusterConfig_ClusterArn = &ssskG
+var AIRecommendationClusterConfig_Namespace = &s3dt4
+var AIRecommendationClusterConfig_QueueName = &sXY11
+var AIRecommendationClusterConfig_PriorityClassName = &syNsx
+var AIRecommendationClusterConfig_ComputeAllowance = &sKoiX
+
+var AIRecommendationComputeAllowance = &syXIF
+var AIRecommendationComputeAllowance_NodeLimits = &sFMPi
+
 var AIRecommendationComputeSpec = &svmgH
 var AIRecommendationComputeSpec_InstanceTypes = &sBTip
 var AIRecommendationComputeSpec_CapacityReservationConfig = &sppaQ
+var AIRecommendationComputeSpec_ClusterConfig = &s3bJW
 var AIRecommendationComputeSpec_ResourceLimits = &soSl6
 
 var AIRecommendationConstraint = &sZYyw
@@ -28212,6 +28266,17 @@ var AIRecommendationModelDetails_ModelPackageArn = &sk3iT
 var AIRecommendationModelDetails_InferenceSpecificationName = &smxdz
 var AIRecommendationModelDetails_InstanceDetails = &swbmX
 
+var _AIRecommendationNamespace = &swMHx
+
+var _AIRecommendationNodeCount = &sB2ju
+
+var AIRecommendationNodeLimit = &skLD7
+var AIRecommendationNodeLimit_Selector = &sGwQ1
+var AIRecommendationNodeLimit_MaxNodes = &sxuwl
+
+var _AIRecommendationNodeLimitList = &sNuPY
+var _AIRecommendationNodeLimitList_member = &sFAXC
+
 var AIRecommendationNodeSelector = &sCUbl
 var AIRecommendationNodeSelector_InstanceType = &sle8R
 
@@ -28265,6 +28330,10 @@ var _AIRecommendationPriceServiceCode = &sOJU5
 var AIRecommendationPriceSource = &srdiG
 var AIRecommendationPriceSource_ServiceCode = &s1XJc
 var AIRecommendationPriceSource_Filters = &sNzfk
+
+var _AIRecommendationPriorityName = &snr2U
+
+var _AIRecommendationQueueName = &sDXGp
 
 var AIRecommendationResourceLimits = &ssygs
 var AIRecommendationResourceLimits_AcceleratorLimits = &sTToG

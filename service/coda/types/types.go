@@ -340,13 +340,6 @@ type CapabilityGrantDetail struct {
 	// This member is required.
 	DelegationArn *string
 
-	// The delegation's expiration date and time when the grant was created. A renewal
-	// does not update this value; for the current expiration, see the delegation's
-	// ExpiresAt .
-	//
-	// This member is required.
-	ExpiresAt *time.Time
-
 	// The ARN of the linked account that the grant is for. For a DELEGATION_AND_ACCESS
 	// grant, the grant's IAM role is in this account.
 	//
@@ -400,9 +393,6 @@ func (v *CapabilityGrantDetail) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DelegationArn != nil {
 		s.WriteString(schemas.CapabilityGrantDetail_DelegationArn, *v.DelegationArn)
 	}
-	if v.ExpiresAt != nil {
-		s.WriteTime(schemas.CapabilityGrantDetail_ExpiresAt, *v.ExpiresAt)
-	}
 	if v.LinkedAccountArn != nil {
 		s.WriteString(schemas.CapabilityGrantDetail_LinkedAccountArn, *v.LinkedAccountArn)
 	}
@@ -440,9 +430,6 @@ func (v *CapabilityGrantDetail) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.CapabilityGrantDetail_DelegationArn:
 			v.DelegationArn = new(string)
 			return d.ReadString(schemas.CapabilityGrantDetail_DelegationArn, v.DelegationArn)
-		case schemas.CapabilityGrantDetail_ExpiresAt:
-			v.ExpiresAt = new(time.Time)
-			return d.ReadTime(schemas.CapabilityGrantDetail_ExpiresAt, v.ExpiresAt)
 		case schemas.CapabilityGrantDetail_LinkedAccountArn:
 			v.LinkedAccountArn = new(string)
 			return d.ReadString(schemas.CapabilityGrantDetail_LinkedAccountArn, v.LinkedAccountArn)
@@ -499,13 +486,6 @@ type CapabilityGrantSummary struct {
 	// This member is required.
 	DelegationArn *string
 
-	// The delegation's expiration date and time when the grant was created. A renewal
-	// does not update this value; for the current expiration, see the delegation's
-	// ExpiresAt .
-	//
-	// This member is required.
-	ExpiresAt *time.Time
-
 	// The ARN of the linked account that the grant is for. For a DELEGATION_AND_ACCESS
 	// grant, the grant's IAM role is in this account.
 	//
@@ -549,9 +529,6 @@ func (v *CapabilityGrantSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DelegationArn != nil {
 		s.WriteString(schemas.CapabilityGrantSummary_DelegationArn, *v.DelegationArn)
 	}
-	if v.ExpiresAt != nil {
-		s.WriteTime(schemas.CapabilityGrantSummary_ExpiresAt, *v.ExpiresAt)
-	}
 	if v.LinkedAccountArn != nil {
 		s.WriteString(schemas.CapabilityGrantSummary_LinkedAccountArn, *v.LinkedAccountArn)
 	}
@@ -580,9 +557,6 @@ func (v *CapabilityGrantSummary) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.CapabilityGrantSummary_DelegationArn:
 			v.DelegationArn = new(string)
 			return d.ReadString(schemas.CapabilityGrantSummary_DelegationArn, v.DelegationArn)
-		case schemas.CapabilityGrantSummary_ExpiresAt:
-			v.ExpiresAt = new(time.Time)
-			return d.ReadTime(schemas.CapabilityGrantSummary_ExpiresAt, v.ExpiresAt)
 		case schemas.CapabilityGrantSummary_LinkedAccountArn:
 			v.LinkedAccountArn = new(string)
 			return d.ReadString(schemas.CapabilityGrantSummary_LinkedAccountArn, v.LinkedAccountArn)
@@ -858,8 +832,7 @@ func (v *CapabilityTypeFilter) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// The permissions that a delegation provisions for one capability, shown to the
-// customer before acceptance.
+// The permissions that a delegation provisions for one capability.
 type DelegationCapability struct {
 
 	// The ARN of the capability.
@@ -870,7 +843,8 @@ type DelegationCapability struct {
 	// The name of the capability as it was when the delegation was created.
 	CapabilityName *string
 
-	// A description of the capability, shown to the customer before acceptance.
+	// A description of the capability as it was when the delegation was created. It
+	// is returned only to the service provider that created the delegation.
 	Description *string
 
 	// The type of capability grant that the capability provisions.
@@ -1079,13 +1053,10 @@ type DelegationDetail struct {
 	// that created the delegation.
 	DefaultAccessGroupArn *string
 
-	// A description of the delegation, set by the service provider and shown to the
-	// customer. It cannot be changed after creation.
+	// A description of the delegation, set by the service provider. It is returned
+	// only to the service provider that created the delegation and cannot be changed
+	// after creation.
 	Description *string
-
-	// The message most recently delivered to the customer: from the original offer,
-	// or the latest renewal proposal.
-	Message *string
 
 	// The expiration date and time that the service provider most recently proposed
 	// in a renewal. The proposal is pending only while RenewalStatus is
@@ -1102,10 +1073,6 @@ type DelegationDetail struct {
 
 	// The tags applied to the IAM roles provisioned in linked accounts.
 	RoleTags map[string]string
-
-	// The reason most recently given when the delegation was rejected or revoked, or
-	// when a renewal was rejected.
-	StatusReason *string
 
 	// The tags attached to the delegation. This member is returned only to the
 	// service provider that created the delegation.
@@ -1147,9 +1114,6 @@ func (v *DelegationDetail) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ExpiresAt != nil {
 		s.WriteTime(schemas.DelegationDetail_ExpiresAt, *v.ExpiresAt)
 	}
-	if v.Message != nil {
-		s.WriteString(schemas.DelegationDetail_Message, *v.Message)
-	}
 	if v.PackageArn != nil {
 		s.WriteString(schemas.DelegationDetail_PackageArn, *v.PackageArn)
 	}
@@ -1167,9 +1131,6 @@ func (v *DelegationDetail) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.Status != "" {
 		s.WriteString(schemas.DelegationDetail_Status, string(v.Status))
-	}
-	if v.StatusReason != nil {
-		s.WriteString(schemas.DelegationDetail_StatusReason, *v.StatusReason)
 	}
 	if v.Tags != nil {
 		serializeTagMap(s, schemas.DelegationDetail_Tags, v.Tags)
@@ -1210,9 +1171,6 @@ func (v *DelegationDetail) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.DelegationDetail_ExpiresAt:
 			v.ExpiresAt = new(time.Time)
 			return d.ReadTime(schemas.DelegationDetail_ExpiresAt, v.ExpiresAt)
-		case schemas.DelegationDetail_Message:
-			v.Message = new(string)
-			return d.ReadString(schemas.DelegationDetail_Message, v.Message)
 		case schemas.DelegationDetail_PackageArn:
 			v.PackageArn = new(string)
 			return d.ReadString(schemas.DelegationDetail_PackageArn, v.PackageArn)
@@ -1238,9 +1196,6 @@ func (v *DelegationDetail) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.Status = DelegationStatus(ev)
 			return nil
-		case schemas.DelegationDetail_StatusReason:
-			v.StatusReason = new(string)
-			return d.ReadString(schemas.DelegationDetail_StatusReason, v.StatusReason)
 		case schemas.DelegationDetail_Tags:
 			return deserializeTagMap(d, schemas.DelegationDetail_Tags, &v.Tags)
 		case schemas.DelegationDetail_Target:
@@ -1354,8 +1309,9 @@ type DelegationSummary struct {
 	// The date and time when the delegation was accepted.
 	AcceptedAt *time.Time
 
-	// A description of the delegation, set by the service provider and shown to the
-	// customer. It cannot be changed after creation.
+	// A description of the delegation, set by the service provider. It is returned
+	// only to the service provider that created the delegation and cannot be changed
+	// after creation.
 	Description *string
 
 	// The status of the delegation's most recent renewal. Status remains ACCEPTED
@@ -1364,10 +1320,6 @@ type DelegationSummary struct {
 
 	// The date and time when the delegation was revoked.
 	RevokedAt *time.Time
-
-	// The reason most recently given when the delegation was rejected or revoked, or
-	// when a renewal was rejected.
-	StatusReason *string
 
 	// The tags attached to the delegation. This member is returned only to the
 	// service provider that created the delegation.
@@ -1414,9 +1366,6 @@ func (v *DelegationSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.Status != "" {
 		s.WriteString(schemas.DelegationSummary_Status, string(v.Status))
-	}
-	if v.StatusReason != nil {
-		s.WriteString(schemas.DelegationSummary_StatusReason, *v.StatusReason)
 	}
 	if v.Tags != nil {
 		serializeTagMap(s, schemas.DelegationSummary_Tags, v.Tags)
@@ -1469,9 +1418,6 @@ func (v *DelegationSummary) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.Status = DelegationStatus(ev)
 			return nil
-		case schemas.DelegationSummary_StatusReason:
-			v.StatusReason = new(string)
-			return d.ReadString(schemas.DelegationSummary_StatusReason, v.StatusReason)
 		case schemas.DelegationSummary_Tags:
 			return deserializeTagMap(d, schemas.DelegationSummary_Tags, &v.Tags)
 		case schemas.DelegationSummary_TargetAccountId:
@@ -1604,20 +1550,12 @@ type DelegationTransition struct {
 	// The date and time when the delegation was accepted.
 	AcceptedAt *time.Time
 
-	// A description of the delegation, set by the service provider and shown to the
-	// customer. It cannot be changed after creation.
-	Description *string
-
 	// The status of the delegation's most recent renewal. Status remains ACCEPTED
 	// throughout a renewal.
 	RenewalStatus RenewalStatus
 
 	// The date and time when the delegation was revoked.
 	RevokedAt *time.Time
-
-	// The reason most recently given when the delegation was rejected or revoked, or
-	// when a renewal was rejected.
-	StatusReason *string
 
 	noSmithyDocumentSerde
 }
@@ -1641,9 +1579,6 @@ func (v *DelegationTransition) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DelegationArn != nil {
 		s.WriteString(schemas.DelegationTransition_DelegationArn, *v.DelegationArn)
 	}
-	if v.Description != nil {
-		s.WriteString(schemas.DelegationTransition_Description, *v.Description)
-	}
 	if v.ExpiresAt != nil {
 		s.WriteTime(schemas.DelegationTransition_ExpiresAt, *v.ExpiresAt)
 	}
@@ -1658,9 +1593,6 @@ func (v *DelegationTransition) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.Status != "" {
 		s.WriteString(schemas.DelegationTransition_Status, string(v.Status))
-	}
-	if v.StatusReason != nil {
-		s.WriteString(schemas.DelegationTransition_StatusReason, *v.StatusReason)
 	}
 	if v.Target != nil {
 		serializeDelegationTarget(s, schemas.DelegationTransition_Target, v.Target)
@@ -1686,9 +1618,6 @@ func (v *DelegationTransition) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.DelegationTransition_DelegationArn:
 			v.DelegationArn = new(string)
 			return d.ReadString(schemas.DelegationTransition_DelegationArn, v.DelegationArn)
-		case schemas.DelegationTransition_Description:
-			v.Description = new(string)
-			return d.ReadString(schemas.DelegationTransition_Description, v.Description)
 		case schemas.DelegationTransition_ExpiresAt:
 			v.ExpiresAt = new(time.Time)
 			return d.ReadTime(schemas.DelegationTransition_ExpiresAt, v.ExpiresAt)
@@ -1712,9 +1641,6 @@ func (v *DelegationTransition) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.Status = DelegationStatus(ev)
 			return nil
-		case schemas.DelegationTransition_StatusReason:
-			v.StatusReason = new(string)
-			return d.ReadString(schemas.DelegationTransition_StatusReason, v.StatusReason)
 		case schemas.DelegationTransition_Target:
 			return deserializeDelegationTarget(d, schemas.DelegationTransition_Target, &v.Target)
 		case schemas.DelegationTransition_TargetAccountId:

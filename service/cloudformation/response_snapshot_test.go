@@ -4152,6 +4152,7 @@ func TestCheckResponseSnapshot_ListStacks(t *testing.T) {
 						OperationId:   ptr.String("__OperationId__"),
 					},
 				},
+				AliasName: ptr.String("__AliasName__"),
 			},
 			{
 				StackId:             ptr.String("__StackId__"),
@@ -4178,6 +4179,7 @@ func TestCheckResponseSnapshot_ListStacks(t *testing.T) {
 						OperationId:   ptr.String("__OperationId__"),
 					},
 				},
+				AliasName: ptr.String("__AliasName__"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),

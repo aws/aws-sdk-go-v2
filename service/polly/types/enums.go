@@ -493,6 +493,14 @@ const (
 	VoiceIdLeo       VoiceId = "Leo"
 	VoiceIdNate      VoiceId = "Nate"
 	VoiceIdTina      VoiceId = "Tina"
+	VoiceIdGergely   VoiceId = "Gergely"
+	VoiceIdKieran    VoiceId = "Kieran"
+	VoiceIdLubomir   VoiceId = "Lubomir"
+	VoiceIdMaitane   VoiceId = "Maitane"
+	VoiceIdNick      VoiceId = "Nick"
+	VoiceIdSadie     VoiceId = "Sadie"
+	VoiceIdSpencer   VoiceId = "Spencer"
+	VoiceIdTereixa   VoiceId = "Tereixa"
 )
 
 // Values returns all known values for VoiceId. Note that this can be expanded in
@@ -617,6 +625,14 @@ func (VoiceId) Values() []VoiceId {
 		"Leo",
 		"Nate",
 		"Tina",
+		"Gergely",
+		"Kieran",
+		"Lubomir",
+		"Maitane",
+		"Nick",
+		"Sadie",
+		"Spencer",
+		"Tereixa",
 	}
 }
 

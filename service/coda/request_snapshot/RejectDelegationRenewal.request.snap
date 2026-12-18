@@ -3,4 +3,4 @@ POST /
 Content-Type: application/x-amz-json-1.0
 X-Amz-Target: CODA_20261007.RejectDelegationRenewal
 
-{"ClientToken":"__ClientToken__","DelegationArn":"__DelegationArn__","StatusReason":"__StatusReason__"}
+{"ClientToken":"__ClientToken__","DelegationArn":"__DelegationArn__"}

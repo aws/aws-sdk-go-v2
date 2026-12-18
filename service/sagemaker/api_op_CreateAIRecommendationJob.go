@@ -67,7 +67,7 @@ type CreateAIRecommendationJobInput struct {
 	PerformanceTarget *types.AIRecommendationPerformanceTarget
 
 	// The Amazon Resource Name (ARN) of an IAM role that enables Amazon SageMaker AI
-	// to perform tasks on your behalf.
+	// to perform tasks on your behalf. You must use a role in your account.
 	//
 	// This member is required.
 	RoleArn *string
@@ -82,7 +82,8 @@ type CreateAIRecommendationJobInput struct {
 	// The compute resource specification for the recommendation job. You can specify
 	// up to 3 instance types to consider, and optionally provide capacity reservation
 	// configuration. Use ResourceLimits to cap the accelerator devices that a
-	// recommended deployment can use on each instance type.
+	// recommended deployment can use on each instance type. To run the job on a
+	// SageMaker HyperPod cluster, use ClusterConfig .
 	ComputeSpec *types.AIRecommendationComputeSpec
 
 	// The inference framework configuration. Specify the framework (such as LMI or

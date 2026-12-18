@@ -42,9 +42,6 @@ type RejectDelegationInput struct {
 	// of the request.
 	ClientToken *string
 
-	// The reason for rejecting the delegation.
-	StatusReason *string
-
 	noSmithyDocumentSerde
 }
 
@@ -60,9 +57,6 @@ func (v *RejectDelegationInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.DelegationArn != nil {
 		s.WriteString(schemas.RejectDelegationInput_DelegationArn, *v.DelegationArn)
-	}
-	if v.StatusReason != nil {
-		s.WriteString(schemas.RejectDelegationInput_StatusReason, *v.StatusReason)
 	}
 }
 

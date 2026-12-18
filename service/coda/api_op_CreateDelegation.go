@@ -73,11 +73,9 @@ type CreateDelegationInput struct {
 	// of the request.
 	ClientToken *string
 
-	// A description of the delegation, shown to the customer.
+	// A description of the delegation. It is returned only to you, the service
+	// provider that created the delegation, and cannot be changed after creation.
 	Description *string
-
-	// A message delivered to the customer with the offer.
-	Message *string
 
 	// The tags to apply to the IAM roles provisioned in linked accounts. Tag keys
 	// cannot begin with aws: or coda: .
@@ -114,9 +112,6 @@ func (v *CreateDelegationInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.ExpiresAt != nil {
 		s.WriteTime(schemas.CreateDelegationInput_ExpiresAt, *v.ExpiresAt)
-	}
-	if v.Message != nil {
-		s.WriteString(schemas.CreateDelegationInput_Message, *v.Message)
 	}
 	if v.PackageArn != nil {
 		s.WriteString(schemas.CreateDelegationInput_PackageArn, *v.PackageArn)

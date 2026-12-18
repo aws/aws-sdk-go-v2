@@ -1,0 +1,8 @@
+{
+    "id": "260f9582-cce6-46e5-afea-cf69857a3e39",
+    "type": "feature",
+    "description": "Adds ClusterConfig to ComputeSpec in CreateAIRecommendationJob, so recommendations can be benchmarked on an existing SageMaker HyperPod cluster.",
+    "modules": [
+        "service/sagemaker"
+    ]
+}

@@ -41,9 +41,6 @@ type RejectDelegationRenewalInput struct {
 	// of the request.
 	ClientToken *string
 
-	// The reason for rejecting the renewal.
-	StatusReason *string
-
 	noSmithyDocumentSerde
 }
 
@@ -59,9 +56,6 @@ func (v *RejectDelegationRenewalInput) SerializeMembers(s smithy.ShapeSerializer
 	}
 	if v.DelegationArn != nil {
 		s.WriteString(schemas.RejectDelegationRenewalInput_DelegationArn, *v.DelegationArn)
-	}
-	if v.StatusReason != nil {
-		s.WriteString(schemas.RejectDelegationRenewalInput_StatusReason, *v.StatusReason)
 	}
 }
 

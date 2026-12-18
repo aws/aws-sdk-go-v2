@@ -114,8 +114,6 @@ func TestCheckResponseSnapshot_AcceptDelegation(t *testing.T) {
 			PackageArn:      ptr.String("__PackageArn__"),
 			TargetAccountId: ptr.String("__TargetAccountId__"),
 			Status:          types.DelegationStatus("REQUESTED"),
-			StatusReason:    ptr.String("__StatusReason__"),
-			Description:     ptr.String("__Description__"),
 			ExpiresAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			AcceptedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			RevokedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -192,8 +190,6 @@ func TestCheckResponseSnapshot_AcceptDelegationRenewal(t *testing.T) {
 			PackageArn:      ptr.String("__PackageArn__"),
 			TargetAccountId: ptr.String("__TargetAccountId__"),
 			Status:          types.DelegationStatus("REQUESTED"),
-			StatusReason:    ptr.String("__StatusReason__"),
-			Description:     ptr.String("__Description__"),
 			ExpiresAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			AcceptedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			RevokedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -259,8 +255,6 @@ func TestCheckResponseSnapshot_CancelDelegation(t *testing.T) {
 			PackageArn:            ptr.String("__PackageArn__"),
 			TargetAccountId:       ptr.String("__TargetAccountId__"),
 			Status:                types.DelegationStatus("REQUESTED"),
-			StatusReason:          ptr.String("__StatusReason__"),
-			Description:           ptr.String("__Description__"),
 			ExpiresAt:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			AcceptedAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			RevokedAt:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -272,8 +266,8 @@ func TestCheckResponseSnapshot_CancelDelegation(t *testing.T) {
 			Target: &types.DelegationTargetMemberAccount{
 				Value: "__DelegationTargetMemberAccount__",
 			},
-			TargetName: ptr.String("__TargetName__"),
-			Message:    ptr.String("__Message__"),
+			Description: ptr.String("__Description__"),
+			TargetName:  ptr.String("__TargetName__"),
 			Tags: map[string]string{
 				"key0": "__Value__",
 			},
@@ -434,8 +428,6 @@ func TestCheckResponseSnapshot_CreateDelegation(t *testing.T) {
 			PackageArn:            ptr.String("__PackageArn__"),
 			TargetAccountId:       ptr.String("__TargetAccountId__"),
 			Status:                types.DelegationStatus("REQUESTED"),
-			StatusReason:          ptr.String("__StatusReason__"),
-			Description:           ptr.String("__Description__"),
 			ExpiresAt:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			AcceptedAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			RevokedAt:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -447,8 +439,8 @@ func TestCheckResponseSnapshot_CreateDelegation(t *testing.T) {
 			Target: &types.DelegationTargetMemberAccount{
 				Value: "__DelegationTargetMemberAccount__",
 			},
-			TargetName: ptr.String("__TargetName__"),
-			Message:    ptr.String("__Message__"),
+			Description: ptr.String("__Description__"),
+			TargetName:  ptr.String("__TargetName__"),
 			Tags: map[string]string{
 				"key0": "__Value__",
 			},
@@ -478,7 +470,6 @@ func TestCheckResponseSnapshot_CreateDelegation(t *testing.T) {
 		},
 		TargetName:  ptr.String("__TargetName__"),
 		ExpiresAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-		Message:     ptr.String("__Message__"),
 		Description: ptr.String("__Description__"),
 		CapabilityParameters: []types.DelegationCapabilityParameter{
 			{
@@ -532,8 +523,6 @@ func TestCheckResponseSnapshot_CreateDelegationRenewal(t *testing.T) {
 			PackageArn:            ptr.String("__PackageArn__"),
 			TargetAccountId:       ptr.String("__TargetAccountId__"),
 			Status:                types.DelegationStatus("REQUESTED"),
-			StatusReason:          ptr.String("__StatusReason__"),
-			Description:           ptr.String("__Description__"),
 			ExpiresAt:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			AcceptedAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			RevokedAt:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -545,8 +534,8 @@ func TestCheckResponseSnapshot_CreateDelegationRenewal(t *testing.T) {
 			Target: &types.DelegationTargetMemberAccount{
 				Value: "__DelegationTargetMemberAccount__",
 			},
-			TargetName: ptr.String("__TargetName__"),
-			Message:    ptr.String("__Message__"),
+			Description: ptr.String("__Description__"),
+			TargetName:  ptr.String("__TargetName__"),
 			Tags: map[string]string{
 				"key0": "__Value__",
 			},
@@ -571,7 +560,6 @@ func TestCheckResponseSnapshot_CreateDelegationRenewal(t *testing.T) {
 		ClientToken:       ptr.String("__ClientToken__"),
 		DelegationArn:     ptr.String("__DelegationArn__"),
 		ProposedExpiresAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-		Message:           ptr.String("__Message__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -836,7 +824,6 @@ func TestCheckResponseSnapshot_GetCapabilityGrant(t *testing.T) {
 			LinkedAccountArn:   ptr.String("__LinkedAccountArn__"),
 			Type:               types.GrantType("DELEGATION_AND_ACCESS"),
 			Status:             types.GrantStatus("ACTIVE"),
-			ExpiresAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			CreatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			UpdatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			RoleArn:            ptr.String("__RoleArn__"),
@@ -881,8 +868,6 @@ func TestCheckResponseSnapshot_GetDelegation(t *testing.T) {
 			PackageArn:            ptr.String("__PackageArn__"),
 			TargetAccountId:       ptr.String("__TargetAccountId__"),
 			Status:                types.DelegationStatus("REQUESTED"),
-			StatusReason:          ptr.String("__StatusReason__"),
-			Description:           ptr.String("__Description__"),
 			ExpiresAt:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			AcceptedAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			RevokedAt:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -894,8 +879,8 @@ func TestCheckResponseSnapshot_GetDelegation(t *testing.T) {
 			Target: &types.DelegationTargetMemberAccount{
 				Value: "__DelegationTargetMemberAccount__",
 			},
-			TargetName: ptr.String("__TargetName__"),
-			Message:    ptr.String("__Message__"),
+			Description: ptr.String("__Description__"),
+			TargetName:  ptr.String("__TargetName__"),
 			Tags: map[string]string{
 				"key0": "__Value__",
 			},
@@ -1217,7 +1202,6 @@ func TestCheckResponseSnapshot_ListCapabilityGrants(t *testing.T) {
 				LinkedAccountArn:   ptr.String("__LinkedAccountArn__"),
 				Type:               types.GrantType("DELEGATION_AND_ACCESS"),
 				Status:             types.GrantStatus("ACTIVE"),
-				ExpiresAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				CreatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				UpdatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
@@ -1228,7 +1212,6 @@ func TestCheckResponseSnapshot_ListCapabilityGrants(t *testing.T) {
 				LinkedAccountArn:   ptr.String("__LinkedAccountArn__"),
 				Type:               types.GrantType("DELEGATION_AND_ACCESS"),
 				Status:             types.GrantStatus("ACTIVE"),
-				ExpiresAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				CreatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				UpdatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
@@ -1323,14 +1306,13 @@ func TestCheckResponseSnapshot_ListDelegations(t *testing.T) {
 				PackageArn:      ptr.String("__PackageArn__"),
 				TargetAccountId: ptr.String("__TargetAccountId__"),
 				Status:          types.DelegationStatus("REQUESTED"),
-				StatusReason:    ptr.String("__StatusReason__"),
-				Description:     ptr.String("__Description__"),
 				ExpiresAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				AcceptedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				RevokedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				CreatedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				UpdatedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				RenewalStatus:   types.RenewalStatus("PENDING_RENEWAL"),
+				Description:     ptr.String("__Description__"),
 				TargetName:      ptr.String("__TargetName__"),
 				Tags: map[string]string{
 					"key0": "__Value__",
@@ -1341,14 +1323,13 @@ func TestCheckResponseSnapshot_ListDelegations(t *testing.T) {
 				PackageArn:      ptr.String("__PackageArn__"),
 				TargetAccountId: ptr.String("__TargetAccountId__"),
 				Status:          types.DelegationStatus("REQUESTED"),
-				StatusReason:    ptr.String("__StatusReason__"),
-				Description:     ptr.String("__Description__"),
 				ExpiresAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				AcceptedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				RevokedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				CreatedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				UpdatedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				RenewalStatus:   types.RenewalStatus("PENDING_RENEWAL"),
+				Description:     ptr.String("__Description__"),
 				TargetName:      ptr.String("__TargetName__"),
 				Tags: map[string]string{
 					"key0": "__Value__",
@@ -1570,8 +1551,6 @@ func TestCheckResponseSnapshot_RejectDelegation(t *testing.T) {
 			PackageArn:      ptr.String("__PackageArn__"),
 			TargetAccountId: ptr.String("__TargetAccountId__"),
 			Status:          types.DelegationStatus("REQUESTED"),
-			StatusReason:    ptr.String("__StatusReason__"),
-			Description:     ptr.String("__Description__"),
 			ExpiresAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			AcceptedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			RevokedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -1598,7 +1577,6 @@ func TestCheckResponseSnapshot_RejectDelegation(t *testing.T) {
 	got, err := svc.RejectDelegation(context.Background(), &RejectDelegationInput{
 		ClientToken:   ptr.String("__ClientToken__"),
 		DelegationArn: ptr.String("__DelegationArn__"),
-		StatusReason:  ptr.String("__StatusReason__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -1615,8 +1593,6 @@ func TestCheckResponseSnapshot_RejectDelegationRenewal(t *testing.T) {
 			PackageArn:      ptr.String("__PackageArn__"),
 			TargetAccountId: ptr.String("__TargetAccountId__"),
 			Status:          types.DelegationStatus("REQUESTED"),
-			StatusReason:    ptr.String("__StatusReason__"),
-			Description:     ptr.String("__Description__"),
 			ExpiresAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			AcceptedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			RevokedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -1643,7 +1619,6 @@ func TestCheckResponseSnapshot_RejectDelegationRenewal(t *testing.T) {
 	got, err := svc.RejectDelegationRenewal(context.Background(), &RejectDelegationRenewalInput{
 		ClientToken:   ptr.String("__ClientToken__"),
 		DelegationArn: ptr.String("__DelegationArn__"),
-		StatusReason:  ptr.String("__StatusReason__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -1660,8 +1635,6 @@ func TestCheckResponseSnapshot_RevokeDelegation(t *testing.T) {
 			PackageArn:      ptr.String("__PackageArn__"),
 			TargetAccountId: ptr.String("__TargetAccountId__"),
 			Status:          types.DelegationStatus("REQUESTED"),
-			StatusReason:    ptr.String("__StatusReason__"),
-			Description:     ptr.String("__Description__"),
 			ExpiresAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			AcceptedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			RevokedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -1688,7 +1661,6 @@ func TestCheckResponseSnapshot_RevokeDelegation(t *testing.T) {
 	got, err := svc.RevokeDelegation(context.Background(), &RevokeDelegationInput{
 		ClientToken:   ptr.String("__ClientToken__"),
 		DelegationArn: ptr.String("__DelegationArn__"),
-		StatusReason:  ptr.String("__StatusReason__"),
 	})
 	if err != nil {
 		t.Fatal(err)
