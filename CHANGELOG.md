@@ -1,3 +1,15 @@
+# Release (2026-12-18)
+
+## Module Highlights
+* `github.com/aws/aws-sdk-go-v2/service/cloudformation`: [v1.90.0](service/cloudformation/CHANGELOG.md#v1900-2026-12-18)
+  * **Feature**: AWS CloudFormation ListStacks now returns AliasName in each StackSummary, so you can identify the alias associated with each stack directly from the list results.
+* `github.com/aws/aws-sdk-go-v2/service/coda`: [v1.1.0](service/coda/CHANGELOG.md#v110-2026-12-18)
+  * **Feature**: This release removes the optional Message and StatusReason members from AWS IAM CODA delegation operations and responses. It also removes ExpiresAt from capability grant responses. Use the delegation's ExpiresAt instead.
+* `github.com/aws/aws-sdk-go-v2/service/polly`: [v1.72.0](service/polly/CHANGELOG.md#v1720-2026-12-18)
+  * **Feature**: Added support for the new voices - Gergely (hu-HU), Kieran (en-GB), Lubomir (sk-SK), Maitane (eu-ES), Nick (en-GB), Sadie (en-GB), Spencer (en-GB) and Tereixa (gl-ES). They are available as a Generative voices only.
+* `github.com/aws/aws-sdk-go-v2/service/sagemaker`: [v1.301.0](service/sagemaker/CHANGELOG.md#v13010-2026-12-18)
+  * **Feature**: Adds ClusterConfig to ComputeSpec in CreateAIRecommendationJob, so recommendations can be benchmarked on an existing SageMaker HyperPod cluster.
+
 # Release (2026-12-17)
 
 ## General Highlights

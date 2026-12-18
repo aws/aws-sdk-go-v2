@@ -1,3 +1,7 @@
+# v1.72.0 (2026-12-18)
+
+* **Feature**: Added support for the new voices - Gergely (hu-HU), Kieran (en-GB), Lubomir (sk-SK), Maitane (eu-ES), Nick (en-GB), Sadie (en-GB), Spencer (en-GB) and Tereixa (gl-ES). They are available as a Generative voices only.
+
 # v1.71.2 (2026-12-17)
 
 * **Dependency Update**: Bump minimum Go version to 1.25.

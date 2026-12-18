@@ -1,3 +1,7 @@
+# v1.1.0 (2026-12-18)
+
+* **Feature**: This release removes the optional Message and StatusReason members from AWS IAM CODA delegation operations and responses. It also removes ExpiresAt from capability grant responses. Use the delegation's ExpiresAt instead.
+
 # v1.0.1 (2026-12-17)
 
 * **Dependency Update**: Bump minimum Go version to 1.25.
