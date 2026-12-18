@@ -33,6 +33,38 @@
                 }
             ],
             "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to accept a delegation that targets your account or organization",
+                    "resources": {
+                        "required": {
+                            "delegation": {}
+                        }
+                    },
+                    "requiredActions": [
+                        "cloudformation:ActivateOrganizationsAccess",
+                        "cloudformation:CreateStack",
+                        "cloudformation:CreateStackInstances",
+                        "cloudformation:CreateStackSet",
+                        "cloudformation:DescribeOrganizationsAccess",
+                        "cloudformation:DescribeStackSetOperation",
+                        "cloudformation:DescribeStacks",
+                        "cloudformation:GetTemplate",
+                        "cloudformation:GetTemplateSummary",
+                        "cloudformation:ListStackSetOperationResults",
+                        "cloudformation:TagResource",
+                        "iam:AttachRolePolicy",
+                        "iam:CreateRole",
+                        "iam:CreateServiceLinkedRole",
+                        "iam:GetRole",
+                        "iam:GetRolePolicy",
+                        "iam:PutRolePolicy",
+                        "iam:TagRole",
+                        "iam:UntagRole",
+                        "organizations:EnableAWSServiceAccess",
+                        "organizations:ListAccountsForParent",
+                        "organizations:ListRoots"
+                    ]
+                },
                 "smithy.api#documentation": "<p>Accepts a delegation that was offered to your account or organization. Only the customer that the delegation targets can call this operation, and only while the delegation is <code>REQUESTED</code>. If the delegation is already <code>ACCEPTED</code>, the operation returns it unchanged. For any other status, the operation fails with <code>ConflictException</code>.</p> <p>You must have permission to create and view CloudFormation stacks and stack sets and to create the IAM CODA service-linked role in the target account. For an organization or OU target, you must call from the organization's management account and have permission to view the organization, list the accounts in each OU, and activate trusted access for CloudFormation StackSets, which this operation activates if it is not active. If provisioning cannot start, the operation fails with <code>ValidationException</code> or <code>ConflictException</code>. If acceptance would exceed the service provider's quota for active delegations, the operation fails with <code>ServiceQuotaExceededException</code>. In all cases, the delegation remains <code>REQUESTED</code>.</p> <p>After acceptance, IAM CODA creates a capability grant for each capability in the delegated package in each account that the delegation covers, and associates the grants with the delegation's default access group.</p>",
                 "smithy.api#idempotent": {}
             }
@@ -50,6 +82,7 @@
                 "DelegationArn": {
                     "target": "com.amazonaws.coda#DelegationArn",
                     "traits": {
+                        "aws.api#data": "permissions",
                         "smithy.api#documentation": "<p>The ARN of the delegation to accept.</p>",
                         "smithy.api#required": {}
                     }
@@ -57,7 +90,7 @@
                 "Acknowledgments": {
                     "target": "com.amazonaws.coda#DelegationAcknowledgmentList",
                     "traits": {
-                        "smithy.api#documentation": "<p>The acknowledgments that you make when accepting the delegation. The list must contain <code>POLICY_AND_SCOPE_REVIEWED</code>; otherwise, the request fails. By providing this value, you confirm that you have reviewed the request description and the underlying policies, and that you understand the scope of access being granted. You understand that you are responsible for all actions taken by the delegated party using credentials issued under this delegation.</p>",
+                        "smithy.api#documentation": "<p>The acknowledgments that you make when accepting the delegation. The list must contain <code>POLICY_AND_SCOPE_REVIEWED</code>; otherwise, the request fails. By providing this value, you confirm that you have reviewed the delegation and the underlying policies, and that you understand the scope of access being granted. You understand that you are responsible for all actions taken by the delegated party using credentials issued under this delegation.</p>",
                         "smithy.api#required": {}
                     }
                 },
@@ -116,6 +149,14 @@
                 }
             ],
             "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to accept the renewal of a delegation that targets your account or organization",
+                    "resources": {
+                        "required": {
+                            "delegation": {}
+                        }
+                    }
+                },
                 "smithy.api#documentation": "<p>Accepts a pending renewal and changes the delegation's expiration to its <code>ProposedExpiresAt</code> value. Only the customer that the delegation targets can call this operation, and only while the delegation is <code>ACCEPTED</code>, has not expired, and has a pending renewal. Otherwise, the operation fails with <code>ConflictException</code>.</p>",
                 "smithy.api#idempotent": {}
             }
@@ -133,6 +174,7 @@
                 "DelegationArn": {
                     "target": "com.amazonaws.coda#DelegationArn",
                     "traits": {
+                        "aws.api#data": "permissions",
                         "smithy.api#documentation": "<p>The ARN of the delegation whose pending renewal to accept.</p>",
                         "smithy.api#required": {}
                     }
@@ -341,6 +383,14 @@
                 }
             ],
             "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to add a capability grant to an access group",
+                    "resources": {
+                        "required": {
+                            "access-group": {}
+                        }
+                    }
+                },
                 "smithy.api#documentation": "<p>Associates a capability grant with an access group. The capability grant must be <code>ACTIVE</code>.</p>",
                 "smithy.api#idempotent": {}
             }
@@ -358,6 +408,7 @@
                 "AccessGroupArn": {
                     "target": "com.amazonaws.coda#AccessGroupArn",
                     "traits": {
+                        "aws.api#data": "permissions",
                         "smithy.api#documentation": "<p>The ARN of the access group to associate the capability grant with.</p>",
                         "smithy.api#required": {}
                     }
@@ -510,6 +561,26 @@
                 "aws.endpoints#standardPartitionalEndpoints": {
                     "endpointPatternType": "aws_recommended"
                 },
+                "aws.iam#defineConditionKeys": {
+                    "aws:RequestTag/${TagKey}": {
+                        "type": "String",
+                        "documentation": "Filters access by the tags that are passed in the request"
+                    },
+                    "aws:ResourceTag/${TagKey}": {
+                        "type": "String",
+                        "documentation": "Filters access by the tags associated with the resource"
+                    },
+                    "aws:TagKeys": {
+                        "type": "ArrayOfString",
+                        "documentation": "Filters access by the tag keys that are passed in the request"
+                    }
+                },
+                "aws.iam#supportedPrincipalTypes": [
+                    "Root",
+                    "IAMUser",
+                    "IAMRole",
+                    "FederatedUser"
+                ],
                 "aws.protocols#awsJson1_0": {},
                 "smithy.api#auth": [
                     "aws.auth#sigv4"
@@ -1103,6 +1174,14 @@
                 }
             ],
             "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to cancel a delegation that you offered before it is accepted",
+                    "resources": {
+                        "required": {
+                            "delegation": {}
+                        }
+                    }
+                },
                 "smithy.api#documentation": "<p>Cancels a delegation that you offered. Only the service provider that created the delegation can call this operation, and only while the delegation is <code>REQUESTED</code>. If the delegation is already <code>CANCELLED</code>, the operation returns it unchanged. For any other status, the operation fails with <code>ConflictException</code>.</p>",
                 "smithy.api#idempotent": {}
             }
@@ -1120,6 +1199,7 @@
                 "DelegationArn": {
                     "target": "com.amazonaws.coda#DelegationArn",
                     "traits": {
+                        "aws.api#data": "permissions",
                         "smithy.api#documentation": "<p>The ARN of the delegation to cancel.</p>",
                         "smithy.api#required": {}
                     }
@@ -1310,13 +1390,6 @@
                         "smithy.api#required": {}
                     }
                 },
-                "ExpiresAt": {
-                    "target": "com.amazonaws.coda#Timestamp",
-                    "traits": {
-                        "smithy.api#documentation": "<p>The delegation's expiration date and time when the grant was created. A renewal does not update this value; for the current expiration, see the delegation's <code>ExpiresAt</code>.</p>",
-                        "smithy.api#required": {}
-                    }
-                },
                 "CreatedAt": {
                     "target": "com.amazonaws.coda#Timestamp",
                     "traits": {
@@ -1396,13 +1469,6 @@
                     "target": "com.amazonaws.coda#GrantStatus",
                     "traits": {
                         "smithy.api#documentation": "<p>The status of the grant.</p>",
-                        "smithy.api#required": {}
-                    }
-                },
-                "ExpiresAt": {
-                    "target": "com.amazonaws.coda#Timestamp",
-                    "traits": {
-                        "smithy.api#documentation": "<p>The delegation's expiration date and time when the grant was created. A renewal does not update this value; for the current expiration, see the delegation's <code>ExpiresAt</code>.</p>",
                         "smithy.api#required": {}
                     }
                 },
@@ -1710,6 +1776,24 @@
                 }
             ],
             "traits": {
+                "aws.iam#conditionKeys": [
+                    "aws:RequestTag/${TagKey}",
+                    "aws:TagKeys"
+                ],
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to create an access group. Requires coda:TagResource when tags are specified",
+                    "resources": {
+                        "required": {
+                            "access-group": {}
+                        }
+                    },
+                    "createsResources": [
+                        "access-group"
+                    ],
+                    "requiredActions": [
+                        "coda:TagResource"
+                    ]
+                },
                 "smithy.api#documentation": "<p>Creates an access group. The default resource policy of the access group allows principals in your account to call the IssueGrantContext operation of IAM CODA Access if their identity-based policies also allow it.</p>"
             }
         },
@@ -1791,6 +1875,24 @@
                 }
             ],
             "traits": {
+                "aws.iam#conditionKeys": [
+                    "aws:RequestTag/${TagKey}",
+                    "aws:TagKeys"
+                ],
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to create a capability. Requires coda:TagResource when tags are specified",
+                    "resources": {
+                        "required": {
+                            "capability": {}
+                        }
+                    },
+                    "createsResources": [
+                        "capability"
+                    ],
+                    "requiredActions": [
+                        "coda:TagResource"
+                    ]
+                },
                 "smithy.api#documentation": "<p>Creates a capability: a permission template that you can bundle in a package and delegate. If the request would exceed your quota for capabilities, the operation fails with <code>ServiceQuotaExceededException</code>.</p>"
             }
         },
@@ -1821,7 +1923,7 @@
                 "Description": {
                     "target": "com.amazonaws.coda#Description",
                     "traits": {
-                        "smithy.api#documentation": "<p>A description of the capability, shown to the customer in each delegation that includes the capability.</p>"
+                        "smithy.api#documentation": "<p>A description of the capability. In a delegation that includes the capability, it is returned only to the service provider that created the delegation.</p>"
                     }
                 },
                 "DefaultRoleName": {
@@ -1906,6 +2008,24 @@
                 }
             ],
             "traits": {
+                "aws.iam#conditionKeys": [
+                    "aws:RequestTag/${TagKey}",
+                    "aws:TagKeys"
+                ],
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to create a delegation that offers a package to a customer account or organization. Requires coda:TagResource when tags are specified",
+                    "resources": {
+                        "required": {
+                            "delegation": {}
+                        }
+                    },
+                    "createsResources": [
+                        "delegation"
+                    ],
+                    "requiredActions": [
+                        "coda:TagResource"
+                    ]
+                },
                 "smithy.api#documentation": "<p>Offers a package of capabilities to a customer account, or to an organization or organizational units (OUs) in Organizations. Your account must have an eligible Amazon Web Services Support plan; otherwise, the operation fails with <code>AccessDeniedException</code>. The delegation starts in <code>REQUESTED</code> status. If the customer does not accept or reject it within 7 days, it moves to <code>REQUEST_EXPIRED</code>. If the request would exceed your quota for pending delegations, or for the rate of delegations offered to the same target account, the operation fails with <code>ServiceQuotaExceededException</code>.</p>"
             }
         },
@@ -1953,16 +2073,10 @@
                         "smithy.api#required": {}
                     }
                 },
-                "Message": {
-                    "target": "com.amazonaws.coda#DelegationMessage",
-                    "traits": {
-                        "smithy.api#documentation": "<p>A message delivered to the customer with the offer.</p>"
-                    }
-                },
                 "Description": {
                     "target": "com.amazonaws.coda#Description",
                     "traits": {
-                        "smithy.api#documentation": "<p>A description of the delegation, shown to the customer.</p>"
+                        "smithy.api#documentation": "<p>A description of the delegation. It is returned only to you, the service provider that created the delegation, and cannot be changed after creation.</p>"
                     }
                 },
                 "CapabilityParameters": {
@@ -2032,6 +2146,14 @@
                 }
             ],
             "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to request the renewal of a delegation that you offered",
+                    "resources": {
+                        "required": {
+                            "delegation": {}
+                        }
+                    }
+                },
                 "smithy.api#documentation": "<p>Proposes a new expiration date for a delegation. Only the service provider that created the delegation can call this operation, and only while the delegation is <code>ACCEPTED</code>, has not expired, and has no pending renewal. Otherwise, the operation fails with <code>ConflictException</code>. Your account must have an eligible Amazon Web Services Support plan; otherwise, the operation fails with <code>AccessDeniedException</code>.</p> <p>The customer responds with AcceptDelegationRenewal or RejectDelegationRenewal. While the renewal is pending, the delegation's <code>RenewalStatus</code> is <code>PENDING_RENEWAL</code> and its <code>Status</code> does not change. You cannot replace a pending renewal; propose a new one after the customer accepts or rejects it.</p>",
                 "smithy.api#idempotent": {}
             }
@@ -2049,6 +2171,7 @@
                 "DelegationArn": {
                     "target": "com.amazonaws.coda#DelegationArn",
                     "traits": {
+                        "aws.api#data": "permissions",
                         "smithy.api#documentation": "<p>The ARN of the delegation to renew.</p>",
                         "smithy.api#required": {}
                     }
@@ -2058,12 +2181,6 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The proposed expiration date and time. The value must be in the future, after the delegation's current <code>ExpiresAt</code>, and no later than 23:59:59 UTC (inclusive) on the date 3 calendar years after the UTC date of the request (February 28 for a request on February 29).</p>",
                         "smithy.api#required": {}
-                    }
-                },
-                "Message": {
-                    "target": "com.amazonaws.coda#DelegationMessage",
-                    "traits": {
-                        "smithy.api#documentation": "<p>A message delivered to the customer with the renewal proposal.</p>"
                     }
                 }
             },
@@ -2118,6 +2235,24 @@
                 }
             ],
             "traits": {
+                "aws.iam#conditionKeys": [
+                    "aws:RequestTag/${TagKey}",
+                    "aws:TagKeys"
+                ],
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to create a package. Requires coda:TagResource when tags are specified",
+                    "resources": {
+                        "required": {
+                            "package": {}
+                        }
+                    },
+                    "createsResources": [
+                        "package"
+                    ],
+                    "requiredActions": [
+                        "coda:TagResource"
+                    ]
+                },
                 "smithy.api#documentation": "<p>Creates a package bundling one or more capabilities.</p>"
             }
         },
@@ -2183,7 +2318,7 @@
                 "POLICY_AND_SCOPE_REVIEWED": {
                     "target": "smithy.api#Unit",
                     "traits": {
-                        "smithy.api#documentation": "The customer acknowledges that they have reviewed the delegation's description and IAM\nroles, including the underlying policies, understand the access that the delegation's\ncapability grants provide in the linked accounts, and are responsible for all actions taken\nunder the delegation using that access.",
+                        "smithy.api#documentation": "The customer acknowledges that they have reviewed the delegation and its IAM roles,\nincluding the underlying policies, understand the access that the delegation's capability\ngrants provide in the linked accounts, and are responsible for all actions taken under the\ndelegation using that access.",
                         "smithy.api#enumValue": "POLICY_AND_SCOPE_REVIEWED"
                     }
                 }
@@ -2236,7 +2371,7 @@
                 "Description": {
                     "target": "com.amazonaws.coda#Description",
                     "traits": {
-                        "smithy.api#documentation": "<p>A description of the capability, shown to the customer before acceptance.</p>"
+                        "smithy.api#documentation": "<p>A description of the capability as it was when the delegation was created. It is returned only to the service provider that created the delegation.</p>"
                     }
                 },
                 "GrantType": {
@@ -2271,7 +2406,7 @@
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>The permissions that a delegation provisions for one capability, shown to the customer before acceptance.</p>"
+                "smithy.api#documentation": "<p>The permissions that a delegation provisions for one capability.</p>"
             }
         },
         "com.amazonaws.coda#DelegationCapabilityList": {
@@ -2357,18 +2492,6 @@
                         "smithy.api#required": {}
                     }
                 },
-                "StatusReason": {
-                    "target": "com.amazonaws.coda#DelegationStatusReason",
-                    "traits": {
-                        "smithy.api#documentation": "<p>The reason most recently given when the delegation was rejected or revoked, or when a renewal was rejected.</p>"
-                    }
-                },
-                "Description": {
-                    "target": "com.amazonaws.coda#Description",
-                    "traits": {
-                        "smithy.api#documentation": "<p>A description of the delegation, set by the service provider and shown to the customer. It cannot be changed after creation.</p>"
-                    }
-                },
                 "ExpiresAt": {
                     "target": "com.amazonaws.coda#Timestamp",
                     "traits": {
@@ -2427,16 +2550,16 @@
                         "smithy.api#required": {}
                     }
                 },
+                "Description": {
+                    "target": "com.amazonaws.coda#Description",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A description of the delegation, set by the service provider. It is returned only to the service provider that created the delegation and cannot be changed after creation.</p>"
+                    }
+                },
                 "TargetName": {
                     "target": "com.amazonaws.coda#TargetName",
                     "traits": {
                         "smithy.api#documentation": "<p>A label that the service provider assigns to the delegation's target, such as the customer's name. It is returned only to the service provider that created the delegation and cannot be changed after creation.</p>"
-                    }
-                },
-                "Message": {
-                    "target": "com.amazonaws.coda#DelegationMessage",
-                    "traits": {
-                        "smithy.api#documentation": "<p>The message most recently delivered to the customer: from the original offer, or the latest renewal proposal.</p>"
                     }
                 },
                 "Tags": {
@@ -2482,17 +2605,6 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>The direction of a delegation listing: delegations that you offered, or delegations that target your account.</p>"
-            }
-        },
-        "com.amazonaws.coda#DelegationMessage": {
-            "type": "string",
-            "traits": {
-                "smithy.api#documentation": "<p>A message that the service provider delivers to the customer with a delegation. Tabs and line breaks are allowed; other control characters are not.</p>",
-                "smithy.api#length": {
-                    "max": 4096
-                },
-                "smithy.api#pattern": "^[^\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F-\\u009F]*$",
-                "smithy.api#sensitive": {}
             }
         },
         "com.amazonaws.coda#DelegationStatus": {
@@ -2593,17 +2705,6 @@
                 }
             }
         },
-        "com.amazonaws.coda#DelegationStatusReason": {
-            "type": "string",
-            "traits": {
-                "smithy.api#documentation": "<p>The reason that a party gives when it rejects or revokes a delegation or rejects a renewal. Tabs and line breaks are allowed; other control characters are not.</p>",
-                "smithy.api#length": {
-                    "max": 1024
-                },
-                "smithy.api#pattern": "^[^\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F-\\u009F]*$",
-                "smithy.api#sensitive": {}
-            }
-        },
         "com.amazonaws.coda#DelegationSummary": {
             "type": "structure",
             "members": {
@@ -2633,18 +2734,6 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The status of the delegation.</p>",
                         "smithy.api#required": {}
-                    }
-                },
-                "StatusReason": {
-                    "target": "com.amazonaws.coda#DelegationStatusReason",
-                    "traits": {
-                        "smithy.api#documentation": "<p>The reason most recently given when the delegation was rejected or revoked, or when a renewal was rejected.</p>"
-                    }
-                },
-                "Description": {
-                    "target": "com.amazonaws.coda#Description",
-                    "traits": {
-                        "smithy.api#documentation": "<p>A description of the delegation, set by the service provider and shown to the customer. It cannot be changed after creation.</p>"
                     }
                 },
                 "ExpiresAt": {
@@ -2684,6 +2773,12 @@
                     "target": "com.amazonaws.coda#RenewalStatus",
                     "traits": {
                         "smithy.api#documentation": "<p>The status of the delegation's most recent renewal. <code>Status</code> remains <code>ACCEPTED</code> throughout a renewal.</p>"
+                    }
+                },
+                "Description": {
+                    "target": "com.amazonaws.coda#Description",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A description of the delegation, set by the service provider. It is returned only to the service provider that created the delegation and cannot be changed after creation.</p>"
                     }
                 },
                 "TargetName": {
@@ -2769,18 +2864,6 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The status of the delegation.</p>",
                         "smithy.api#required": {}
-                    }
-                },
-                "StatusReason": {
-                    "target": "com.amazonaws.coda#DelegationStatusReason",
-                    "traits": {
-                        "smithy.api#documentation": "<p>The reason most recently given when the delegation was rejected or revoked, or when a renewal was rejected.</p>"
-                    }
-                },
-                "Description": {
-                    "target": "com.amazonaws.coda#Description",
-                    "traits": {
-                        "smithy.api#documentation": "<p>A description of the delegation, set by the service provider and shown to the customer. It cannot be changed after creation.</p>"
                     }
                 },
                 "ExpiresAt": {
@@ -2869,6 +2952,14 @@
                 }
             ],
             "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to delete an access group",
+                    "resources": {
+                        "required": {
+                            "access-group": {}
+                        }
+                    }
+                },
                 "smithy.api#documentation": "<p>Deletes the specified access group. If capability grants are associated with the access group, or a delegation in <code>REQUESTED</code>, <code>ACCEPTED</code>, or <code>SUSPENDED</code> status references it, the operation fails with <code>ConflictException</code>.</p>",
                 "smithy.api#idempotent": {}
             }
@@ -2931,6 +3022,14 @@
                 }
             ],
             "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to delete a capability",
+                    "resources": {
+                        "required": {
+                            "capability": {}
+                        }
+                    }
+                },
                 "smithy.api#documentation": "<p>Deletes the specified capability. If a package includes the capability, or a delegation in <code>REQUESTED</code>, <code>ACCEPTED</code>, or <code>SUSPENDED</code> status references it, the operation fails with <code>ConflictException</code>. You cannot delete an Amazon Web Services managed capability.</p>",
                 "smithy.api#idempotent": {}
             }
@@ -2993,6 +3092,14 @@
                 }
             ],
             "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to delete a package",
+                    "resources": {
+                        "required": {
+                            "package": {}
+                        }
+                    }
+                },
                 "smithy.api#documentation": "<p>Deletes the specified package. If a delegation in <code>REQUESTED</code>, <code>ACCEPTED</code>, or <code>SUSPENDED</code> status references it, the operation fails with <code>ConflictException</code>.</p>",
                 "smithy.api#idempotent": {}
             }
@@ -3065,6 +3172,14 @@
                 }
             ],
             "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to remove a capability grant from an access group",
+                    "resources": {
+                        "required": {
+                            "access-group": {}
+                        }
+                    }
+                },
                 "smithy.api#documentation": "<p>Disassociates a capability grant from an access group. If the capability grant is not associated with the access group, the operation fails with <code>ResourceNotFoundException</code>.</p>",
                 "smithy.api#idempotent": {}
             }
@@ -3082,6 +3197,7 @@
                 "AccessGroupArn": {
                     "target": "com.amazonaws.coda#AccessGroupArn",
                     "traits": {
+                        "aws.api#data": "permissions",
                         "smithy.api#documentation": "<p>The ARN of the access group to disassociate the capability grant from.</p>",
                         "smithy.api#required": {}
                     }
@@ -3174,6 +3290,14 @@
                 }
             ],
             "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to get the details of an access group",
+                    "resources": {
+                        "required": {
+                            "access-group": {}
+                        }
+                    }
+                },
                 "smithy.api#documentation": "<p>Returns the specified access group.</p>",
                 "smithy.api#readonly": {}
             }
@@ -3234,6 +3358,14 @@
                 }
             ],
             "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to get the resource policy of an access group",
+                    "resources": {
+                        "required": {
+                            "access-group": {}
+                        }
+                    }
+                },
                 "smithy.api#documentation": "<p>Returns the resource policy of the specified access group.</p>",
                 "smithy.api#readonly": {}
             }
@@ -3294,6 +3426,14 @@
                 }
             ],
             "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to get the details of a capability",
+                    "resources": {
+                        "required": {
+                            "capability": {}
+                        }
+                    }
+                },
                 "smithy.api#documentation": "<p>Returns the specified capability.</p>",
                 "smithy.api#readonly": {}
             }
@@ -3324,6 +3464,14 @@
                 }
             ],
             "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to get the details of a capability grant",
+                    "resources": {
+                        "required": {
+                            "capability-grant": {}
+                        }
+                    }
+                },
                 "smithy.api#documentation": "<p>Returns the specified capability grant.</p>",
                 "smithy.api#readonly": {}
             }
@@ -3414,6 +3562,14 @@
                 }
             ],
             "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to get the details of a delegation",
+                    "resources": {
+                        "required": {
+                            "delegation": {}
+                        }
+                    }
+                },
                 "smithy.api#documentation": "<p>Returns the specified delegation, including the permissions that each capability provisions.</p>",
                 "smithy.api#readonly": {}
             }
@@ -3446,7 +3602,7 @@
                 "Capabilities": {
                     "target": "com.amazonaws.coda#DelegationCapabilityList",
                     "traits": {
-                        "smithy.api#documentation": "<p>The permissions that each capability of the delegation provisions, shown to the customer before acceptance.</p>"
+                        "smithy.api#documentation": "<p>The permissions that each capability of the delegation provisions.</p>"
                     }
                 }
             },
@@ -3480,6 +3636,14 @@
                 }
             ],
             "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to get the details of a linked account",
+                    "resources": {
+                        "required": {
+                            "linked-account": {}
+                        }
+                    }
+                },
                 "smithy.api#documentation": "<p>Returns the specified linked account.</p>",
                 "smithy.api#readonly": {}
             }
@@ -3540,6 +3704,14 @@
                 }
             ],
             "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to get the details of a package",
+                    "resources": {
+                        "required": {
+                            "package": {}
+                        }
+                    }
+                },
                 "smithy.api#documentation": "<p>Returns the specified package.</p>",
                 "smithy.api#readonly": {}
             }
@@ -3597,6 +3769,9 @@
                 }
             ],
             "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to get the settings of your account"
+                },
                 "smithy.api#documentation": "<p>Returns the settings of your service provider account, including the session context mapping.</p>",
                 "smithy.api#readonly": {}
             }
@@ -3893,6 +4068,9 @@
                 }
             ],
             "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to list the access groups in your account"
+                },
                 "smithy.api#documentation": "<p>Lists your access groups.</p>",
                 "smithy.api#paginated": {
                     "items": "AccessGroups"
@@ -3986,6 +4164,9 @@
                 }
             ],
             "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to list capabilities in an ownership scope"
+                },
                 "smithy.api#documentation": "<p>Lists your capabilities or Amazon Web Services managed capabilities.</p>",
                 "smithy.api#paginated": {
                     "items": "Capabilities"
@@ -4080,6 +4261,9 @@
                 }
             ],
             "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to list capability grants"
+                },
                 "smithy.api#documentation": "<p>Lists your capability grants. The target account of a delegation can list that delegation's grants; see <code>CapabilityArn</code>.</p>",
                 "smithy.api#paginated": {
                     "items": "CapabilityGrants"
@@ -4191,6 +4375,9 @@
                 }
             ],
             "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to list the delegations offered by or targeting your account"
+                },
                 "smithy.api#documentation": "<p>Lists the delegations that you offered (<code>OUTGOING</code>) or that target your account (<code>INCOMING</code>).</p>",
                 "smithy.api#paginated": {
                     "items": "Delegations"
@@ -4290,6 +4477,9 @@
                 }
             ],
             "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to list the linked accounts in your account"
+                },
                 "smithy.api#documentation": "<p>Lists your linked accounts, which are the accounts that you have capability grants for.</p>",
                 "smithy.api#paginated": {
                     "items": "LinkedAccounts"
@@ -4371,6 +4561,9 @@
                 }
             ],
             "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to list the packages visible to your account"
+                },
                 "smithy.api#documentation": "<p>Lists your packages.</p>",
                 "smithy.api#paginated": {
                     "items": "Packages"
@@ -4468,6 +4661,19 @@
                 }
             ],
             "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to list the tags on a resource",
+                    "resources": {
+                        "required": {
+                            "access-group": {},
+                            "capability": {},
+                            "capability-grant": {},
+                            "delegation": {},
+                            "linked-account": {},
+                            "package": {}
+                        }
+                    }
+                },
                 "smithy.api#documentation": "<p>Lists the tags attached to the specified resource.</p>",
                 "smithy.api#readonly": {}
             }
@@ -4895,6 +5101,14 @@
                 }
             ],
             "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to set the resource policy of an access group",
+                    "resources": {
+                        "required": {
+                            "access-group": {}
+                        }
+                    }
+                },
                 "smithy.api#documentation": "<p>Sets the resource policy of the specified access group. The change can take a short time to apply to calls to the IssueGrantContext operation of IAM CODA Access.</p> <p>An empty policy document resets the access group to its default policy, which allows principals in the owning account to call that operation if their identity-based policies also allow it.</p>",
                 "smithy.api#idempotent": {}
             }
@@ -4912,6 +5126,7 @@
                 "AccessGroupArn": {
                     "target": "com.amazonaws.coda#AccessGroupArn",
                     "traits": {
+                        "aws.api#data": "permissions",
                         "smithy.api#documentation": "<p>The ARN of the access group whose resource policy to set.</p>",
                         "smithy.api#required": {}
                     }
@@ -4964,6 +5179,14 @@
                 }
             ],
             "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to reject a delegation that targets your account or organization",
+                    "resources": {
+                        "required": {
+                            "delegation": {}
+                        }
+                    }
+                },
                 "smithy.api#documentation": "<p>Rejects a delegation that was offered to your account or organization. Only the customer that the delegation targets can call this operation, and only while the delegation is <code>REQUESTED</code>. If the delegation is already <code>REJECTED</code>, the operation returns it unchanged. For any other status, the operation fails with <code>ConflictException</code>.</p>",
                 "smithy.api#idempotent": {}
             }
@@ -4981,14 +5204,9 @@
                 "DelegationArn": {
                     "target": "com.amazonaws.coda#DelegationArn",
                     "traits": {
+                        "aws.api#data": "permissions",
                         "smithy.api#documentation": "<p>The ARN of the delegation to reject.</p>",
                         "smithy.api#required": {}
-                    }
-                },
-                "StatusReason": {
-                    "target": "com.amazonaws.coda#DelegationStatusReason",
-                    "traits": {
-                        "smithy.api#documentation": "<p>The reason for rejecting the delegation.</p>"
                     }
                 }
             },
@@ -5040,6 +5258,14 @@
                 }
             ],
             "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to reject the renewal of a delegation that targets your account or organization",
+                    "resources": {
+                        "required": {
+                            "delegation": {}
+                        }
+                    }
+                },
                 "smithy.api#documentation": "<p>Rejects a pending renewal. The delegation keeps its current <code>ExpiresAt</code> value. Only the customer that the delegation targets can call this operation, and only while the delegation is <code>ACCEPTED</code> and has a pending renewal. Otherwise, the operation fails with <code>ConflictException</code>.</p>",
                 "smithy.api#idempotent": {}
             }
@@ -5057,14 +5283,9 @@
                 "DelegationArn": {
                     "target": "com.amazonaws.coda#DelegationArn",
                     "traits": {
+                        "aws.api#data": "permissions",
                         "smithy.api#documentation": "<p>The ARN of the delegation whose pending renewal to reject.</p>",
                         "smithy.api#required": {}
-                    }
-                },
-                "StatusReason": {
-                    "target": "com.amazonaws.coda#DelegationStatusReason",
-                    "traits": {
-                        "smithy.api#documentation": "<p>The reason for rejecting the renewal.</p>"
                     }
                 }
             },
@@ -5271,6 +5492,14 @@
                 }
             ],
             "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to revoke a delegation that you offered or that targets your account or organization",
+                    "resources": {
+                        "required": {
+                            "delegation": {}
+                        }
+                    }
+                },
                 "smithy.api#documentation": "<p>Revokes a delegation. Only the service provider that created the delegation or the customer that it targets can call this operation, and only while the delegation is <code>ACCEPTED</code>. If the delegation is already <code>REVOKED</code>, the operation returns it unchanged. For any other status, the operation fails with <code>ConflictException</code>.</p>",
                 "smithy.api#idempotent": {}
             }
@@ -5288,14 +5517,9 @@
                 "DelegationArn": {
                     "target": "com.amazonaws.coda#DelegationArn",
                     "traits": {
+                        "aws.api#data": "permissions",
                         "smithy.api#documentation": "<p>The ARN of the delegation to revoke.</p>",
                         "smithy.api#required": {}
-                    }
-                },
-                "StatusReason": {
-                    "target": "com.amazonaws.coda#DelegationStatusReason",
-                    "traits": {
-                        "smithy.api#documentation": "<p>The reason for revoking the delegation.</p>"
                     }
                 }
             },
@@ -5564,6 +5788,23 @@
                 }
             ],
             "traits": {
+                "aws.iam#conditionKeys": [
+                    "aws:RequestTag/${TagKey}",
+                    "aws:TagKeys"
+                ],
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to add or overwrite tags on a resource",
+                    "resources": {
+                        "optional": {
+                            "access-group": {},
+                            "capability": {},
+                            "capability-grant": {},
+                            "delegation": {},
+                            "linked-account": {},
+                            "package": {}
+                        }
+                    }
+                },
                 "smithy.api#documentation": "<p>Adds or overwrites tags on the specified resource.</p>",
                 "smithy.api#idempotent": {}
             }
@@ -5588,6 +5829,7 @@
                 "Tags": {
                     "target": "com.amazonaws.coda#TagMap",
                     "traits": {
+                        "aws.api#data": "tagging",
                         "smithy.api#documentation": "<p>The tags to add. A resource can have up to 50 tags.</p>",
                         "smithy.api#required": {}
                     }
@@ -5679,6 +5921,22 @@
                 }
             ],
             "traits": {
+                "aws.iam#conditionKeys": [
+                    "aws:TagKeys"
+                ],
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to remove tags from a resource",
+                    "resources": {
+                        "optional": {
+                            "access-group": {},
+                            "capability": {},
+                            "capability-grant": {},
+                            "delegation": {},
+                            "linked-account": {},
+                            "package": {}
+                        }
+                    }
+                },
                 "smithy.api#documentation": "<p>Removes the specified tags from the specified resource.</p>",
                 "smithy.api#idempotent": {}
             }
@@ -5703,6 +5961,7 @@
                 "TagKeys": {
                     "target": "com.amazonaws.coda#TagKeyList",
                     "traits": {
+                        "aws.api#data": "tagging",
                         "smithy.api#documentation": "<p>The keys of the tags to remove from the resource.</p>",
                         "smithy.api#required": {}
                     }
@@ -5748,6 +6007,14 @@
                 }
             ],
             "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to update the name or description of an access group",
+                    "resources": {
+                        "required": {
+                            "access-group": {}
+                        }
+                    }
+                },
                 "smithy.api#documentation": "<p>Updates the name or description of the specified access group.</p>",
                 "smithy.api#idempotent": {}
             }
@@ -5830,6 +6097,14 @@
                 }
             ],
             "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to update the display name of a linked account",
+                    "resources": {
+                        "required": {
+                            "linked-account": {}
+                        }
+                    }
+                },
                 "smithy.api#documentation": "<p>Updates the display name of the specified linked account.</p>",
                 "smithy.api#idempotent": {}
             }
@@ -5903,6 +6178,9 @@
                 }
             ],
             "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to update the settings of your account"
+                },
                 "smithy.api#documentation": "<p>Replaces the session context mapping of your service provider account. The operation replaces the entire mapping.</p>",
                 "smithy.api#idempotent": {}
             }
