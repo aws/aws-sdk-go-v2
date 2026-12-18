@@ -69,6 +69,12 @@ type createSessionAPIClient interface {
 	CreateSession(context.Context, *CreateSessionInput, ...func(*Options)) (*CreateSessionOutput, error)
 }
 
+type createSessionFunc func(context.Context, *CreateSessionInput, ...func(*Options)) (*CreateSessionOutput, error)
+
+func (f createSessionFunc) CreateSession(ctx context.Context, input *CreateSessionInput, opts ...func(*Options)) (*CreateSessionOutput, error) {
+	return f(ctx, input, opts...)
+}
+
 func newDefaultS3ExpressCredentialsProvider() *defaultS3ExpressCredentialsProvider {
 	return &defaultS3ExpressCredentialsProvider{
 		cache: &sessionCredsCache{
